@@ -323,23 +323,6 @@ a.mini-btn{display:inline-flex;align-items:center;text-decoration:none}
 .feedback-panel h2{font-size:20px}
 .feedback-intro{color:var(--muted);font-size:14.5px;margin-top:4px;max-width:72ch}
 .feedback-intro strong{color:var(--ink)}
-.feedback-form{margin-top:16px}
-.feedback-form legend,.feedback-form>label{font-weight:650;font-size:14.5px}
-.feedback-form>label{display:block;margin-top:16px}
-.feedback-types{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.feedback-form select,.feedback-form textarea,.feedback-form input[type="text"]{
-  width:100%;margin-top:7px;border:1.5px solid var(--line);border-radius:10px;
-  background:var(--panel);color:var(--ink);padding:10px 12px;
-  font:400 15px system-ui,-apple-system,"Segoe UI",sans-serif}
-.feedback-form textarea{min-height:110px;resize:vertical}
-.feedback-form select:focus-visible,.feedback-form textarea:focus-visible,
-.feedback-form input[type="text"]:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
-.feedback-device{margin-top:14px}
-.feedback-preview{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:4px 16px}
-.feedback-preview summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
-.feedback-preview pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 14px;
-  font:400 13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted)}
-.feedback-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .feedback-how{color:var(--muted);font-size:13.5px;margin-top:14px;max-width:78ch}
 .feedback-how strong{color:var(--ink)}
 .tally-box{margin-top:16px;border:1.5px solid var(--teal);border-radius:14px;
@@ -351,13 +334,6 @@ a.mini-btn{display:inline-flex;align-items:center;text-decoration:none}
 .tally-note{color:var(--muted);font-size:13.5px}
 @media (max-width:760px){
   .tally-actions .btn{flex:1 1 auto;justify-content:center;text-align:center}}
-.feedback-fallback{margin-top:20px;border-top:1px solid var(--line);padding-top:6px}
-.feedback-fallback>summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
-.feedback-fallback>p{color:var(--muted);font-size:14px;max-width:78ch}
-.feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-@media (max-width:640px){.feedback-grid{grid-template-columns:1fr}}
-.feedback-scale{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
-.feedback-scale .scale-end{color:var(--muted);font-size:13px;font-weight:600}
 .curate{margin-top:20px;border-top:1px solid var(--line);padding-top:6px}
 .curate>summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
 .curate-intro{color:var(--muted);font-size:14px;max-width:78ch}
@@ -396,9 +372,6 @@ a.mini-btn{display:inline-flex;align-items:center;text-decoration:none}
 }
 .note a{color:var(--teal);font-weight:650}
 .find-none .mini-btn{margin-top:10px}
-@media (max-width:760px){
-  .feedback-actions .btn{flex:1 1 auto;justify-content:center;text-align:center}
-  .feedback-form select,.feedback-form textarea,.feedback-form input[type="text"]{font-size:16px}
 }
 
 /* ---------- Landing: find it, then land there ---------- */
@@ -836,7 +809,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       official source named on each card before acting, and take advice on your own facts for inheritance,
       property sales and large transfers.
       Spotted something wrong, missing or confusing?
-      <a href="#feedbackPanel" data-feedback-context="My guide cards">Tell us →</a></p>
+      <a href="#feedbackPanel">Tell us →</a></p>
     </section>
   </div>
   <section class="panel pan-panel" id="panChecker" aria-labelledby="panTitle">
@@ -991,109 +964,14 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
         <span class="tally-note">Powered by Tally · opens in a new tab · no account needed</span>
       </div>
       <p class="feedback-how">The form opens on Tally in a new tab — nothing from this
-      page is sent with it. Prefer not to leave this page? Compose the same feedback
-      below and share, copy or download it yourself.</p>
+      page is sent with it.</p>
+      <p class="feedback-how" id="feedbackHint" hidden></p>
     </div>
-
-    <details class="feedback-fallback">
-      <summary>Prefer to copy or share it yourself?</summary>
-      <p>Compose the same short feedback here, then share, copy or download it.
-      Nothing is sent until you choose where it goes.</p>
-    <form class="feedback-form" id="feedbackForm">
-      <fieldset>
-        <legend>What kind of feedback is it?</legend>
-        <div class="feedback-types" role="group" aria-label="Feedback type">
-          <button class="opt" type="button" data-feedback-type="Something's wrong" aria-pressed="false">Something's wrong</button>
-          <button class="opt" type="button" data-feedback-type="Missing topic" aria-pressed="false">Missing topic</button>
-          <button class="opt" type="button" data-feedback-type="Confusing" aria-pressed="false">Confusing</button>
-          <button class="opt" type="button" data-feedback-type="Idea" aria-pressed="false">Idea</button>
-          <button class="opt" type="button" data-feedback-type="It helped" aria-pressed="false">It helped</button>
-        </div>
-      </fieldset>
-
-      <label for="feedbackWhere">Where in the guide?</label>
-      <select id="feedbackWhere">
-        <option>Whole guide</option>
-        <option>Home &amp; search</option>
-        <option>Questions</option>
-        <option>My guide cards</option>
-        <option>Can I…?</option>
-        <option>PAN check</option>
-        <option>Documents &amp; KYC</option>
-        <option>Passport updates</option>
-        <option>Install / updates / privacy</option>
-        <option>Something else</option>
-      </select>
-
-      <fieldset>
-        <legend style="margin-top:16px">How easy was it to find what you needed? <span style="color:var(--muted);font-weight:500">(optional)</span></legend>
-        <div class="feedback-scale" role="group" aria-label="Ease of finding, 1 to 5">
-          <span class="scale-end">Hard</span>
-          <button class="opt" type="button" data-feedback-ease="1" aria-pressed="false">1</button>
-          <button class="opt" type="button" data-feedback-ease="2" aria-pressed="false">2</button>
-          <button class="opt" type="button" data-feedback-ease="3" aria-pressed="false">3</button>
-          <button class="opt" type="button" data-feedback-ease="4" aria-pressed="false">4</button>
-          <button class="opt" type="button" data-feedback-ease="5" aria-pressed="false">5</button>
-          <span class="scale-end">Easy</span>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend style="margin-top:16px">Did the guide answer your question? <span style="color:var(--muted);font-weight:500">(optional)</span></legend>
-        <div class="feedback-types" role="group" aria-label="Did it answer your question">
-          <button class="opt" type="button" data-feedback-answered="Yes" aria-pressed="false">Yes</button>
-          <button class="opt" type="button" data-feedback-answered="Partly" aria-pressed="false">Partly</button>
-          <button class="opt" type="button" data-feedback-answered="No" aria-pressed="false">No</button>
-        </div>
-      </fieldset>
-
-      <label for="feedbackMessage">Your feedback</label>
-      <textarea id="feedbackMessage" maxlength="2000"
-        placeholder="What happened, what you expected, and what would make the guide more useful. For corrections, add the official source if you have it. Please don't include a PAN, Aadhaar or account number, or other personal details."></textarea>
-
-      <label for="feedbackSource">Official source link (optional — for corrections)</label>
-      <input id="feedbackSource" type="text" inputmode="url" maxlength="300" autocomplete="off"
-        placeholder="e.g. the Income Tax, RBI or MEA page that shows the correct rule" />
-
-      <div class="feedback-grid">
-        <div>
-          <label for="feedbackCountry" style="display:block;font-weight:650;font-size:14.5px;margin-top:16px">Country you live in (optional)</label>
-          <input id="feedbackCountry" type="text" maxlength="80" autocomplete="off"
-            placeholder="e.g. United Kingdom" />
-        </div>
-        <div>
-          <label for="feedbackContact" style="display:block;font-weight:650;font-size:14.5px;margin-top:16px">Reply contact (optional)</label>
-          <input id="feedbackContact" type="text" maxlength="120" autocomplete="off"
-            placeholder="Only if you'd like a reply" />
-        </div>
-      </div>
-
-      <div class="feedback-device">
-        <button class="mini-btn" type="button" id="feedbackDeviceBtn" aria-pressed="false">Include device &amp; browser details (helps with display problems)</button>
-      </div>
-
-      <details class="feedback-preview">
-        <summary>Preview exactly what will be sent</summary>
-        <pre id="feedbackPreview"></pre>
-      </details>
-
-      <div class="feedback-actions">
-        <button class="btn primary" type="button" id="feedbackShareBtn" hidden>Share feedback…</button>
-        <button class="btn" type="button" id="feedbackCopyBtn">Copy feedback</button>
-        <button class="btn" type="button" id="feedbackDownloadBtn">Download feedback</button>
-      </div>
-      <p class="feedback-how" id="feedbackHow">This fallback sends nothing by itself:
-      sharing, copying or downloading puts the message in your hands to pass on.
-      Your answers, and any PAN you checked, are <strong>never</strong> included.
-      For the quickest route, use the feedback form link above.</p>
-    </form>
-    </details>
 
     <details class="curate" id="curatePanel">
       <summary>Curating feedback — for whoever maintains this guide</summary>
-      <p class="curate-intro">Feedback arrives privately through the linked Tally form
-      (and occasionally by share or copy). Paste what you've received — from Tally
-      responses or anywhere else — here and it becomes a <strong>triage board</strong>: each
+      <p class="curate-intro">Feedback arrives privately through the linked Tally form.
+      Paste the Tally responses you've received here and it becomes a <strong>triage board</strong>: each
       message is sorted by type and section, duplicates are spotted, and you mark what's
       <strong>accepted for the next monthly update</strong>, what still
       <strong>needs an official source</strong>, and what's done. Export the digest to work
@@ -1103,7 +981,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
 
       <label for="curatePaste">Paste received feedback (one message, or several at once)</label>
       <textarea id="curatePaste" maxlength="20000"
-        placeholder="Paste responses from Tally, messages from the copy/share fallback, or any free-text feedback."></textarea>
+        placeholder="Paste responses from Tally."></textarea>
       <div class="curate-actions">
         <button class="btn primary" type="button" id="curateAddBtn">Add to board</button>
         <button class="btn" type="button" id="curateImportBtn">Import board file…</button>
@@ -4139,9 +4017,8 @@ function renderFind(){
     requestBtn.textContent = "Request this topic as feedback →";
     requestBtn.addEventListener("click", function(){
       findResults.hidden = true;
-      openFeedback("Missing topic", "Home & search",
-        "I searched for “" + query + "” and couldn't find it. " +
-        "What I was looking for: ");
+      openFeedback("You searched for “" + query + "” and couldn't find it " +
+        "— mention that in the feedback form so the missing topic is clear.");
     });
     none.appendChild(requestBtn);
     findResults.appendChild(none);
@@ -4248,152 +4125,24 @@ document.getElementById("resetBtn").addEventListener("click", function(){
 })();
 
 /* ---------- Feedback ----------
-   Primary route: the linked Tally form above (tally.so/r/vX2vX0,
-   opened in a new tab — no embed, no third-party script),
-   whose responses land privately with the maintainer — no email
-   address is shown or embedded anywhere in this page, and guide
-   answers / checked PANs are never included. The composer below is
-   the copy/share/download fallback, kept short: type, topic, ease
-   1-5, answered?, message, optional source/country/reply contact. */
-var feedbackType = "";
-var feedbackEase = "";
-var feedbackAnswered = "";
-var feedbackIncludeDevice = false;
-var feedbackMessage = document.getElementById("feedbackMessage");
-var feedbackWhere = document.getElementById("feedbackWhere");
-var feedbackContact = document.getElementById("feedbackContact");
-var feedbackSource = document.getElementById("feedbackSource");
-var feedbackCountry = document.getElementById("feedbackCountry");
-var feedbackPreview = document.getElementById("feedbackPreview");
-var feedbackShareBtn = document.getElementById("feedbackShareBtn");
-
-function feedbackSubject(){
-  return "Roots & Rules feedback" + (feedbackType ? " — " + feedbackType : "") +
-    " (" + feedbackWhere.value + ")";
-}
-function buildFeedbackText(){
-  var lines = [
-    "ROOTS & RULES FEEDBACK" + (feedbackType ? " — " + feedbackType.toUpperCase() : ""),
-    "Where: " + feedbackWhere.value,
-    "Date: " + new Date().toLocaleDateString("en-GB",
-      { day:"numeric", month:"long", year:"numeric" }),
-    "Guide rules last checked: " + fmtContentDate(CONTENT_LAST_CHECKED)
-  ];
-  if(feedbackEase) lines.push("Ease of finding (1 hard - 5 easy): " + feedbackEase + "/5");
-  if(feedbackAnswered) lines.push("Answered my question: " + feedbackAnswered);
-  if(feedbackCountry.value.trim()) lines.push("Country: " + feedbackCountry.value.trim());
-  lines.push("", feedbackMessage.value.trim() || "(no message written yet)");
-  if(feedbackSource.value.trim()){
-    lines.push("", "Official source: " + feedbackSource.value.trim());
+   One route only: the linked Tally form above (tally.so/r/vX2vX0,
+   opened in a new tab — no embed, no third-party script), whose
+   responses land privately with the maintainer. No email address is
+   shown or embedded anywhere in this page, and guide answers /
+   checked PANs are never included. openFeedback just lands the
+   reader on the panel, optionally with a hint to carry into the
+   form (e.g. a search that found nothing). */
+function openFeedback(hint){
+  var hintEl = document.getElementById("feedbackHint");
+  if(hint && hintEl){
+    hintEl.textContent = hint;
+    hintEl.hidden = false;
   }
-  if(feedbackContact.value.trim()){
-    lines.push("", "Reply to: " + feedbackContact.value.trim());
-  }
-  if(feedbackIncludeDevice){
-    lines.push("", "Device/browser: " + navigator.userAgent,
-      "Screen: " + window.innerWidth + "×" + window.innerHeight +
-      (window.matchMedia("(display-mode: standalone)").matches
-        ? " · installed app" : " · browser"));
-  }
-  lines.push("", "— Sent from the Roots & Rules feedback form");
-  return lines.join("\n");
-}
-function updateFeedback(){
-  feedbackPreview.textContent = buildFeedbackText();
-}
-function feedbackReady(){
-  if(feedbackMessage.value.trim()) return true;
-  toast("Write your feedback first — then share or copy it");
-  feedbackMessage.focus();
-  return false;
-}
-function setFeedbackType(type){
-  feedbackType = (feedbackType === type) ? "" : type;
-  document.querySelectorAll("[data-feedback-type]").forEach(function(b){
-    b.setAttribute("aria-pressed",
-      String(b.getAttribute("data-feedback-type") === feedbackType));
-  });
-  updateFeedback();
-}
-function openFeedback(type, where, message){
-  if(type && feedbackType !== type) setFeedbackType(type);
-  if(where) feedbackWhere.value = where;
-  if(message && !feedbackMessage.value.trim()) feedbackMessage.value = message;
-  updateFeedback();
-  var fb = document.querySelector(".feedback-fallback");
-  if(fb) fb.open = true;
   landOn(document.getElementById("feedbackPanel"));
-  setTimeout(function(){ feedbackMessage.focus({ preventScroll:true }); }, 550);
 }
-document.querySelectorAll("[data-feedback-type]").forEach(function(b){
-  b.addEventListener("click", function(){
-    setFeedbackType(b.getAttribute("data-feedback-type"));
-  });
-});
-document.querySelectorAll("[data-feedback-context]").forEach(function(a){
-  a.addEventListener("click", function(event){
-    event.preventDefault();
-    openFeedback("", a.getAttribute("data-feedback-context"), "");
-  });
-});
-[feedbackMessage, feedbackWhere, feedbackContact, feedbackSource, feedbackCountry].forEach(function(el){
-  el.addEventListener("input", updateFeedback);
-  el.addEventListener("change", updateFeedback);
-});
-document.querySelectorAll("[data-feedback-ease]").forEach(function(b){
-  b.addEventListener("click", function(){
-    var v = b.getAttribute("data-feedback-ease");
-    feedbackEase = (feedbackEase === v) ? "" : v;
-    document.querySelectorAll("[data-feedback-ease]").forEach(function(x){
-      x.setAttribute("aria-pressed",
-        String(x.getAttribute("data-feedback-ease") === feedbackEase));
-    });
-    updateFeedback();
-  });
-});
-document.querySelectorAll("[data-feedback-answered]").forEach(function(b){
-  b.addEventListener("click", function(){
-    var v = b.getAttribute("data-feedback-answered");
-    feedbackAnswered = (feedbackAnswered === v) ? "" : v;
-    document.querySelectorAll("[data-feedback-answered]").forEach(function(x){
-      x.setAttribute("aria-pressed",
-        String(x.getAttribute("data-feedback-answered") === feedbackAnswered));
-    });
-    updateFeedback();
-  });
-});
-document.getElementById("feedbackDeviceBtn").addEventListener("click", function(){
-  feedbackIncludeDevice = !feedbackIncludeDevice;
-  this.setAttribute("aria-pressed", String(feedbackIncludeDevice));
-  updateFeedback();
-});
-if(navigator.share){
-  feedbackShareBtn.hidden = false;
-  feedbackShareBtn.addEventListener("click", function(){
-    if(!feedbackReady()) return;
-    navigator.share({ title:feedbackSubject(), text:buildFeedbackText() })
-      .catch(function(err){
-        if(err && err.name !== "AbortError")
-          toast("Sharing didn't work here — copy the feedback instead");
-      });
-  });
-}
-document.getElementById("feedbackCopyBtn").addEventListener("click", function(){
-  if(feedbackReady())
-    copyText(buildFeedbackText(), "Feedback copied — paste it wherever you send it");
-});
-document.getElementById("feedbackDownloadBtn").addEventListener("click", function(){
-  if(!feedbackReady()) return;
-  downloadText("roots-and-rules-feedback.txt", buildFeedbackText());
-  toast("Feedback downloaded");
-});
-document.getElementById("feedbackForm").addEventListener("submit", function(event){
-  event.preventDefault();
-});
-updateFeedback();
 
 /* ---------- Curating feedback ----------
-   The maintainer's triage board. Feedback arrives via Tally (or share/copy); pasting it here parses the form's own format (type, where,
+   The maintainer's triage board. Feedback arrives via Tally; pasting responses here parses structured text (type, where,
    date, source, contact) and also accepts free text. Items are
    deduplicated, can be tagged with a theme and a curator note, and
    move New -> Accepted / Needs official source -> Done (or Won't
