@@ -606,9 +606,42 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   .tabbar a.active{color:var(--amber);background:var(--nav-chip)}
 }
 
+/* ---------- Progressive disclosure: one focused section at a time ----------
+   Home (search, topics, ways to start) is the landing view. Picking a
+   topic pill, a path card, a search result or a nav item opens just that
+   section — Questions & your guide, PAN check, or Updates/install/
+   feedback — instead of dumping everything on one long scroll. The top
+   nav (wide screens) and bottom tabs (phones) stay put throughout, and
+   the section bar below them carries Home plus Previous/Next so the
+   reader always knows where they are and how to move on. Sections are
+   only hidden once the script runs, so with no script the whole page
+   is still there to scroll; printing shows everything too. */
+.viewbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);padding:12px 16px;margin:0 0 18px}
+.viewbar[hidden]{display:none!important}
+.viewbar-main{flex:1 1 200px;min-width:0}
+.viewbar-main .view-kicker{display:block;color:var(--muted);font-size:12.5px;
+  font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.viewbar-main strong{display:block;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+  font-size:20px;line-height:1.25}
+.viewbar-main .view-status{display:block;color:var(--muted);font-size:13.5px;margin-top:1px}
+.viewbar-nav{display:flex;flex-wrap:wrap;gap:8px}
+.viewbar .mini-btn{white-space:nowrap}
+@media (max-width:760px){
+  .viewbar{padding:12px 14px}
+  .viewbar-nav{flex:1 1 100%}
+  .viewbar-nav .mini-btn{flex:1 1 0;justify-content:center;text-align:center}
+}
+@keyframes view-in{from{opacity:0}to{opacity:1}}
+[data-view].view-enter{animation:view-in .18s ease}
+@media (prefers-reduced-motion:reduce){[data-view].view-enter{animation:none}}
+
 /* Printing from the website link: content only, no chrome */
 @media print{
-  .topnav,.tabbar,.jump,.toast,.toolbar,.find,.paths,.feedback-panel{display:none!important}
+  .topnav,.tabbar,.jump,.toast,.toolbar,.find,.paths,.feedback-panel,.viewbar{display:none!important}
+  [data-view][hidden]{display:block!important}
+  .layout[data-view][hidden],.bottom-section[data-view][hidden]{display:grid!important}
   :root,:root[data-theme="dark"]{color-scheme:light;
     --bg:#ffffff; --panel:#ffffff; --ink:#16333d; --muted:#4c5a54; --line:#d8cdb4;
     --teal:#004d60; --teal-soft:#e6efec; --marigold:#955c00; --marigold-soft:#faecd0;
@@ -620,8 +653,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   .panel,.card{box-shadow:none}
 }
 </style>
-<link rel="canonical" href="https://nri.thepracticeroom.blog/" /><meta property="og:title" content="Roots &amp; Rules" /><meta property="og:url" content="https://nri.thepracticeroom.blog/" /><meta property="og:image" content="https://nri.thepracticeroom.blog/og-cover.jpg" /><link rel="icon" href="./favicon-32.png" /><link rel="apple-touch-icon" href="./apple-touch-icon.png" /><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js')}</script>
-<meta name="google-site-verification" content="4P-wHt7Z_khVhb16pwztQbs7dEzsWZG02n2XeJ9LCJA" />
+<link rel="canonical" href="https://nri.thepracticeroom.blog/" /><meta property="og:title" content="Roots &amp; Rules" /><meta property="og:url" content="https://nri.thepracticeroom.blog/" /><meta property="og:image" content="https://nri.thepracticeroom.blog/og-cover.jpg" /><meta name="google-site-verification" content="4P-wHt7Z_khVhb16pwztQbs7dEzsWZG02n2XeJ9LCJA" /><link rel="icon" href="./favicon-32.png" /><link rel="apple-touch-icon" href="./apple-touch-icon.png" /><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js')}</script>
 </head>
 <body>
 <div class="wrap" id="top">
@@ -642,7 +674,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
     </span>
   </nav>
 
-  <div class="hero">
+  <div class="hero" id="homeView" data-view="home">
   <div class="hero-main">
   <h1>What do you need help with?</h1>
   <p class="hero-example">Tap a topic, or answer a few questions for a guide shaped to you.</p>
@@ -716,7 +748,22 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   </div>
   </div>
 
-  <div class="layout">
+  <!-- Shown whenever a section other than Home is open: where you are,
+       how far through the sections you are, and Home / Previous / Next. -->
+  <nav class="viewbar" id="viewBar" aria-label="Section navigation" hidden>
+    <button class="mini-btn" type="button" id="viewHomeBtn">← Home</button>
+    <div class="viewbar-main">
+      <span class="view-kicker" id="viewKicker"></span>
+      <strong id="viewTitle"></strong>
+      <span class="view-status" id="viewStatus"></span>
+    </div>
+    <div class="viewbar-nav">
+      <button class="mini-btn" type="button" id="viewPrevBtn"></button>
+      <button class="mini-btn" type="button" id="viewNextBtn"></button>
+    </div>
+  </nav>
+
+  <div class="layout" id="guideView" data-view="guide">
     <section class="panel" id="questionsPanel" aria-label="Questions">
       <div class="questions-head">
         <h2>Answer a few questions</h2>
@@ -801,7 +848,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       </div>
 
       <h3 class="sub" id="watchHead" hidden>Your monthly watchlist</h3>
-      <p class="sub-note" id="watchNote" hidden>The rule changes worth checking for someone in your position, and where they're announced. These sources are covered by the monthly guide-and-app update (see Updates at the bottom of this page) (rules last checked <span data-last-checked>25 December 2026</span>) — copy your summary and ask Muse to run this list against your circumstances whenever you want a personal pass.</p>
+      <p class="sub-note" id="watchNote" hidden>The rule changes worth checking for someone in your position, and where they're announced. These sources are covered by the monthly guide-and-app update (see “Updates &amp; install” in the navigation) (rules last checked <span data-last-checked>25 December 2026</span>) — copy your summary and ask Muse to run this list against your circumstances whenever you want a personal pass.</p>
       <ul class="watchlist" id="watchlist"></ul>
 
       <h3 class="sub" id="needHead" hidden>Needed from you, gathered in one place</h3>
@@ -820,7 +867,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       <a href="#feedbackPanel">Tell us →</a></p>
     </section>
   </div>
-  <section class="panel pan-panel" id="panChecker" aria-labelledby="panTitle">
+  <section class="panel pan-panel" id="panChecker" data-view="pan" aria-labelledby="panTitle">
     <div class="pan-head">
       <div>
         <h2 id="panTitle">Check a PAN number</h2>
@@ -898,7 +945,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   </section>
 
 
-  <div class="bottom-section" id="appDetails">
+  <div class="bottom-section" id="appDetails" data-view="more">
   <section class="updates-panel" id="updatesPanel" aria-labelledby="updatesTitle">
     <div class="updates-top">
       <div>
@@ -2221,7 +2268,7 @@ function appendCardActions(el, card){
   changeBtn.type = "button"; changeBtn.className = "mini-btn";
   changeBtn.textContent = "Change my answers";
   changeBtn.addEventListener("click", function(){
-    document.getElementById("questionsPanel").scrollIntoView({ behavior:"smooth" });
+    landOn(document.getElementById("questionsPanel"));
   });
   whyBox.appendChild(changeBtn);
   el.appendChild(whyBox);
@@ -2290,7 +2337,7 @@ document.querySelectorAll("[data-feed-sort]").forEach(function(b){
   });
 });
 document.getElementById("changeAnswersBtn").addEventListener("click", function(){
-  document.getElementById("questionsPanel").scrollIntoView({ behavior:"smooth" });
+  landOn(document.getElementById("questionsPanel"));
 });
 document.getElementById("showHiddenBtn").addEventListener("click", function(){
   isExample = false;
@@ -3071,6 +3118,9 @@ function renderFeed(){
     (visible.length ? Math.round(answered / visible.length * 100) : 0) + "%";
   document.getElementById("progressLabel").textContent =
     answered + " of " + visible.length + " questions answered — your guide updates as you go.";
+  var viewStatus = document.getElementById("viewStatus");
+  if(viewStatus && typeof currentView !== "undefined" && currentView === "guide")
+    viewStatus.textContent = document.getElementById("progressLabel").textContent;
 
   var feed = processFeed(buildFeed());
   lastFeed = feed;
@@ -3257,7 +3307,7 @@ document.getElementById("resetBtn").addEventListener("click", function(){
   window.scrollTo({ top:0, behavior:"smooth" });
 });
 document.getElementById("jumpBtn").addEventListener("click", function(){
-  document.getElementById("feed").scrollIntoView({ behavior:"smooth" });
+  landOn(document.getElementById("feed"));
 });
 if("IntersectionObserver" in window){
   var jumpBtn = document.getElementById("jumpBtn");
@@ -3711,7 +3761,7 @@ function renderPanResult(){
         renderQuestions();
         renderFeed();
         toast("PAN guidance added to your guide");
-        document.getElementById("feed").scrollIntoView({ behavior:"smooth" });
+        landOn(document.getElementById("feed"));
       });
       actions.appendChild(b);
     });
@@ -3884,16 +3934,197 @@ var SECTIONS_INDEX = [
     target:"feedbackPanel" }
 ];
 
-function landOn(el, message){
-  if(!el) return;
-  el.scrollIntoView({ behavior:"smooth", block:"start" });
-  el.classList.add("landing-flash");
-  setTimeout(function(){ el.classList.remove("landing-flash"); }, 2600);
-  if(el.tabIndex >= 0 || el.id){
-    if(el.tabIndex < 0) el.tabIndex = -1;
-    setTimeout(function(){ el.focus({ preventScroll:true }); }, 450);
+/* ---------- Progressive disclosure ----------
+   One focused section at a time instead of one long scroll: Home
+   (search, topic pills, ways to start), then Questions & your guide,
+   PAN check, and Updates/install/feedback. Every pill, path card,
+   search result, nav link and in-page shortcut routes through landOn,
+   which opens the section containing its target and lands on the
+   target inside it. The top nav / bottom tabs never move, the section
+   bar offers Home and Previous/Next, and the URL hash always names
+   where you are (#questionsPanel, #feed, #panChecker,
+   #eligibilityPanel, #appDetails, #feedbackPanel, a card or a
+   question) so a section can be linked to directly and the browser's
+   Back button steps back through sections. Answers and PAN checks
+   are untouched by switching — hidden sections keep their state. */
+var VIEWS = [
+  { id:"home",  title:"Home", short:"Home", target:"top" },
+  { id:"guide", title:"Questions & your guide", short:"Questions & guide", target:"questionsPanel" },
+  { id:"pan",   title:"PAN check", short:"PAN check", target:"panChecker" },
+  { id:"more",  title:"Updates, install & feedback", short:"Updates & more", target:"appDetails" }
+];
+var currentView = "home";
+var currentTargetId = "top";
+var lastHashHandled = null;
+
+function viewById(id){
+  return VIEWS.filter(function(v){ return v.id === id; })[0] || VIEWS[0];
+}
+function viewForElement(el){
+  if(!el || el.id === "top") return VIEWS[0];
+  var holder = el.closest ? el.closest("[data-view]") : null;
+  return holder ? viewById(holder.getAttribute("data-view")) : VIEWS[0];
+}
+function setNavActive(view, targetId){
+  var tabTarget = view.id === "home" ? "top"
+    : view.id === "pan" ? "panChecker"
+    : view.id === "more" ? "appDetails"
+    : targetId === "questionsPanel" || targetId.indexOf("q-") === 0
+      ? "questionsPanel" : "feed";
+  var topTarget = targetId;
+  if(view.id === "home") topTarget = "top";
+  else if(view.id === "guide" &&
+      ["questionsPanel","feed","eligibilityPanel"].indexOf(targetId) === -1)
+    topTarget = tabTarget;
+  else if(view.id === "more" &&
+      ["appDetails","feedbackPanel"].indexOf(targetId) === -1)
+    topTarget = "appDetails";
+  document.querySelectorAll(".topnav a[href^='#'], .tabbar a[href^='#']")
+    .forEach(function(a){
+      var wanted = a.closest(".tabbar") ? tabTarget : topTarget;
+      var on = !a.classList.contains("brand") &&
+        a.getAttribute("href") === "#" + wanted;
+      a.classList.toggle("active", on);
+      if(on) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+}
+function updateViewBar(view){
+  var bar = document.getElementById("viewBar");
+  bar.hidden = view.id === "home";
+  if(view.id === "home") return;
+  var i = VIEWS.indexOf(view);
+  var prev = VIEWS[(i - 1 + VIEWS.length) % VIEWS.length];
+  var next = VIEWS[(i + 1) % VIEWS.length];
+  document.getElementById("viewKicker").textContent =
+    "Section " + (i + 1) + " of " + VIEWS.length;
+  document.getElementById("viewTitle").textContent = view.title;
+  document.getElementById("viewStatus").textContent =
+    view.id === "guide"
+      ? document.getElementById("progressLabel").textContent
+      : view.id === "pan"
+        ? "Decoded on this device only — nothing saved or sent."
+        : "Monthly rule checks, installing the app, feedback and privacy.";
+  var prevBtn = document.getElementById("viewPrevBtn");
+  var nextBtn = document.getElementById("viewNextBtn");
+  prevBtn.textContent = "← " + prev.short;
+  prevBtn.setAttribute("aria-label", "Previous section: " + prev.title);
+  prevBtn.dataset.target = prev.target;
+  nextBtn.textContent = next.short + " →";
+  nextBtn.setAttribute("aria-label", "Next section: " + next.title);
+  nextBtn.dataset.target = next.target;
+}
+function showView(view, targetId){
+  currentView = view.id;
+  currentTargetId = targetId || view.target;
+  document.querySelectorAll("[data-view]").forEach(function(el){
+    var on = el.getAttribute("data-view") === view.id;
+    el.hidden = !on;
+    el.classList.toggle("view-enter", on);
+  });
+  updateViewBar(view);
+  setNavActive(view, currentTargetId);
+}
+function pushHash(id){
+  if(!id) return;
+  var hash = "#" + id;
+  lastHashHandled = hash;
+  if(window.location.hash === hash) return;
+  try{ window.history.pushState(null, "", hash); }
+  catch(e){ /* URL stays put; the section still opens */ }
+}
+function landOn(el, message, opts){
+  opts = opts || {};
+  if(!el) el = document.getElementById("homeView");
+  var view = viewForElement(el);
+  var targetId = (el.id === "homeView" || el.id === "top")
+    ? "top" : (el.id || view.target);
+  var switching = currentView !== view.id;
+  showView(view, targetId);
+  if(opts.hash !== false) pushHash(targetId);
+  /* "instant", not "auto": the stylesheet's smooth scroll-behavior
+     would otherwise turn a section switch into a long glide past
+     everything in between — the scroll this replaces. */
+  var behavior = (opts.instant || switching) ? "instant" : "smooth";
+  if(["top","questionsPanel","panChecker","appDetails"].indexOf(targetId) !== -1){
+    window.scrollTo({ top:0, behavior:behavior });
+  } else {
+    el.scrollIntoView({ behavior:behavior, block:"start" });
+  }
+  if(view.id !== "home"){
+    el.classList.add("landing-flash");
+    setTimeout(function(){ el.classList.remove("landing-flash"); }, 2600);
+  }
+  if(opts.focus !== false){
+    var focusEl = view.id === "home"
+      ? document.querySelector("h1") : el;
+    if(focusEl){
+      if(focusEl.tabIndex < 0) focusEl.tabIndex = -1;
+      setTimeout(function(){ focusEl.focus({ preventScroll:true }); },
+        behavior === "smooth" ? 450 : 60);
+    }
   }
   if(message) toast(message);
+}
+var TARGET_ALIASES = { home:"top", guide:"questionsPanel",
+  questions:"questionsPanel", pan:"panChecker", more:"appDetails",
+  updates:"appDetails", install:"appDetails", feedback:"feedbackPanel" };
+function goToTargetId(id, opts){
+  id = TARGET_ALIASES[id] || id;
+  var el = document.getElementById(id);
+  if(!el){
+    /* A linked card only exists once answers produce it (answers are
+       never stored), so fall back to the guide that would hold it. */
+    el = document.getElementById(
+      id.indexOf("q-") === 0 ? "questionsPanel"
+      : id.indexOf("card-") === 0 ? "feed" : "homeView");
+  }
+  landOn(el, null, opts);
+}
+function initViews(){
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(event){
+      var id = a.getAttribute("href").slice(1);
+      if(!id) return;
+      event.preventDefault();
+      goToTargetId(id);
+    });
+  });
+  document.getElementById("viewHomeBtn").addEventListener("click", function(){
+    goToTargetId("top");
+  });
+  ["viewPrevBtn","viewNextBtn"].forEach(function(id){
+    document.getElementById(id).addEventListener("click", function(){
+      goToTargetId(this.dataset.target);
+    });
+  });
+  function onHash(){
+    if(window.location.hash === lastHashHandled) return;
+    lastHashHandled = window.location.hash;
+    var id = window.location.hash.slice(1);
+    try{ id = decodeURIComponent(id); } catch(e){ /* keep raw id */ }
+    if(!id || id === "example"){
+      if(id === "example") loadExample();
+      landOn(document.getElementById(id ? "feed" : "homeView"), null,
+        { hash:false, instant:true, focus:false });
+      return;
+    }
+    goToTargetId(id, { hash:false, instant:true, focus:false });
+  }
+  window.addEventListener("hashchange", onHash);
+  window.addEventListener("popstate", onHash);
+  var startId = window.location.hash.slice(1);
+  lastHashHandled = window.location.hash;
+  if(startId === "example"){
+    loadExample();
+    landOn(document.getElementById("feed"),
+      "Example guide — change any answer to make it yours",
+      { hash:false, instant:true, focus:false });
+  } else if(startId){
+    goToTargetId(startId, { hash:false, instant:true, focus:false });
+  } else {
+    showView(VIEWS[0], "top");
+  }
 }
 function topicCard(topic){
   if(!lastFeed || !lastFeed.allCards) return null;
@@ -4090,47 +4321,12 @@ document.getElementById("exampleBtn").addEventListener("click", function(){
 document.getElementById("resetBtn").addEventListener("click", function(){
   findInput.value = "";
   renderFind();
+  pushHash("top");
 });
 
-/* ---------- Nav highlighting (top bar on wide screens, tabs on phones) ---------- */
-(function(){
-  var links = Array.prototype.slice.call(
-    document.querySelectorAll(".topnav a[href^='#'], .tabbar a[href^='#']"));
-  function setActive(id){
-    links.forEach(function(a){
-      var on = a.getAttribute("href") === "#" + id ||
-        (id === "eligibilityPanel" && a.getAttribute("href") === "#feed") ||
-        (id === "feedbackPanel" && a.getAttribute("href") === "#appDetails" &&
-          a.closest(".tabbar"));
-      a.classList.toggle("active", on);
-      if(on) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
-    });
-  }
-  links.forEach(function(a){
-    a.addEventListener("click", function(){
-      setActive(a.getAttribute("href").slice(1));
-    });
-  });
-  if("IntersectionObserver" in window){
-    var spy = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting) setActive(entry.target.id);
-      });
-    }, { rootMargin:"-25% 0px -65% 0px" });
-    ["questionsPanel","feed","panChecker","appDetails","feedbackPanel"].forEach(function(id){
-      var el = document.getElementById(id);
-      if(el) spy.observe(el);
-    });
-    var hero = document.querySelector(".hero");
-    if(hero){
-      hero.id = hero.id || "heroSection";
-      new IntersectionObserver(function(entries){
-        if(entries[0].isIntersecting && window.scrollY < 240) setActive("top");
-      }, { rootMargin:"0px 0px -70% 0px" }).observe(hero);
-    }
-  }
-})();
+/* Nav highlighting follows the open section (setNavActive in the
+   progressive-disclosure block above), not scroll position — only one
+   section is open at a time, so there is nothing to spy on. */
 
 /* ---------- Feedback ----------
    One route only: the linked Tally form above (tally.so/r/vX2vX0,
@@ -4502,9 +4698,7 @@ renderBoard();
 renderContentStatus();
 renderQuestions();
 renderFeed();
-if(window.location.hash === "#example"){
-  loadExample();
-}
+initViews();
 </script>
 </body>
 </html>
