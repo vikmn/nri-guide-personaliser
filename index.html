@@ -609,7 +609,8 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
 /* ---------- Progressive disclosure: one focused section at a time ----------
    Home (search, topics, ways to start) is the landing view. Picking a
    topic pill, a path card, a search result or a nav item opens just that
-   section — Questions & your guide, PAN check, or Updates/install/
+   section — My guide (build it there; the built guide shows there
+   too), PAN check, or Updates/install/
    feedback — instead of dumping everything on one long scroll. The top
    nav (wide screens) and bottom tabs (phones) stay put throughout, and
    the section bar sticks under the top nav carrying a prominent
@@ -661,13 +662,42 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   .viewbar-nav{display:none}
   #questionsPanel,#feed,#panChecker,#appDetails,#eligibilityPanel,#tweakPanel,#feedbackPanel,.card,.q{scroll-margin-top:178px}
 }
+/* My guide hub: the one place a guide is built and where the built
+   guide shows. State, progress and the next action live here; the
+   questions and cards below are its two halves, not separate
+   destinations with their own nav entries. */
+.guide-hub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;
+  align-items:start;margin-top:2px}
+.guide-state{display:inline-block;background:var(--marigold-soft);color:var(--marigold);
+  font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 11px;margin-bottom:8px}
+.guide-hub p{color:var(--muted);font-size:15px;max-width:62ch;margin-top:4px}
+.guide-hub p strong{color:var(--ink)}
+.guide-stats{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.guide-stats span{border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:650}
+.guide-stats .stat-now{background:var(--now-soft);color:var(--now)}
+.guide-stats .stat-next{background:var(--teal-soft);color:var(--next)}
+.guide-stats .stat-watch{background:var(--watch-soft);color:var(--watch)}
+.guide-stats .stat-answered{background:var(--chip);color:var(--ink)}
+.guide-hub .progress{max-width:520px;margin-top:16px}
+.guide-hub-actions{display:flex;flex-direction:column;gap:9px;min-width:228px}
+.guide-hub-actions .btn{text-align:center;justify-content:center}
+.guide-hub-note{grid-column:1 / -1;font-size:13.5px!important;border-top:1px solid var(--line);
+  padding-top:11px;margin-top:6px!important}
+#myGuide{scroll-margin-top:172px}
+@media (max-width:760px){
+  .guide-hub{grid-template-columns:1fr}
+  .guide-hub-actions{min-width:0}
+  .guide-hub-actions .btn{width:100%}
+  #myGuide{scroll-margin-top:178px}
+}
 @keyframes view-in{from{opacity:0}to{opacity:1}}
 [data-view].view-enter{animation:view-in .18s ease}
 @media (prefers-reduced-motion:reduce){[data-view].view-enter{animation:none}}
 
 /* Printing from the website link: content only, no chrome */
 @media print{
-  .topnav,.tabbar,.jump,.toast,.toolbar,.find,.paths,.feedback-panel,.viewbar{display:none!important}
+  .topnav,.tabbar,.jump,.toast,.toolbar,.find,.paths,.feedback-panel,.viewbar,.guide-hub-actions{display:none!important}
   [data-view][hidden]{display:block!important}
   .layout[data-view][hidden],.bottom-section[data-view][hidden]{display:grid!important}
   :root,:root[data-theme="dark"]{color-scheme:light;
@@ -688,8 +718,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   <nav class="topnav" aria-label="Jump to a section">
     <a class="brand" href="#top"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="13" r="7.5" style="fill:var(--amber)"/><circle cx="15.5" cy="17.5" r="5" style="fill:var(--amber)"/><circle cx="32.5" cy="17.5" r="5" style="fill:var(--amber)"/><path d="M24 20v8M24 28c-2.5 2-5 3-8 3.5M24 28c2.5 2 5 3 8 3.5M24 28v4.5" fill="none" style="stroke:var(--amber)" stroke-width="2.6" stroke-linecap="round"/><path d="M8 34c5.5-1 11 .2 16 3.2 5-3 10.5-4.2 16-3.2v7.5c-5.5-1-11 .2-16 3.2-5-3-10.5-4.2-16-3.2Z" style="fill:var(--nav-ink)"/></svg>Roots &amp; Rules</a>
     <a class="home-link" href="#top">Home</a>
-    <a href="#questionsPanel">Questions</a>
-    <a href="#feed">Your guide</a>
+    <a href="#myGuide">My guide</a>
     <a href="#panChecker">PAN check</a>
     <a href="#eligibilityPanel">Can I…?</a>
     <a href="#appDetails">Updates &amp; install</a>
@@ -706,9 +735,9 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   <div class="hero" id="homeView" data-view="home">
   <div class="hero-main">
   <h1>What do you need help with?</h1>
-  <p class="hero-example">Tap a topic, or answer a few questions for a guide shaped to you.</p>
+  <p class="hero-example">Tap a topic, or open My guide to build a guide shaped to you.</p>
   <p class="lede"><strong>Roots &amp; Rules</strong> explains NRI and OCI rules in plain language — your personal guide to OCI, PAN, tax and inheritance in India. <strong>Search or pick a topic</strong> and
-  you'll land in the right place — or answer a few questions and get a personal guide sorted into
+  you'll land in the right place — or build your personal guide in <strong>My guide</strong>, sorted into
   <strong>do now, plan next, and keep an eye on</strong>.
   Use it right here in your browser, or install it as an app — same guide either way.</p>
 
@@ -739,9 +768,9 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   </div>
 
   <div class="paths" aria-label="Ways to start">
-    <button class="path primary-path" type="button" data-go="questionsPanel">
-      <span class="path-main"><b>Build my personal guide</b>
-      <small>Answer a few questions — no names. Your guide builds as you answer, most urgent first.</small></span>
+    <button class="path primary-path" type="button" data-go="myGuide">
+      <span class="path-main"><b id="homeGuideTitle">My guide</b>
+      <small id="homeGuideSub">Not started yet — build it there: answer a few questions, no names, and your guide builds as you answer.</small></span>
       <span class="arrow" aria-hidden="true">→</span>
     </button>
     <button class="path" type="button" data-topic-go="firstOci">
@@ -762,18 +791,9 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   </div>
 
   <div class="hero-actions">
-  <div class="toolbar">
-    <button class="btn" id="exampleBtn" type="button">Just show me an example</button>
-    <button class="btn" id="resetBtn" type="button">Start again</button>
-    <a class="btn" href="#appDetails">Install as an app</a>
-    <a class="btn" href="#feedbackPanel">Give feedback</a>
-  </div>
-  <p class="status-line"><span class="freshness" id="freshnessBadge">Checking freshness…</span>
+  <p class="status-line" style="margin-top:16px"><span class="freshness" id="freshnessBadge">Checking freshness…</span>
     <span>No names asked · answers stay in this tab, never stored · general information, not tax advice</span>
   </p>
-
-  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
-  <p class="progress-label" id="progressLabel">0 of 0 questions answered — your guide updates as you go.</p>
   </div>
   </div>
 
@@ -792,22 +812,45 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
     </div>
   </nav>
 
-  <div class="layout" id="guideView" data-view="guide">
+  <div id="guideView" data-view="guide">
+  <section class="panel guide-hub" id="myGuide" aria-labelledby="guideHubTitle">
+    <div class="guide-hub-main">
+      <span class="guide-state" id="guideState">Not started</span>
+      <h2 id="guideHubTitle">My guide</h2>
+      <p id="guideHubText">This is the one place your guide lives: <strong>build it here</strong>
+      by answering a few questions, and the built guide shows here too — most urgent first.
+      No names asked.</p>
+      <div class="guide-stats" id="guideStats" hidden></div>
+      <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+      <p class="progress-label" id="progressLabel">No questions answered yet — start below and your guide builds as you go.</p>
+    </div>
+    <div class="guide-hub-actions">
+      <button class="btn primary" id="hubPrimaryBtn" type="button" data-target="questionsPanel">Build my guide</button>
+      <button class="btn" id="exampleBtn" type="button">Just show me an example</button>
+      <button class="btn" id="hubSecondaryBtn" type="button" data-target="questionsPanel" hidden>Change my answers</button>
+      <button class="btn" id="resetBtn" type="button" hidden>Start again</button>
+    </div>
+    <p class="guide-hub-note">One guide at a time, in this tab only — answers are never stored,
+    so a guide you built earlier can't be shown again here. Copy or download the summary at the
+    end of your guide to keep it; reloading or closing the tab clears it.</p>
+  </section>
+
+  <div class="layout">
     <section class="panel" id="questionsPanel" aria-label="Questions">
       <div class="questions-head">
         <h2>Answer a few questions</h2>
-        <p>Only what changes the rules for you. Skip anything you're unsure of — you can
-        change answers any time and your guide rebuilds itself.</p>
+        <p>Only what changes the rules for you. Skip anything you're unsure of — there's no
+        separate submit step: your guide builds beside (or below) as you answer, and changing
+        an answer rebuilds it.</p>
       </div>
       <div id="questions"></div>
     </section>
 
-    <section class="panel feed" id="feed" aria-label="Your personalised guide">
+    <section class="panel feed" id="feed" aria-label="My guide">
       <div class="guide-head">
-        <h2>Your guide</h2>
-        <a class="mini-btn" href="#top" style="text-decoration:none;display:inline-flex;align-items:center">↑ Search again</a>
+        <h2 id="feedTitle">Your guide will appear here</h2>
       </div>
-      <p class="sub-note" id="feedIntro">Answer the questions and this becomes your personal guide.</p>
+      <p class="sub-note" id="feedIntro">Answer the questions and your built guide appears here.</p>
       <div class="snapshot" id="snapshot"></div>
 
       <div class="feed-toolbar" id="feedToolbar" hidden>
@@ -895,6 +938,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       Spotted something wrong, missing or confusing?
       <a href="#feedbackPanel">Tell us →</a></p>
     </section>
+  </div>
   </div>
   <section class="panel pan-panel" id="panChecker" data-view="pan" aria-labelledby="panTitle">
     <div class="pan-head">
@@ -1121,7 +1165,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
     <section class="panel privacy-panel" aria-labelledby="privacyTitle">
       <h2 id="privacyTitle">Your answers &amp; privacy</h2>
   <div class="device-row">
-    <a class="btn" href="#feed">Go to my guide summary</a>
+    <a class="btn" href="#myGuide">Open My guide</a>
     <span class="privacy">Your answers live only in this open tab. Nothing is saved in
     your browser, uploaded, or stored anywhere else — closing or reloading the page
     clears them. To keep your guide, download or copy the summary from “My guide”
@@ -1131,7 +1175,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   </div>
 </div>
 
-<button class="jump" id="jumpBtn" type="button" hidden>See your guide ↓</button>
+<button class="jump" id="jumpBtn" type="button" hidden>See my guide ↓</button>
 
 <!-- Phones: bottom tabs. Wider screens use the top nav instead.
      Both are just navigation — the guide itself works the same
@@ -1140,10 +1184,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   <a href="#top" data-nav="top" class="active" aria-current="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
     Home</a>
-  <a href="#questionsPanel" data-nav="questionsPanel">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg>
-    Questions</a>
-  <a href="#feed" data-nav="feed">
+  <a href="#myGuide" data-nav="myGuide">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
     My guide</a>
   <a href="#panChecker" data-nav="panChecker">
@@ -3140,19 +3181,113 @@ function snapshotItems(){
   return items;
 }
 
+/* The My guide hub reflects the one guide in this tab: not started
+   (build it here), building, built, or the example. It also keeps
+   the Home card honest, so Home never offers a second, competing
+   "build" route — it just shows the state of the same guide. */
+function updateGuideHub(answered, total, feed){
+  var example = typeof isExample !== "undefined" && isExample;
+  var cards = feed.cards || []; /* same counts the guide itself shows */
+  var counts = { now:0, next:0, watch:0 };
+  cards.forEach(function(c){ if(counts[c.priority] != null) counts[c.priority]++; });
+  var stateEl = document.getElementById("guideState");
+  var textEl = document.getElementById("guideHubText");
+  var statsEl = document.getElementById("guideStats");
+  var primary = document.getElementById("hubPrimaryBtn");
+  var secondary = document.getElementById("hubSecondaryBtn");
+  var exampleBtn = document.getElementById("exampleBtn");
+  var resetBtn = document.getElementById("resetBtn");
+  var homeSub = document.getElementById("homeGuideSub");
+  var feedTitle = document.getElementById("feedTitle");
+  function stat(cls, label){
+    var sp = document.createElement("span");
+    sp.className = cls; sp.textContent = label; statsEl.appendChild(sp);
+  }
+  statsEl.innerHTML = "";
+  if(example || answered){
+    stat("stat-answered", answered + " of " + total + " answered");
+    stat("stat-now", counts.now + " do now");
+    stat("stat-next", counts.next + " plan next");
+    stat("stat-watch", counts.watch + " keep an eye on");
+    statsEl.hidden = false;
+  } else statsEl.hidden = true;
+
+  if(example){
+    stateEl.textContent = "Example guide";
+    textEl.innerHTML = "This is a <strong>built example</strong>, so you can see what a " +
+      "finished guide looks like. Change any answer to make it yours, or start again " +
+      "and build your own.";
+    primary.textContent = "See the example guide";
+    primary.dataset.target = "feed";
+    secondary.textContent = "Make it mine — change answers";
+    secondary.hidden = false;
+    exampleBtn.hidden = true;
+    resetBtn.hidden = false;
+    homeSub.textContent = "Example loaded — " + counts.now + " do now, " + counts.next +
+      " plan next. Open it to make it yours.";
+    feedTitle.textContent = "Example guide";
+  } else if(!answered){
+    stateEl.textContent = "Not started";
+    textEl.innerHTML = "This is the one place your guide lives: <strong>build it here</strong> " +
+      "by answering a few questions, and the built guide shows here too — most urgent " +
+      "first. No names asked.";
+    primary.textContent = "Build my guide";
+    primary.dataset.target = "questionsPanel";
+    secondary.hidden = true;
+    exampleBtn.hidden = false;
+    resetBtn.hidden = true;
+    homeSub.textContent = "Not started yet — build it there: answer a few questions, " +
+      "no names, and your guide builds as you answer.";
+    feedTitle.textContent = "Your guide will appear here";
+  } else if(answered < total){
+    stateEl.textContent = "Building";
+    textEl.innerHTML = "Your guide is <strong>already built below</strong> from the " +
+      answered + " answer" + (answered === 1 ? "" : "s") + " so far. Keep answering to " +
+      "sharpen it, or jump straight to it.";
+    primary.textContent = "See my guide";
+    primary.dataset.target = "feed";
+    secondary.textContent = "Continue answering";
+    secondary.hidden = false;
+    exampleBtn.hidden = true;
+    resetBtn.hidden = false;
+    homeSub.textContent = "Building — " + counts.now + " do now, " + counts.next +
+      " plan next so far. Open it to continue.";
+    feedTitle.textContent = "Your guide so far";
+  } else {
+    stateEl.textContent = "Built in this tab";
+    textEl.innerHTML = "Your <strong>built guide</strong> is below, most urgent first. " +
+      "Change any answer and it rebuilds; copy or download the summary at its end to keep it.";
+    primary.textContent = "See my built guide";
+    primary.dataset.target = "feed";
+    secondary.textContent = "Change my answers";
+    secondary.hidden = false;
+    exampleBtn.hidden = true;
+    resetBtn.hidden = false;
+    homeSub.textContent = "Built in this tab — " + counts.now + " do now, " + counts.next +
+      " plan next, " + counts.watch + " to keep an eye on.";
+    feedTitle.textContent = "Your built guide";
+  }
+  secondary.dataset.target = "questionsPanel";
+  /* The sticky bar carries just the state (the hub below has the
+     full progress), so the two don't repeat each other. A landing
+     message from a topic/search still overwrites this. */
+  var viewStatus = document.getElementById("viewStatus");
+  if(viewStatus && typeof currentView !== "undefined" && currentView === "guide")
+    viewStatus.textContent = stateEl.textContent +
+      (answered ? " · " + answered + " of " + total + " answered" : "");
+}
+
 function renderFeed(){
   var visible = QUESTIONS.filter(isVisible);
   var answered = visible.filter(isAnswered).length;
   document.getElementById("progressBar").style.width =
     (visible.length ? Math.round(answered / visible.length * 100) : 0) + "%";
-  document.getElementById("progressLabel").textContent =
-    answered + " of " + visible.length + " questions answered — your guide updates as you go.";
-  var viewStatus = document.getElementById("viewStatus");
-  if(viewStatus && typeof currentView !== "undefined" && currentView === "guide")
-    viewStatus.textContent = document.getElementById("progressLabel").textContent;
-
+  document.getElementById("progressLabel").textContent = answered
+    ? answered + " of " + visible.length + " questions answered — your guide updates as you go."
+    : "No questions answered yet — start below and your guide builds as you go.";
   var feed = processFeed(buildFeed());
   lastFeed = feed;
+  updateGuideHub(answered, visible.length, feed);
   syncTweakUi(feed);
   syncFeedToolbar(feed);
 
@@ -3187,7 +3322,7 @@ function renderFeed(){
       feed.cards.filter(function(c){return c.priority==="now";}).length + " thing(s) to do now, " +
       feed.cards.filter(function(c){return c.priority==="next";}).length + " to plan, " +
       feed.cards.filter(function(c){return c.priority==="watch";}).length + " to keep an eye on."
-    : "Answer the questions and this becomes your personal guide.";
+    : "Answer the questions — or load the example at the top of My guide — and your built guide appears here.";
 
   var cardsEl = document.getElementById("cards");
   cardsEl.innerHTML = "";
@@ -3196,7 +3331,7 @@ function renderFeed(){
     empty.className = "empty";
     empty.textContent = feed.allCards.length
       ? "Everything is filtered, hidden or switched off right now. Adjust “Adjust your guide” below — or Reset adjustments — to bring cards back."
-      : "Nothing here yet. Answer a question or two — or tap “Just show me an example” — and your personalised cards will appear here, most urgent first.";
+      : "Nothing here yet. Answer a question or two — or load the example at the top of My guide — and your personalised cards will appear here, most urgent first.";
     cardsEl.appendChild(empty);
   }
   feed.cards.forEach(function(c){
@@ -3333,7 +3468,8 @@ document.getElementById("resetBtn").addEventListener("click", function(){
   openStarterKey = null;
   isExample = false;
   renderQuestions(); renderFeed();
-  window.scrollTo({ top:0, behavior:"smooth" });
+  landOn(document.getElementById("myGuide"),
+    "Cleared — build a fresh guide here whenever you're ready");
 });
 document.getElementById("jumpBtn").addEventListener("click", function(){
   landOn(document.getElementById("feed"));
@@ -3929,14 +4065,10 @@ var TOPICS = [
     hint:"Choose “Planning to return to India” and the return plan will appear in your guide" }
 ];
 var SECTIONS_INDEX = [
-  { label:"Build my personal guide", kind:"Start",
-    desc:"Answer a few questions — do now, plan next, keep an eye on",
-    keywords:"start questions answer personalised personalized guide build begin questionnaire",
-    target:"questionsPanel" },
-  { label:"Your guide", kind:"Section",
-    desc:"Your cards, watchlist, what's needed from you, copy/download summary",
-    keywords:"guide cards summary copy download watchlist needed do now plan next",
-    target:"feed" },
+  { label:"My guide — build it, or see your built guide", kind:"Section",
+    desc:"Answer a few questions and your guide builds there: do now, plan next, keep an eye on, plus copy/download",
+    keywords:"my guide build start questions answer personalised personalized questionnaire cards summary copy download watchlist needed do now plan next example",
+    target:"myGuide" },
   { label:"Check a PAN number", kind:"Tool",
     desc:"Decode a PAN here, plus official links to verify status and fix records",
     keywords:"pan check decode verify holder type fourth character official inoperative",
@@ -3946,7 +4078,7 @@ var SECTIONS_INDEX = [
     keywords:"can i invest eligibility allowed mutual funds shares ppf nps property accounts voting business",
     target:"eligibilityPanel" },
   { label:"Adjust your guide", kind:"Section",
-    desc:"Pin, hide or reprioritise cards, switch topics on/off, add your own item",
+    desc:"In My guide: pin, hide or reprioritise cards, switch topics on/off, add your own item",
     keywords:"adjust tweak pin hide priority topics filter sort add own item custom",
     target:"tweakPanel" },
   { label:"Monthly updates & changelog", kind:"Section",
@@ -3981,7 +4113,7 @@ var SECTIONS_INDEX = [
    are untouched by switching — hidden sections keep their state. */
 var VIEWS = [
   { id:"home",  title:"Home", short:"Home", target:"top" },
-  { id:"guide", title:"Questions & your guide", short:"Questions & guide", target:"questionsPanel" },
+  { id:"guide", title:"My guide", short:"My guide", target:"myGuide" },
   { id:"pan",   title:"PAN check", short:"PAN check", target:"panChecker" },
   { id:"more",  title:"Updates, install & feedback", short:"Updates & more", target:"appDetails" }
 ];
@@ -4007,13 +4139,11 @@ function setNavActive(view, targetId){
   var tabTarget = view.id === "home" ? "top"
     : view.id === "pan" ? "panChecker"
     : view.id === "more" ? "appDetails"
-    : targetId === "questionsPanel" || targetId.indexOf("q-") === 0
-      ? "questionsPanel" : "feed";
+    : "myGuide";
   var topTarget = targetId;
   if(view.id === "home") topTarget = "top";
-  else if(view.id === "guide" &&
-      ["questionsPanel","feed","eligibilityPanel"].indexOf(targetId) === -1)
-    topTarget = tabTarget;
+  else if(view.id === "guide" && targetId !== "eligibilityPanel")
+    topTarget = "myGuide";
   else if(view.id === "more" &&
       ["appDetails","feedbackPanel"].indexOf(targetId) === -1)
     topTarget = "appDetails";
@@ -4033,6 +4163,7 @@ function targetTitle(view, targetId){
   if(targetId === "feed" || targetId.indexOf("card-") === 0 ||
      targetId === "tweakPanel")
     return "Your guide";
+  if(targetId === "myGuide") return "My guide";
   if(targetId === "eligibilityPanel") return "Can I…?";
   if(targetId === "feedbackPanel") return "Feedback";
   if(targetId === "updatesPanel") return "Monthly updates";
@@ -4051,7 +4182,7 @@ function updateViewBar(view, targetId){
     targetTitle(view, targetId || view.target);
   document.getElementById("viewStatus").textContent =
     view.id === "guide"
-      ? document.getElementById("progressLabel").textContent
+      ? document.getElementById("guideState").textContent
       : view.id === "pan"
         ? "Decoded on this device only — nothing saved or sent."
         : "Monthly rule checks, installing the app, feedback and privacy.";
@@ -4131,7 +4262,7 @@ function landOn(el, message, opts){
       var feedBack = document.getElementById("feed");
       if(feedBack) feedBack.scrollTop = feedScrollTop;
     }
-  } else if(["top","questionsPanel","panChecker","appDetails"].indexOf(targetId) !== -1){
+  } else if(["top","myGuide","questionsPanel","panChecker","appDetails"].indexOf(targetId) !== -1){
     window.scrollTo({ top:0, behavior:behavior });
   } else {
     el.scrollIntoView({ behavior:behavior, block:"start" });
@@ -4152,7 +4283,7 @@ function landOn(el, message, opts){
   if(message && view.id === "home") toast(message);
   lastTargetInView[view.id] = targetId;
 }
-var TARGET_ALIASES = { home:"top", guide:"questionsPanel",
+var TARGET_ALIASES = { home:"top", guide:"myGuide", myguide:"myGuide",
   questions:"questionsPanel", pan:"panChecker", more:"appDetails",
   updates:"appDetails", install:"appDetails", feedback:"feedbackPanel" };
 function goToTargetId(id, opts){
@@ -4163,7 +4294,7 @@ function goToTargetId(id, opts){
        never stored), so fall back to the guide that would hold it. */
     el = document.getElementById(
       id.indexOf("q-") === 0 ? "questionsPanel"
-      : id.indexOf("card-") === 0 ? "feed" : "homeView");
+      : id.indexOf("card-") === 0 ? "myGuide" : "homeView");
   }
   landOn(el, null, opts);
 }
@@ -4248,7 +4379,7 @@ function goTopic(topic){
     if(t.filter !== "all"){ t.filter = "all"; changed = true; }
     if(changed) renderFeed();
     landOn(document.getElementById("card-" + card.key),
-      "Here's the " + topic.label + " guidance in your guide");
+      "Here's the " + topic.label + " guidance in My guide");
     return;
   }
   var qEl = document.getElementById("q-" + topic.question);
@@ -4300,8 +4431,8 @@ function findResultsFor(query){
       var score = findScore(query, c.title, c.cat + " " + c.topic,
         c.why + " " + (c.steps || []).join(" "));
       if(score) out.push({ score:score + 2, label:c.title,
-        desc:PRIORITY_LABEL[c.priority] + " · " + c.cat + " — in your guide",
-        kind:"Your guide", go:function(){ goCard(c); } });
+        desc:PRIORITY_LABEL[c.priority] + " · " + c.cat + " — in My guide",
+        kind:"My guide", go:function(){ goCard(c); } });
     });
   }
   out.sort(function(a, b){ return b.score - a.score; });
@@ -4333,8 +4464,8 @@ function renderFind(){
     none.className = "find-none";
     var noneText = document.createElement("p");
     noneText.textContent = "Nothing on this page matches “" + query + "” yet. " +
-      "Try a shorter word — OCI, PAN, tax, property, inheritance — or build your " +
-      "personal guide and it will cover the topics that apply to you.";
+      "Try a shorter word — OCI, PAN, tax, property, inheritance — or build " +
+      "your guide in My guide; it covers the topics that apply to you.";
     none.appendChild(noneText);
     var requestBtn = document.createElement("button");
     requestBtn.type = "button";
@@ -4398,16 +4529,14 @@ document.querySelectorAll("[data-go]").forEach(function(b){
     landOn(document.getElementById(b.getAttribute("data-go")));
   });
 });
-document.getElementById("exampleBtn").addEventListener("click", function(){
-  setTimeout(function(){
-    landOn(document.getElementById("feed"),
-      "Example guide — change any answer to make it yours");
-  }, 60);
-});
-document.getElementById("resetBtn").addEventListener("click", function(){
-  findInput.value = "";
-  renderFind();
-  pushHash("top");
+/* Loading the example stays on the hub: the hub now shows the built
+   example's counts, and "See the example guide" is the one step to
+   its cards — no long glide past every question on a phone. Hub
+   jumps are instant for the same reason. */
+["hubPrimaryBtn","hubSecondaryBtn"].forEach(function(id){
+  document.getElementById(id).addEventListener("click", function(){
+    landOn(document.getElementById(this.dataset.target), null, { instant:true });
+  });
 });
 
 /* Nav highlighting follows the open section (setNavActive in the
