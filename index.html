@@ -38,6 +38,11 @@
   --amber:#e89d3d; --petrol:#004d60; --petrol-deep:#003847; --petrol-line:#003847;
   --on-petrol:#fff6e6; --on-petrol-muted:rgba(255,246,230,.88); --bark:#7c4a21;
   --nav-bg:#003847; --nav-ink:#fff6e6; --nav-muted:#c9d8d2; --nav-chip:rgba(255,246,230,.15);
+  /* Active nav link: a paler amber than --amber, because plain amber on
+     the translucent active chip is only ~3.7:1 — below the 4.5:1
+     minimum for text this size. This shade is ~5.6:1 in light mode
+     and ~6.8:1 in dark, so it needs no dark-mode override. */
+  --nav-active:#f7cd85;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -580,7 +585,7 @@ html{scrollbar-gutter:stable}
 .topnav{background:var(--nav-bg);border-bottom:3px solid var(--amber)}
 .topnav a{color:var(--nav-muted)}
 .topnav a:hover{color:var(--nav-ink);background:var(--nav-chip)}
-.topnav a.active{color:var(--amber);background:var(--nav-chip)}
+.topnav a.active{color:var(--nav-active);background:var(--nav-chip)}
 .topnav .brand{color:var(--nav-ink)}
 .topnav .brand:hover{background:none;color:var(--nav-ink)}
 .topnav .brand{gap:9px;padding-left:11px}
@@ -605,7 +610,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
 @media (max-width:760px){
   .tabbar{background:var(--nav-bg);border-top:2px solid var(--amber)}
   .tabbar a{color:var(--nav-muted)}
-  .tabbar a.active{color:var(--amber);background:var(--nav-chip)}
+  .tabbar a.active{color:var(--nav-active);background:var(--nav-chip)}
 }
 
 /* ---------- Progressive disclosure: one focused section at a time ----------
@@ -734,6 +739,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
     </span>
   </nav>
 
+  <main>
   <div class="hero" id="homeView" data-view="home">
   <div class="hero-main">
   <h1>What do you need help with?</h1>
@@ -1177,6 +1183,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   </div>
     </section>
   </div>
+  </main>
 </div>
 
 <button class="jump" id="jumpBtn" type="button" hidden>See my guide ↓</button>
