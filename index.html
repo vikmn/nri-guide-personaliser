@@ -612,26 +612,54 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
    section — Questions & your guide, PAN check, or Updates/install/
    feedback — instead of dumping everything on one long scroll. The top
    nav (wide screens) and bottom tabs (phones) stay put throughout, and
-   the section bar below them carries Home plus Previous/Next so the
-   reader always knows where they are and how to move on. Sections are
+   the section bar sticks under the top nav carrying a prominent
+   Back-to-Home button, a Home / section breadcrumb, why you landed
+   here, and Previous/Next — so however deep a topic pill or search
+   result lands you, the way back is always on screen. Returning Home
+   (or pressing the browser Back button) restores the exact scroll
+   position you left, so switching sections never loses your place.
+   Sections are
    only hidden once the script runs, so with no script the whole page
    is still there to scroll; printing shows everything too. */
-.viewbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;
+.viewbar{position:sticky;top:62px;z-index:5;
+  display:flex;flex-wrap:nowrap;gap:10px 14px;align-items:center;
   background:var(--panel);border:1px solid var(--line);border-radius:16px;
-  box-shadow:var(--shadow);padding:12px 16px;margin:0 0 18px}
+  box-shadow:var(--shadow);padding:9px 14px;margin:0 0 18px}
 .viewbar[hidden]{display:none!important}
+.viewbar .view-home{flex:none;background:var(--teal);border-color:var(--teal);
+  color:var(--on-teal);font-weight:700;font-size:14.5px;padding:9px 17px}
+.viewbar .view-home:hover{border-color:var(--marigold)}
 .viewbar-main{flex:1 1 200px;min-width:0}
 .viewbar-main .view-kicker{display:block;color:var(--muted);font-size:12.5px;
-  font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .viewbar-main strong{display:block;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
-  font-size:20px;line-height:1.25}
-.viewbar-main .view-status{display:block;color:var(--muted);font-size:13.5px;margin-top:1px}
-.viewbar-nav{display:flex;flex-wrap:wrap;gap:8px}
+  font-size:19px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewbar-main .view-status{display:-webkit-box;-webkit-box-orient:vertical;
+  -webkit-line-clamp:3;overflow:hidden;color:var(--muted);font-size:13.5px;margin-top:1px}
+.viewbar-nav{display:flex;flex:none;gap:8px}
 .viewbar .mini-btn{white-space:nowrap}
+/* A Previous/Next that would only duplicate Home (or wrap round to it)
+   keeps its space but is not shown, so the bar never reshuffles. */
+.viewbar .mini-btn[hidden]{display:inline-flex!important;visibility:hidden}
+.topnav .home-link{display:none}
+@media (min-width:1080px){.topnav .home-link{display:inline-flex}}
+/* Landings clear the sticky top nav plus the sticky section bar, and
+   the guide column sticks below both instead of sliding under them. */
+#questionsPanel,#feed,#panChecker,#appDetails,#eligibilityPanel,#tweakPanel,#feedbackPanel,.card,.q{scroll-margin-top:172px}
+@media (min-width:1024px){
+  .feed{top:172px;max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px)}
+}
+:focus:not(:focus-visible){outline:none}
 @media (max-width:760px){
-  .viewbar{padding:12px 14px}
-  .viewbar-nav{flex:1 1 100%}
-  .viewbar-nav .mini-btn{flex:1 1 0;justify-content:center;text-align:center}
+  .viewbar{top:58px;padding:8px 11px;gap:9px;border-radius:14px}
+  .viewbar .view-home{padding:8px 13px;font-size:14px}
+  .viewbar-main strong{font-size:17px}
+  .viewbar-main .view-status{font-size:13px}
+  /* Phones already have the bottom tab bar for moving between
+     sections; Previous/Next here would only make the sticky bar tall. */
+  .viewbar-nav{display:none}
+  #questionsPanel,#feed,#panChecker,#appDetails,#eligibilityPanel,#tweakPanel,#feedbackPanel,.card,.q{scroll-margin-top:178px}
 }
 @keyframes view-in{from{opacity:0}to{opacity:1}}
 [data-view].view-enter{animation:view-in .18s ease}
@@ -659,6 +687,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
 <div class="wrap" id="top">
   <nav class="topnav" aria-label="Jump to a section">
     <a class="brand" href="#top"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="13" r="7.5" style="fill:var(--amber)"/><circle cx="15.5" cy="17.5" r="5" style="fill:var(--amber)"/><circle cx="32.5" cy="17.5" r="5" style="fill:var(--amber)"/><path d="M24 20v8M24 28c-2.5 2-5 3-8 3.5M24 28c2.5 2 5 3 8 3.5M24 28v4.5" fill="none" style="stroke:var(--amber)" stroke-width="2.6" stroke-linecap="round"/><path d="M8 34c5.5-1 11 .2 16 3.2 5-3 10.5-4.2 16-3.2v7.5c-5.5-1-11 .2-16 3.2-5-3-10.5-4.2-16-3.2Z" style="fill:var(--nav-ink)"/></svg>Roots &amp; Rules</a>
+    <a class="home-link" href="#top">Home</a>
     <a href="#questionsPanel">Questions</a>
     <a href="#feed">Your guide</a>
     <a href="#panChecker">PAN check</a>
@@ -751,7 +780,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   <!-- Shown whenever a section other than Home is open: where you are,
        how far through the sections you are, and Home / Previous / Next. -->
   <nav class="viewbar" id="viewBar" aria-label="Section navigation" hidden>
-    <button class="mini-btn" type="button" id="viewHomeBtn">← Home</button>
+    <button class="mini-btn view-home" type="button" id="viewHomeBtn" aria-label="Back to Home — topics, search and ways to start">← Home</button>
     <div class="viewbar-main">
       <span class="view-kicker" id="viewKicker"></span>
       <strong id="viewTitle"></strong>
@@ -3940,8 +3969,11 @@ var SECTIONS_INDEX = [
    PAN check, and Updates/install/feedback. Every pill, path card,
    search result, nav link and in-page shortcut routes through landOn,
    which opens the section containing its target and lands on the
-   target inside it. The top nav / bottom tabs never move, the section
-   bar offers Home and Previous/Next, and the URL hash always names
+   target inside it. The top nav / bottom tabs never move, the sticky
+   section bar always offers the way back Home (with the reason you
+   landed where you did, kept on screen instead of a vanishing toast),
+   returning Home or using the browser Back button restores the scroll
+   position you left, and the URL hash always names
    where you are (#questionsPanel, #feed, #panChecker,
    #eligibilityPanel, #appDetails, #feedbackPanel, a card or a
    question) so a section can be linked to directly and the browser's
@@ -3956,6 +3988,12 @@ var VIEWS = [
 var currentView = "home";
 var currentTargetId = "top";
 var lastHashHandled = null;
+/* Where each place was scrolled to when you left it, so going back
+   (Home button, Previous/Next, browser Back/Forward) puts you exactly
+   where you were instead of dumping you at the top. In-memory only. */
+var scrollPositions = {};
+var feedScrollTop = 0;
+var lastTargetInView = { home:"top" };
 
 function viewById(id){
   return VIEWS.filter(function(v){ return v.id === id; })[0] || VIEWS[0];
@@ -3989,16 +4027,28 @@ function setNavActive(view, targetId){
       else a.removeAttribute("aria-current");
     });
 }
-function updateViewBar(view){
+function targetTitle(view, targetId){
+  if(targetId === "questionsPanel" || targetId.indexOf("q-") === 0)
+    return "Questions";
+  if(targetId === "feed" || targetId.indexOf("card-") === 0 ||
+     targetId === "tweakPanel")
+    return "Your guide";
+  if(targetId === "eligibilityPanel") return "Can I…?";
+  if(targetId === "feedbackPanel") return "Feedback";
+  if(targetId === "updatesPanel") return "Monthly updates";
+  return view.title;
+}
+function updateViewBar(view, targetId){
   var bar = document.getElementById("viewBar");
   bar.hidden = view.id === "home";
   if(view.id === "home") return;
   var i = VIEWS.indexOf(view);
-  var prev = VIEWS[(i - 1 + VIEWS.length) % VIEWS.length];
-  var next = VIEWS[(i + 1) % VIEWS.length];
+  var prev = VIEWS[i - 1];
+  var next = VIEWS[i + 1];
   document.getElementById("viewKicker").textContent =
-    "Section " + (i + 1) + " of " + VIEWS.length;
-  document.getElementById("viewTitle").textContent = view.title;
+    "Home / " + view.title;
+  document.getElementById("viewTitle").textContent =
+    targetTitle(view, targetId || view.target);
   document.getElementById("viewStatus").textContent =
     view.id === "guide"
       ? document.getElementById("progressLabel").textContent
@@ -4007,12 +4057,24 @@ function updateViewBar(view){
         : "Monthly rule checks, installing the app, feedback and privacy.";
   var prevBtn = document.getElementById("viewPrevBtn");
   var nextBtn = document.getElementById("viewNextBtn");
-  prevBtn.textContent = "← " + prev.short;
-  prevBtn.setAttribute("aria-label", "Previous section: " + prev.title);
-  prevBtn.dataset.target = prev.target;
-  nextBtn.textContent = next.short + " →";
-  nextBtn.setAttribute("aria-label", "Next section: " + next.title);
-  nextBtn.dataset.target = next.target;
+  /* No wrap-around, and no Previous that merely duplicates the Home
+     button beside it: those keep their space but stay hidden. */
+  var showPrev = !!prev && prev.id !== "home";
+  var showNext = !!next;
+  prevBtn.hidden = !showPrev;
+  prevBtn.disabled = !showPrev;
+  nextBtn.hidden = !showNext;
+  nextBtn.disabled = !showNext;
+  if(showPrev){
+    prevBtn.textContent = "← " + prev.short;
+    prevBtn.setAttribute("aria-label", "Previous section: " + prev.title);
+    prevBtn.dataset.target = prev.target;
+  }
+  if(showNext){
+    nextBtn.textContent = next.short + " →";
+    nextBtn.setAttribute("aria-label", "Next section: " + next.title);
+    nextBtn.dataset.target = next.target;
+  }
 }
 function showView(view, targetId){
   currentView = view.id;
@@ -4022,7 +4084,7 @@ function showView(view, targetId){
     el.hidden = !on;
     el.classList.toggle("view-enter", on);
   });
-  updateViewBar(view);
+  updateViewBar(view, currentTargetId);
   setNavActive(view, currentTargetId);
 }
 function pushHash(id){
@@ -4040,13 +4102,36 @@ function landOn(el, message, opts){
   var targetId = (el.id === "homeView" || el.id === "top")
     ? "top" : (el.id || view.target);
   var switching = currentView !== view.id;
+  /* Remember where this place was left, for a seamless return. */
+  scrollPositions[currentTargetId] = window.scrollY;
+  if(currentView === "guide"){
+    var feedEl = document.getElementById("feed");
+    if(feedEl) feedScrollTop = feedEl.scrollTop;
+  }
   showView(view, targetId);
   if(opts.hash !== false) pushHash(targetId);
+  /* Why you landed here stays in the sticky bar until you move on,
+     rather than flashing up as a toast over the content. */
+  if(message && view.id !== "home")
+    document.getElementById("viewStatus").textContent = message;
   /* "instant", not "auto": the stylesheet's smooth scroll-behavior
      would otherwise turn a section switch into a long glide past
      everything in between — the scroll this replaces. */
   var behavior = (opts.instant || switching) ? "instant" : "smooth";
-  if(["top","questionsPanel","panChecker","appDetails"].indexOf(targetId) !== -1){
+  /* Returning to a section by Previous/Next goes back to the exact
+     spot you left in it, not just its first panel. */
+  var restoreId = targetId;
+  if(opts.restore && targetId === view.target &&
+     lastTargetInView[view.id] &&
+     scrollPositions[lastTargetInView[view.id]] != null)
+    restoreId = lastTargetInView[view.id];
+  if(opts.restore && scrollPositions[restoreId] != null){
+    window.scrollTo({ top:scrollPositions[restoreId], behavior:"instant" });
+    if(view.id === "guide"){
+      var feedBack = document.getElementById("feed");
+      if(feedBack) feedBack.scrollTop = feedScrollTop;
+    }
+  } else if(["top","questionsPanel","panChecker","appDetails"].indexOf(targetId) !== -1){
     window.scrollTo({ top:0, behavior:behavior });
   } else {
     el.scrollIntoView({ behavior:behavior, block:"start" });
@@ -4064,7 +4149,8 @@ function landOn(el, message, opts){
         behavior === "smooth" ? 450 : 60);
     }
   }
-  if(message) toast(message);
+  if(message && view.id === "home") toast(message);
+  lastTargetInView[view.id] = targetId;
 }
 var TARGET_ALIASES = { home:"top", guide:"questionsPanel",
   questions:"questionsPanel", pan:"panChecker", more:"appDetails",
@@ -4087,15 +4173,15 @@ function initViews(){
       var id = a.getAttribute("href").slice(1);
       if(!id) return;
       event.preventDefault();
-      goToTargetId(id);
+      goToTargetId(id, { restore:id === "top" });
     });
   });
   document.getElementById("viewHomeBtn").addEventListener("click", function(){
-    goToTargetId("top");
+    goToTargetId("top", { restore:true });
   });
   ["viewPrevBtn","viewNextBtn"].forEach(function(id){
     document.getElementById(id).addEventListener("click", function(){
-      goToTargetId(this.dataset.target);
+      goToTargetId(this.dataset.target, { restore:true });
     });
   });
   function onHash(){
@@ -4106,10 +4192,10 @@ function initViews(){
     if(!id || id === "example"){
       if(id === "example") loadExample();
       landOn(document.getElementById(id ? "feed" : "homeView"), null,
-        { hash:false, instant:true, focus:false });
+        { hash:false, instant:true, focus:false, restore:!id });
       return;
     }
-    goToTargetId(id, { hash:false, instant:true, focus:false });
+    goToTargetId(id, { hash:false, instant:true, focus:false, restore:true });
   }
   window.addEventListener("hashchange", onHash);
   window.addEventListener("popstate", onHash);
