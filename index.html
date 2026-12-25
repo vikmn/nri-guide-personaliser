@@ -137,8 +137,8 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .note{color:var(--muted);font-size:13.5px;margin-top:18px}
 .jump{display:none}
 @media (max-width:900px){
-  .jump{display:block;position:fixed;left:50%;transform:translateX(-50%);
-    bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  .jump{display:block;position:fixed;left:50%;transform:translateX(-50%);max-width:92vw;white-space:nowrap;
+    bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     z-index:5;background:var(--teal);color:var(--on-teal);border:0;border-radius:999px;
     padding:13px 24px;min-height:48px;font:700 15px system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
 }
@@ -451,7 +451,9 @@ img,svg{max-width:100%}
 .topnav a.active{color:var(--teal);background:var(--teal-soft)}
 .topnav .topnav-note{display:none;color:var(--muted);font-size:13px;font-weight:600}
 .tabbar{display:none}
-.jump{display:none!important}
+/* Persona pass: on phones the guide sits below every question, so a
+   floating jump to it appears once cards exist and it is off screen. */
+.jump[hidden]{display:none!important}
 .mini-btn{min-height:44px}
 .opt{min-height:44px}
 
@@ -869,6 +871,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
         <h3>Can I…? Investing and other rights from overseas</h3>
         <p id="eligibilityIntro">Answer the status question and this identifies what someone in
         your position can generally do in India — and what is closed or conditional.</p>
+        <p style="margin-top:10px"><button class="mini-btn start-btn" type="button" id="eligibilityStatusBtn">Answer the status question →</button></p>
         <ul class="eligibility-list" id="eligibilityList"></ul>
       </div>
 
@@ -967,6 +970,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       </div>
     </form>
 
+    <p style="margin-top:14px"><button class="mini-btn" type="button" id="panGuideBtn">No PAN, inoperative, or the record looks wrong? Put the PAN fix in My guide →</button></p>
     <div class="pan-result" id="panResult" aria-live="polite"></div>
 
     <details class="pan-official">
@@ -1321,6 +1325,8 @@ var CONTENT_LAST_CHECKED = "2026-12-25";
 var CONTENT_NEXT_CHECK = "2027-01-01";
 var CONTENT_CHANGELOG = [
   { date:"25 December 2026",
+    note:"Persona pass: the site was walked through as a first-OCI applicant, an OCI holder near 50 with a new passport, a Gulf NRI with property and rent, a US investor, a parent of a minor with no OCI, someone planning to return, a search-only visitor and a PAN checker with no PAN. Fixes: a \u201cSee my guide\u201d jump now appears on phones once answering creates cards below the questions (topic-first visitors previously had no sign their answer had produced anything); \u201cCan I\u2026?\u201d without a status answer now has a button straight to that question and no longer shows guide-adjustment controls for an empty guide; tapping First OCI no longer silently overwrites a \u201cforeign citizen, no OCI yet\u201d answer, and says when it sets the status for you; search understands plain words like renounce, citizenship, baby, newborn, retire, pension, loan, mortgage and capital gains; contradictory multi-answers (Both + India, Not sure + a specific record, Same details + Lost passport, A mix + one status) now clear each other; Start again needs a second tap so a guide cannot be wiped by accident; pinning/hiding/filtering the example no longer silently turns it into your own guide; a copied/downloaded summary includes every card even when the guide is filtered; returning-to-India wording no longer treats India as your current tax residence; and the PAN checker now routes people with no PAN or an inoperative one into their guide." },
+  { date:"25 December 2026",
     note:"Full source-validation pass: every claim re-checked against official sources (listed under Updates), and anything that could not be verified removed or rewritten as a check-first prompt. Corrections include the Income-tax Act, 2025 renumbering (Forms 145/146, 41/41A, 128, 131 and 168 replace 15CA/15CB, 10F, 13, 16A and 26AS/AIS), the 120-day/₹15-lakh and deemed-residence exceptions, PIO cards no longer being convertible or valid for travel after 31 December 2025 (fresh OCI application instead), e-OCI replacing physical booklets for new/corrected records, Aadhaar enrolment rules for NRIs vs OCI holders, PPF deposits being allowed until maturity, and the limited eligibility for e-Visa ETA transfer." },
   { date:"25 December 2026",
     note:"Updated-passport scenarios added as a question and guide cards of their own: same-details renewal vs changed name/date of birth/gender, nationality change or second passport, lost/stolen/damaged replacement, address/marital changes, travel or visa/eVisa/residence status linked to the old passport, a child's renewal, and a passport expiring or expired — plus the downstream cascade (OCI, PAN record, bank/broker/fund KYC, bookings) that no single update covers. OCI wording aligned to the current portal: online passport update at any age, personal-particulars route where details changed, travel allowed while an update is processing, e-OCI after approval, and the US$25 late-update penalty waived until 31 December 2026." },
@@ -1437,8 +1443,25 @@ function choose(q, value){
     var arr = (state[q.id] || []).slice();
     var i = arr.indexOf(value);
     if(i === -1){
-      if(value === "none" || value === "neither") arr = [value];
-      else { arr = arr.filter(function(x){ return x !== "none" && x !== "neither"; }); arr.push(value); }
+      /* Persona pass: answers that contradict the rest of the list
+         ("Both" + "India", "Not sure" + a specific record, "Same
+         details" + "Lost passport", "A mix" + one child status)
+         clear each other instead of building a guide from both. */
+      var exclusive = { filing:["both","unsure"], documents:["unsure"],
+        passportChange:["unsure"], childStatus:["mixed"] }[q.id] || [];
+      if(value === "none" || value === "neither" || exclusive.indexOf(value) !== -1)
+        arr = [value];
+      else {
+        arr = arr.filter(function(x){
+          return x !== "none" && x !== "neither" && exclusive.indexOf(x) === -1;
+        });
+        if(q.id === "passportChange"){
+          var conflicts = ["details","nationality","lost","family"];
+          if(value === "same") arr = arr.filter(function(x){ return conflicts.indexOf(x) === -1; });
+          else if(conflicts.indexOf(value) !== -1) arr = arr.filter(function(x){ return x !== "same"; });
+        }
+        arr.push(value);
+      }
     } else arr.splice(i, 1);
     state[q.id] = arr;
   } else {
@@ -1465,7 +1488,7 @@ function label(id, value){
   return pair ? pair[1] : value;
 }
 var COUNTRY = { uk:"the UK", us:"the US", ca:"Canada", gulf:"the Gulf", eu:"the EU/EEA",
-  au:"Australia/NZ", returning:"India (returning)", other:"your country of residence" };
+  au:"Australia/NZ", returning:"your current country of residence", other:"your country of residence" };
 
 /* ---------- "Can I…?" eligibility ----------
    Identifies, from status + country of residence, what an overseas
@@ -2263,7 +2286,7 @@ function appendCardActions(el, card){
   pinBtn.setAttribute("aria-pressed", card.pinned ? "true" : "false");
   pinBtn.textContent = card.pinned ? "Pinned — unpin" : "Pin to top";
   pinBtn.addEventListener("click", function(){
-    isExample = false;
+    /* tweaking the example keeps it labelled an example */
     toggleInList(t.pinned, card.key);
     rerenderKeepingFocus('[data-pin-for="' + card.key + '"]');
   });
@@ -2274,7 +2297,7 @@ function appendCardActions(el, card){
     delBtn.type = "button"; delBtn.className = "mini-btn";
     delBtn.textContent = "Delete my item";
     delBtn.addEventListener("click", function(){
-      isExample = false;
+      /* tweaking the example keeps it labelled an example */
       t.custom = t.custom.filter(function(item){ return item.id !== card.id; });
       delete t.priorities[card.key];
       renderFeed();
@@ -2289,7 +2312,7 @@ function appendCardActions(el, card){
     hideBtn.setAttribute("aria-pressed", card.isHidden ? "true" : "false");
     hideBtn.textContent = card.isHidden ? "Unhide" : "Hide";
     hideBtn.addEventListener("click", function(){
-      isExample = false;
+      /* tweaking the example keeps it labelled an example */
       toggleInList(t.hidden, card.key);
       if(t.showHidden) rerenderKeepingFocus('[data-hide-for="' + card.key + '"]');
       else { renderFeed(); document.getElementById("tweakHeading").focus(); }
@@ -2318,7 +2341,7 @@ function appendCardActions(el, card){
     select.appendChild(opt);
   });
   select.addEventListener("change", function(){
-    isExample = false;
+    /* tweaking the example keeps it labelled an example */
     t.priorities[card.key] = select.value;
     rerenderKeepingFocus('[data-priority-for="' + card.key + '"]');
     toast("Priority changed — your guide has reordered");
@@ -2377,7 +2400,7 @@ function syncTweakUi(feed){
     chip.setAttribute("aria-pressed", included ? "true" : "false");
     chip.textContent = topic + (included ? "" : " (off)");
     chip.addEventListener("click", function(){
-      isExample = false;
+      /* tweaking the example keeps it labelled an example */
       toggleInList(t.hiddenTopics, topic);
       rerenderKeepingFocus('[data-topic="' + topic + '"]');
       toast(included ? topic + " topics hidden from your guide" : topic + " topics back in your guide");
@@ -2394,14 +2417,14 @@ function syncTweakUi(feed){
 
 document.querySelectorAll("[data-feed-filter]").forEach(function(b){
   b.addEventListener("click", function(){
-    isExample = false;
+    /* tweaking the example keeps it labelled an example */
     tweaks().filter = b.getAttribute("data-feed-filter");
     renderFeed();
   });
 });
 document.querySelectorAll("[data-feed-sort]").forEach(function(b){
   b.addEventListener("click", function(){
-    isExample = false;
+    /* tweaking the example keeps it labelled an example */
     tweaks().sort = b.getAttribute("data-feed-sort");
     renderFeed();
   });
@@ -2410,13 +2433,13 @@ document.getElementById("changeAnswersBtn").addEventListener("click", function()
   landOn(document.getElementById("questionsPanel"));
 });
 document.getElementById("showHiddenBtn").addEventListener("click", function(){
-  isExample = false;
+  /* tweaking the example keeps it labelled an example */
   var t = tweaks();
   t.showHidden = !t.showHidden;
   renderFeed();
 });
 document.getElementById("resetTweaksBtn").addEventListener("click", function(){
-  isExample = false;
+  /* tweaking the example keeps it labelled an example */
   var custom = tweaks().custom;
   state.feedTweaks = defaultTweaks();
   state.feedTweaks.custom = custom;
@@ -3166,7 +3189,9 @@ var lastFeed = null;
 
 function snapshotItems(){
   var items = [];
-  if(state.residence) items.push("Lives in " + label("residence", state.residence));
+  if(state.residence) items.push(state.residence === "returning"
+    ? "Planning to return to India"
+    : "Lives in " + label("residence", state.residence));
   if(state.status) items.push(label("status", state.status));
   if(state.age) items.push("Age " + label("age", state.age).toLowerCase());
   if(state.passport && state.passport !== "no")
@@ -3299,7 +3324,8 @@ function renderFeed(){
 
   var elig = feed.eligibility;
   document.getElementById("eligibilityIntro").textContent = elig.known
-    ? "For " + elig.who + (state.residence ? " living in " + (COUNTRY[state.residence] || "your country of residence") : "") +
+    ? "For " + elig.who + (state.residence === "returning" ? ", planning to return to India"
+        : state.residence ? " living in " + (COUNTRY[state.residence] || "your country of residence") : "") +
       ", these are the routes generally open, conditional or closed. Product terms vary — confirm before applying."
     : "Answer the status question and this identifies what someone in your position can generally do in India — and what is closed or conditional.";
   var eligList = document.getElementById("eligibilityList");
@@ -3322,7 +3348,12 @@ function renderFeed(){
       feed.cards.filter(function(c){return c.priority==="now";}).length + " thing(s) to do now, " +
       feed.cards.filter(function(c){return c.priority==="next";}).length + " to plan, " +
       feed.cards.filter(function(c){return c.priority==="watch";}).length + " to keep an eye on."
-    : "Answer the questions — or load the example at the top of My guide — and your built guide appears here.";
+    : "Answer the questions \u2014 or load the example at the top of My guide \u2014 and your built guide appears here.";
+  /* Aadhaar cards start switched off (see Adjust your guide); say so
+     where the guide is, not only in the adjustment panel below. */
+  if(feed.allCards.some(function(c){ return c.topicHidden && c.topic === "Aadhaar"; }))
+    document.getElementById("feedIntro").textContent +=
+      " Aadhaar guidance is switched off \u2014 turn it on under \u201cAdjust your guide\u201d below if you want it.";
 
   var cardsEl = document.getElementById("cards");
   cardsEl.innerHTML = "";
@@ -3398,6 +3429,11 @@ function renderFeed(){
   });
 
   document.getElementById("feedActions").hidden = !feed.cards.length;
+  /* Persona pass: no "Adjust your guide" controls for an empty guide,
+     and "Can I\u2026?" offers the status question instead of describing it. */
+  document.getElementById("tweakPanel").hidden = !feed.allCards.length;
+  document.getElementById("eligibilityStatusBtn").hidden = !!elig.known;
+  if(typeof syncJumpBtn === "function") syncJumpBtn();
 }
 
 /* ---------- Summary export ---------- */
@@ -3414,7 +3450,13 @@ function summaryText(){
     });
     lines.push("");
   }
-  lastFeed.cards.forEach(function(c){
+  /* Persona pass: a summary copied while the guide is filtered to
+     "Do now" used to silently omit everything else. */
+  var summaryCards = (lastFeed.allCards || lastFeed.cards)
+    .filter(function(c){ return !c.isHidden && !c.topicHidden; });
+  if(summaryCards.length !== lastFeed.cards.length)
+    lines.push("(Includes every card in your guide, not just the ones currently filtered on screen.)", "");
+  summaryCards.forEach(function(c){
     lines.push("[" + PRIORITY_LABEL[c.priority].toUpperCase() + "] " + c.title + " (" + c.cat + ")");
     var doneSteps = progressFor(c.key);
     if(doneSteps.length)
@@ -3463,7 +3505,19 @@ document.getElementById("exampleBtn").addEventListener("click", function(){
   loadExample();
   toast("Example loaded — change any answer to make it yours");
 });
+var resetArmed = false;
 document.getElementById("resetBtn").addEventListener("click", function(){
+  /* Persona pass: one stray tap used to wipe a built guide. */
+  if(!resetArmed){
+    resetArmed = true;
+    this.textContent = "Tap again to clear everything";
+    toast("This clears your answers and guide in this tab \u2014 tap again to confirm");
+    var btn = this;
+    setTimeout(function(){ resetArmed = false; btn.textContent = "Start again"; }, 5000);
+    return;
+  }
+  resetArmed = false;
+  this.textContent = "Start again";
   state = {};
   openStarterKey = null;
   isExample = false;
@@ -3471,15 +3525,41 @@ document.getElementById("resetBtn").addEventListener("click", function(){
   landOn(document.getElementById("myGuide"),
     "Cleared — build a fresh guide here whenever you're ready");
 });
+/* Persona pass (topic-first, on a phone): answering the question a
+   topic pill landed on created its card far below every remaining
+   question, with nothing on screen saying so. The jump button now
+   appears whenever the guide has cards and is off screen \u2014 labelled
+   with the topic you came for when there is one. */
+var pendingTopic = null;
+var feedOnScreen = false;
+function syncJumpBtn(){
+  var btn = document.getElementById("jumpBtn");
+  var inGuide = typeof currentView !== "undefined" && currentView === "guide";
+  var count = lastFeed && lastFeed.allCards ? lastFeed.allCards.length : 0;
+  var show = inGuide && count > 0 && !feedOnScreen &&
+    window.scrollY < document.getElementById("feed").offsetTop - 200;
+  btn.hidden = !show;
+  if(show){
+    var card = pendingTopic && typeof topicCard === "function"
+      ? topicCard(pendingTopic) : null;
+    btn.textContent = card
+      ? "See it in my guide \u2193"
+      : "See my guide \u00b7 " + count + (count === 1 ? " card" : " cards") + " \u2193";
+  }
+}
 document.getElementById("jumpBtn").addEventListener("click", function(){
-  landOn(document.getElementById("feed"));
+  var card = pendingTopic && typeof topicCard === "function"
+    ? topicCard(pendingTopic) : null;
+  if(card && typeof goCard === "function"){ pendingTopic = null; goCard(card); }
+  else landOn(document.getElementById("feed"));
 });
 if("IntersectionObserver" in window){
-  var jumpBtn = document.getElementById("jumpBtn");
   new IntersectionObserver(function(entries){
-    jumpBtn.style.display = entries[0].isIntersecting ? "none" : "";
-  }, { rootMargin:"-40% 0px -40% 0px" }).observe(document.getElementById("feed"));
+    feedOnScreen = entries[0].isIntersecting;
+    syncJumpBtn();
+  }, { rootMargin:"-30% 0px -30% 0px" }).observe(document.getElementById("feed"));
 }
+window.addEventListener("scroll", syncJumpBtn, { passive:true });
 
 /* ---------- Installable PWA ----------
    Manifest + icons are in assets/ (linked in <head>). Chrome no longer
@@ -4010,7 +4090,7 @@ updatePanCount();
 var TOPICS = [
   { id:"firstOci", label:"Get my first OCI",
     desc:"Never had one? Eligibility routes, documents needed, and how applying works",
-    keywords:"first oci apply application new fresh never had eligible eligibility qualify descent spouse former citizen documents proof origin",
+    keywords:"first oci apply application new fresh never had eligible eligibility qualify descent spouse former citizen citizenship documents proof origin baby newborn child wife husband partner marriage",
     cats:["OCI"], matchTitle:"first oci", question:"status",
     hint:"Choose “I want my first OCI” and your application guide will appear" },
   { id:"passport", label:"New / updated passport scenarios",
@@ -4025,22 +4105,22 @@ var TOPICS = [
     hint:"Tell us your status and the OCI guidance for you will appear in your guide" },
   { id:"pan", label:"PAN status & fixes",
     desc:"Resident-looking record, inoperative PAN, applying or correcting",
-    keywords:"pan inoperative resident correction apply form 95 93 cr-01 protean uti address status operative",
+    keywords:"pan inoperative resident correction apply form 95 93 cr-01 protean uti address status operative no pan new pan aadhaar link linking",
     cats:["PAN"], question:"pan",
     hint:"Tell us your PAN situation and the fix for it will appear in your guide" },
   { id:"documents", label:"Documents & records beyond PAN/Aadhaar",
     desc:"KYC and FATCA/CRS status, nominations, power of attorney, TRC/Form 41, OTP access, surrender certificate",
-    keywords:"documents records kyc ckyc fatca crs nomination nominee power of attorney poa apostille trc tax residency certificate form 41 41a otp mobile surrender renunciation voter epic driving licence checklist missing",
+    keywords:"documents records kyc ckyc fatca crs nomination nominee power of attorney poa apostille trc tax residency certificate form 41 41a otp mobile surrender renunciation renounce renouncing citizenship voter epic driving licence checklist missing aadhaar link linking",
     cats:["Documents"], question:"documents",
     hint:"Pick which records might be missing or out of date — or “Not sure” for the full NRI records checklist" },
   { id:"tax", label:"Tax & filing",
     desc:"Tax residence, day counts, Indian returns, UK/US reporting, TDS refunds",
-    keywords:"tax filing return itr residence resident days tds refund rent interest treaty uk self assessment fbar fatca pfic hmrc",
+    keywords:"tax filing return itr residence resident days tds refund rent interest treaty uk self assessment fbar fatca pfic hmrc capital gains pension retire retirement",
     cats:["Tax residence","Tax filing","UK reporting","US reporting","Status"], question:"residence",
     hint:"Start with where you live — tax residence drives the rest" },
   { id:"money", label:"Money, accounts & investing",
     desc:"NRE/NRO, mutual funds, shares, PPF/EPF, moving money out",
-    keywords:"money account nre nro invest mutual fund shares demat pis ppf epf nps repatriate transfer bank deposit kyc",
+    keywords:"money account nre nro invest mutual fund shares demat pis ppf epf nps repatriate repatriation transfer bank deposit kyc loan mortgage pension retire retirement capital gains 15ca 15cb form 145 146 joint",
     cats:["Banking","Investments","EPF / PPF","Repatriation"], question:"assets",
     hint:"Pick what you hold in India and the money guidance will appear in your guide" },
   { id:"property", label:"Property in India",
@@ -4050,12 +4130,12 @@ var TOPICS = [
     hint:"Pick “Property / land” (or the buy-property goal) and this will appear in your guide" },
   { id:"inheritance", label:"Inheritance & wills",
     desc:"Expecting or recently inherited, nominations, wills in two countries",
-    keywords:"inheritance inherit will probate succession nomination parents death legal heir transmission gift",
+    keywords:"inheritance inherit will probate succession nomination parents death died legal heir transmission gift",
     cats:["Inheritance","Wills","Children · inheritance"], question:"inheritance",
     hint:"Tell us where inheritance stands and the preparation steps will appear in your guide" },
   { id:"children", label:"Children & family",
     desc:"Child OCI, minor accounts, clubbing, guardianship, study in India",
-    keywords:"children child minor kids son daughter guardian guardianship clubbing junior isa study school",
+    keywords:"children child minor kids son daughter guardian guardianship clubbing junior isa study school baby newborn university fees",
     cats:null, catPrefix:"Children", question:"children",
     hint:"Tell us about children under 18 and the rules for minors will appear in your guide" },
   { id:"returning", label:"Returning to India",
@@ -4217,6 +4297,7 @@ function showView(view, targetId){
   });
   updateViewBar(view, currentTargetId);
   setNavActive(view, currentTargetId);
+  if(typeof syncJumpBtn === "function") syncJumpBtn();
 }
 function pushHash(id){
   if(!id) return;
@@ -4356,13 +4437,18 @@ function topicCard(topic){
   return matches[0] || null;
 }
 function goTopic(topic){
-  if(topic.id === "firstOci" && !has("status","oci") && !has("status","nri") && !has("status","pio")){
-    if(!has("status","considering")){
-      isExample = false;
-      state.status = "considering";
-      renderQuestions();
-      renderFeed();
-    }
+  pendingTopic = topic;
+  /* Persona pass: exploring First OCI (for a spouse/child, or as a
+     foreign citizen who said "no OCI yet") used to silently rewrite
+     the status answer. Only an unanswered status is set \u2014 and the
+     landing message below says so. */
+  var autoSetStatus = false;
+  if(topic.id === "firstOci" && !state.status){
+    isExample = false;
+    state.status = "considering";
+    autoSetStatus = true;
+    renderQuestions();
+    renderFeed();
   }
   var card = topicCard(topic);
   if(card){
@@ -4378,8 +4464,11 @@ function goTopic(topic){
     }
     if(t.filter !== "all"){ t.filter = "all"; changed = true; }
     if(changed) renderFeed();
+    pendingTopic = null;
     landOn(document.getElementById("card-" + card.key),
-      "Here's the " + topic.label + " guidance in My guide");
+      autoSetStatus
+        ? "We set your status to \u201cI want my first OCI\u201d \u2014 change it in the questions if that's not you"
+        : "Here's the " + topic.label + " guidance in My guide");
     return;
   }
   var qEl = document.getElementById("q-" + topic.question);
@@ -4419,7 +4508,16 @@ function findResultsFor(query){
   SECTIONS_INDEX.forEach(function(s){
     var score = findScore(query, s.label, s.keywords, s.desc);
     if(score) out.push({ score:score, label:s.label, desc:s.desc, kind:s.kind,
-      go:function(){ landOn(document.getElementById(s.target)); } });
+      go:function(){
+        /* Adjust panel is hidden until a guide exists. */
+        if(s.target === "tweakPanel" &&
+           document.getElementById("tweakPanel").hidden){
+          landOn(document.getElementById("myGuide"),
+            "Build your guide first \u2014 then you can pin, hide and reprioritise its cards");
+          return;
+        }
+        landOn(document.getElementById(s.target));
+      } });
   });
   TOPICS.forEach(function(topic){
     var score = findScore(query, topic.label, topic.keywords, topic.desc);
@@ -4523,6 +4621,16 @@ document.querySelectorAll("[data-topic-go]").forEach(function(b){
     })[0];
     if(topic) goTopic(topic);
   });
+});
+document.getElementById("eligibilityStatusBtn").addEventListener("click", function(){
+  landOn(document.getElementById("q-status"),
+    "Tell us your status and \u201cCan I\u2026?\u201d becomes specific to you",
+    { instant:true });
+});
+document.getElementById("panGuideBtn").addEventListener("click", function(){
+  landOn(document.getElementById("q-pan"),
+    "Tell us your PAN situation and the fix for it will appear in your guide",
+    { instant:true });
 });
 document.querySelectorAll("[data-go]").forEach(function(b){
   b.addEventListener("click", function(){
