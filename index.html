@@ -325,49 +325,47 @@ a.mini-btn{display:inline-flex;align-items:center;text-decoration:none}
 .changelog li strong{color:var(--ink)}
 
 /* ---------- Feedback ---------- */
-/* Compact around the embedded form: the spacing between the form's
-   own questions lives inside Tally's iframe, beyond this page's CSS,
-   so the panel, box and embed wrapper keep their padding and gaps
-   tight rather than stacking three generous insets around it. */
-.panel.feedback-panel{padding:16px 18px}
-.feedback-panel h2{font-size:20px}
-.feedback-intro{color:var(--muted);font-size:14.5px;margin-top:4px;max-width:72ch}
+/* The questions come from Tally's iframe, whose fields this page's
+   CSS cannot reach — so instead of boxing the embed inside the
+   section (which is what made it read as an outside form pasted
+   in), there is no box at all: one heading, a short intro, then
+   the questions flowing straight on from it on the same surface,
+   at the same measure as the guide's own question column.
+   That surface is the book's warm paper in both themes, because
+   the form's own text is dark and its background is transparent;
+   making the whole section the sheet of paper — rather than a
+   white card nested inside a dark panel — keeps it looking like
+   part of the page. The local palette below restyles everything
+   in the section (curating board included) to match. */
+.panel.feedback-panel{padding:18px 20px;color-scheme:light;
+  background:#fffdf7;border-color:#e0d3ba;color:#16333d;
+  --panel:#fffdf7; --ink:#16333d; --muted:#57665f; --line:#e0d3ba;
+  --teal:#004d60; --teal-soft:#ddeae7; --marigold:#955c00;
+  --marigold-soft:#faecd0; --now:#a93424; --chip:#f0e7d3;
+  --on-teal:#fff6e6; --next:#004d60; --watch:#71560f; --watch-soft:#f5ead0}
+.feedback-main{max-width:740px}
+.feedback-panel h2{font-size:22px}
+.feedback-intro{color:var(--muted);font-size:15px;margin-top:5px;max-width:68ch}
 .feedback-intro strong{color:var(--ink)}
-.feedback-how{color:var(--muted);font-size:13.5px;margin-top:9px;max-width:78ch}
-.feedback-how strong{color:var(--ink)}
-.tally-box{margin-top:10px;border:1.5px solid var(--teal);border-radius:18px;
-  padding:12px 14px;background:var(--teal-soft)}
-/* Same treatment as the page headings: Georgia with the amber rule. */
-.tally-box h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
-  font-weight:650;font-size:20px;
-  background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no-repeat;
-  padding-bottom:6px}
-.tally-box>p{color:var(--muted);font-size:14.5px;margin-top:5px;max-width:72ch}
-.tally-box>p strong{color:var(--ink)}
-.tally-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
-.tally-note{color:var(--muted);font-size:13.5px}
-/* Embedded form, styled as a sheet of the book's warm paper in both
-   themes — the form's own text is dark (its fields live in Tally's
-   iframe, beyond this page's CSS), so it must not sit on the
-   dark-mode panel colour; the transparent iframe background lets
-   this paper show through. The amber top edge echoes the header
-   rule, and the border/radius/shadow match the site's panels.
-   The iframe starts at a fixed height; Tally's embed script grows
-   it to fit. */
-.tally-embed{margin-top:10px;background:#fffdf7;border:1px solid #e0d3ba;
-  border-top:3px solid var(--amber);border-radius:14px;
-  box-shadow:var(--shadow);padding:6px 8px}
-.tally-embed:focus-within{outline:3px solid var(--marigold);outline-offset:2px}
+/* No border, background or padding of its own — the transparent
+   iframe lets the section's paper show through, so the questions
+   simply continue down the page. It starts at a fixed height;
+   Tally's embed script grows it to fit. */
+.tally-embed{margin-top:8px}
 .tally-embed iframe{display:block;width:100%;border:0;min-height:464px;
   color-scheme:light}
-.tally-loading{color:#57665f;font-size:14.5px;margin:6px 4px}
+.tally-loading{color:var(--muted);font-size:14.5px;margin:10px 0}
 .tally-loading::before{content:"";display:inline-block;width:9px;height:9px;
   border-radius:99px;background:var(--amber);margin-right:9px}
+/* Provenance and the fallback link as quiet small print under the
+   questions, not a banner above them. */
+.feedback-foot{color:var(--muted);font-size:13px;margin-top:2px;max-width:72ch}
+.feedback-foot a{color:var(--teal);font-weight:650}
+.feedback-foot a:focus-visible{outline:3px solid var(--marigold);outline-offset:2px;border-radius:4px}
+.feedback-hint{background:var(--marigold-soft);border-radius:10px;
+  padding:10px 13px;color:var(--ink);font-size:14px;margin-top:12px;max-width:68ch}
 @media (max-width:760px){
-  .panel.feedback-panel{padding:14px 12px}
-  .tally-box{padding:10px 12px}
-  .tally-embed{padding:4px 4px}
-  .tally-actions .btn{flex:1 1 auto;justify-content:center;text-align:center}}
+  .panel.feedback-panel{padding:16px 14px}}
 .curate{margin-top:20px;border-top:1px solid var(--line);padding-top:6px}
 .curate>summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
 .curate-intro{color:var(--muted);font-size:14px;max-width:78ch}
@@ -1110,37 +1108,26 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   </section>
 
   <section class="panel feedback-panel" id="feedbackPanel" aria-labelledby="feedbackTitle">
-    <h2 id="feedbackTitle">Feedback — help improve this guide</h2>
+    <div class="feedback-main">
+    <h2 id="feedbackTitle">Help improve this guide</h2>
     <p class="feedback-intro">Spotted something <strong>wrong or out of date</strong>, a topic
-    that's <strong>missing</strong>, or wording that's <strong>confusing</strong>? Tell us here —
-    it takes <strong>under a minute</strong>, with no sign-in and no name needed.
-    Corrections with a link to the official source are especially welcome — so they can be
-    checked and folded into the monthly update above. Please don't include a PAN, Aadhaar
-    or account number.</p>
-
-    <div class="tally-box">
-      <h3>Send feedback</h3>
-      <p>A few short questions: what kind of feedback it is, the topic, how easy it was to
-      find what you needed, whether it answered your question, and your message. Country,
-      an official source link and a reply contact are optional. Responses go
-      <strong>privately to whoever maintains this guide</strong> — no email address is shown,
-      and your answers in the guide are never included.</p>
-      <div class="tally-embed" id="tallyEmbed">
-        <p class="tally-loading" id="tallyLoading">Loading the feedback form…</p>
-        <iframe id="tallyFrame" title="Roots &amp; Rules feedback form"
-          data-tally-src="https://tally.so/embed/vX2vX0?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
-          loading="lazy" width="100%" height="464" frameborder="0"
-          marginheight="0" marginwidth="0"></iframe>
-      </div>
-      <div class="tally-actions">
-        <a class="btn primary" href="https://tally.so/r/vX2vX0" target="_blank" rel="noopener noreferrer">Open the form in a new tab ↗</a>
-        <span class="tally-note">Powered by Tally · no account needed · use the new-tab
-        link if the form doesn't load here</span>
-      </div>
-      <p class="feedback-how">The form above is provided by Tally and loads when you
-      reach this section — nothing from this page is sent with it: not your answers,
-      and not any PAN you checked.</p>
-      <p class="feedback-how" id="feedbackHint" hidden></p>
+    that's <strong>missing</strong>, or wording that's <strong>confusing</strong>? Answer the
+    few questions below — it takes <strong>under a minute</strong>, with no sign-in and no
+    name needed. Corrections with a link to the official source are especially welcome, so
+    they can be checked and folded into the monthly update above. Please don't include a
+    PAN, Aadhaar or account number.</p>
+    <p class="feedback-hint" id="feedbackHint" hidden></p>
+    <div class="tally-embed" id="tallyEmbed">
+      <p class="tally-loading" id="tallyLoading">Loading the questions…</p>
+      <iframe id="tallyFrame" title="Roots &amp; Rules feedback questions"
+        data-tally-src="https://tally.so/embed/vX2vX0?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
+        loading="lazy" width="100%" height="464" frameborder="0"
+        marginheight="0" marginwidth="0"></iframe>
+    </div>
+    <p class="feedback-foot">Your answers go privately to whoever maintains this guide
+    (sent via Tally) — nothing from this page goes with them: not your guide answers, and
+    not any PAN you checked. Questions not loading?
+    <a href="https://tally.so/r/vX2vX0" target="_blank" rel="noopener noreferrer">Open them in a new tab ↗</a></p>
     </div>
 
     <details class="curate" id="curatePanel">
