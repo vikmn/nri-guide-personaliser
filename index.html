@@ -330,14 +330,37 @@ a.mini-btn{display:inline-flex;align-items:center;text-decoration:none}
 .feedback-intro strong{color:var(--ink)}
 .feedback-how{color:var(--muted);font-size:13.5px;margin-top:14px;max-width:78ch}
 .feedback-how strong{color:var(--ink)}
-.tally-box{margin-top:16px;border:1.5px solid var(--teal);border-radius:14px;
-  padding:16px 18px;background:var(--teal-soft)}
-.tally-box h3{font-size:16.5px}
-.tally-box>p{color:var(--muted);font-size:14.5px;margin-top:4px;max-width:72ch}
+.tally-box{margin-top:16px;border:1.5px solid var(--teal);border-radius:18px;
+  padding:18px 20px;background:var(--teal-soft)}
+/* Same treatment as the page headings: Georgia with the amber rule. */
+.tally-box h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+  font-weight:650;font-size:20px;
+  background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no-repeat;
+  padding-bottom:9px}
+.tally-box>p{color:var(--muted);font-size:14.5px;margin-top:8px;max-width:72ch}
 .tally-box>p strong{color:var(--ink)}
 .tally-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
 .tally-note{color:var(--muted);font-size:13.5px}
+/* Embedded form, styled as a sheet of the book's warm paper in both
+   themes — the form's own text is dark (its fields live in Tally's
+   iframe, beyond this page's CSS), so it must not sit on the
+   dark-mode panel colour; the transparent iframe background lets
+   this paper show through. The amber top edge echoes the header
+   rule, and the border/radius/shadow match the site's panels.
+   The iframe starts at a fixed height; Tally's embed script grows
+   it to fit. */
+.tally-embed{margin-top:16px;background:#fffdf7;border:1px solid #e0d3ba;
+  border-top:3px solid var(--amber);border-radius:14px;
+  box-shadow:var(--shadow);padding:14px 18px;min-height:480px}
+.tally-embed:focus-within{outline:3px solid var(--marigold);outline-offset:2px}
+.tally-embed iframe{display:block;width:100%;border:0;min-height:464px;
+  color-scheme:light}
+.tally-loading{color:#57665f;font-size:14.5px;margin:12px 4px}
+.tally-loading::before{content:"";display:inline-block;width:9px;height:9px;
+  border-radius:99px;background:var(--amber);margin-right:9px}
 @media (max-width:760px){
+  .tally-box{padding:16px}
+  .tally-embed{padding:10px 12px}
   .tally-actions .btn{flex:1 1 auto;justify-content:center;text-align:center}}
 .curate{margin-top:20px;border-top:1px solid var(--line);padding-top:6px}
 .curate>summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
@@ -718,8 +741,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   .panel,.card{box-shadow:none}
 }
 </style>
-<link rel="canonical" href="https://nri.thepracticeroom.blog/" /><meta property="og:title" content="Roots &amp; Rules" /><meta property="og:url" content="https://nri.thepracticeroom.blog/" /><meta property="og:image" content="https://nri.thepracticeroom.blog/og-cover.jpg" /><meta name="google-site-verification" content="4P-wHt7Z_khVhb16pwztQbs7dEzsWZG02n2XeJ9LCJA" /><link rel="icon" href="./favicon-32.png" /><link rel="apple-touch-icon" href="./apple-touch-icon.png" /><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js')}</script>
-</head>
+<link rel="canonical" href="https://nri.thepracticeroom.blog/"><meta property="og:title" content="Roots & Rules"><meta property="og:image" content="https://nri.thepracticeroom.blog/og-cover.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="google-site-verification" content="4P-wHt7Z_khVhb16pwztQbs7dEzsWZG02n2XeJ9LCJA"><link rel="icon" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head>
 <body>
 <div class="wrap" id="top">
   <nav class="topnav" aria-label="Jump to a section">
@@ -1097,18 +1119,27 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       an official source link and a reply contact are optional. Responses go
       <strong>privately to whoever maintains this guide</strong> — no email address is shown,
       and your answers in the guide are never included.</p>
-      <div class="tally-actions">
-        <a class="btn primary" href="https://tally.so/r/vX2vX0" target="_blank" rel="noopener noreferrer">Open the feedback form ↗</a>
-        <span class="tally-note">Powered by Tally · opens in a new tab · no account needed</span>
+      <div class="tally-embed" id="tallyEmbed">
+        <p class="tally-loading" id="tallyLoading">Loading the feedback form…</p>
+        <iframe id="tallyFrame" title="Roots &amp; Rules feedback form"
+          data-tally-src="https://tally.so/embed/vX2vX0?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
+          loading="lazy" width="100%" height="464" frameborder="0"
+          marginheight="0" marginwidth="0"></iframe>
       </div>
-      <p class="feedback-how">The form opens on Tally in a new tab — nothing from this
-      page is sent with it.</p>
+      <div class="tally-actions">
+        <a class="btn primary" href="https://tally.so/r/vX2vX0" target="_blank" rel="noopener noreferrer">Open the form in a new tab ↗</a>
+        <span class="tally-note">Powered by Tally · no account needed · use the new-tab
+        link if the form doesn't load here</span>
+      </div>
+      <p class="feedback-how">The form above is provided by Tally and loads when you
+      reach this section — nothing from this page is sent with it: not your answers,
+      and not any PAN you checked.</p>
       <p class="feedback-how" id="feedbackHint" hidden></p>
     </div>
 
     <details class="curate" id="curatePanel">
       <summary>Curating feedback — for whoever maintains this guide</summary>
-      <p class="curate-intro">Feedback arrives privately through the linked Tally form.
+      <p class="curate-intro">Feedback arrives privately through the embedded Tally form.
       Paste the Tally responses you've received here and it becomes a <strong>triage board</strong>: each
       message is sorted by type and section, duplicates are spotted, and you mark what's
       <strong>accepted for the next monthly update</strong>, what still
@@ -4659,13 +4690,62 @@ document.querySelectorAll("[data-go]").forEach(function(b){
    section is open at a time, so there is nothing to spy on. */
 
 /* ---------- Feedback ----------
-   One route only: the linked Tally form above (tally.so/r/vX2vX0,
-   opened in a new tab — no embed, no third-party script), whose
-   responses land privately with the maintainer. No email address is
-   shown or embedded anywhere in this page, and guide answers /
-   checked PANs are never included. openFeedback just lands the
-   reader on the panel, optionally with a hint to carry into the
-   form (e.g. a search that found nothing). */
+   One route only: the Tally form (tally.so/r/vX2vX0) embedded in
+   the panel above, whose responses land privately with the
+   maintainer; the same form stays linked for a new tab as a
+   fallback. No email address is shown or embedded anywhere in
+   this page, and guide answers / checked PANs are never included
+   — the embed URL carries no parameters from this page.
+   The embed loads lazily, only once the reader reaches the
+   Feedback section, so Tally is not contacted on page load.
+   Tally's embed script sets the iframe src from data-tally-src
+   and grows its height to fit the form; if that script cannot
+   load, the iframe src is set directly and the form still works
+   at its starting height. openFeedback just lands the reader on
+   the panel, optionally with a hint to carry into the form
+   (e.g. a search that found nothing). */
+(function(){
+  var box = document.getElementById("tallyEmbed");
+  var frame = document.getElementById("tallyFrame");
+  var loading = document.getElementById("tallyLoading");
+  if(!box || !frame) return;
+  var started = false;
+  function hideLoading(){ if(loading) loading.hidden = true; }
+  frame.addEventListener("load", function(){
+    if(frame.getAttribute("src")) hideLoading();
+  });
+  function loadEmbed(){
+    if(started) return;
+    started = true;
+    var script = document.createElement("script");
+    script.src = "https://tally.so/widgets/embed.js";
+    script.async = true;
+    script.onerror = function(){
+      if(!frame.getAttribute("src"))
+        frame.src = frame.getAttribute("data-tally-src");
+    };
+    document.body.appendChild(script);
+    /* If the embed script loads but never starts the iframe
+       (blocked or changed), start it directly after a wait. */
+    setTimeout(function(){
+      if(!frame.getAttribute("src"))
+        frame.src = frame.getAttribute("data-tally-src");
+    }, 4000);
+  }
+  if("IntersectionObserver" in window){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          observer.disconnect();
+          loadEmbed();
+        }
+      });
+    }, { rootMargin:"400px 0px" });
+    observer.observe(box);
+  } else {
+    loadEmbed();
+  }
+})();
 function openFeedback(hint){
   var hintEl = document.getElementById("feedbackHint");
   if(hint && hintEl){
@@ -5030,5 +5110,5 @@ renderQuestions();
 renderFeed();
 initViews();
 </script>
-</body>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body>
 </html>
