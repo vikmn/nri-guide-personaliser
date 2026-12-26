@@ -324,6 +324,29 @@ a.mini-btn{display:inline-flex;align-items:center;text-decoration:none}
 .changelog li{margin:5px 0}
 .changelog li strong{color:var(--ink)}
 
+/* First cut: asking for feedback where people land, not only where
+   the form lives. Slim amber strip on Home, dismissible for this
+   tab only (nothing stored), with one clear 2-minute ask. */
+.first-cut{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;
+  background:var(--marigold-soft);border:1px solid var(--line);
+  border-radius:14px;padding:13px 16px;margin:0 0 20px}
+.first-cut .fc-pill{flex:none;background:var(--amber);color:#07303c;
+  font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  border-radius:999px;padding:4px 11px}
+.first-cut p{flex:1 1 320px;font-size:15px}
+.first-cut p strong{color:var(--ink)}
+.first-cut .fc-cta{flex:none}
+.first-cut .fc-close{flex:none;appearance:none;border:0;background:none;
+  color:var(--muted);font-size:20px;line-height:1;cursor:pointer;
+  min-width:40px;min-height:40px;border-radius:999px;padding:4px}
+.first-cut .fc-close:hover{color:var(--ink)}
+.first-cut .fc-close:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+@media (max-width:760px){.first-cut .fc-cta{flex:1 1 auto;justify-content:center;text-align:center}}
+.feedback-prompts{margin-top:14px}
+.feedback-prompts>p{font-weight:650;font-size:14.5px;margin-bottom:8px}
+.feedback-prompts .fp-row{display:flex;flex-wrap:wrap;gap:8px}
+.feedback-prompts .fp-note{color:var(--muted);font-size:13.5px;margin-top:8px}
+
 /* ---------- Feedback ---------- */
 /* The questions come from Tally's iframe, whose fields this page's
    CSS cannot reach — so instead of boxing the embed inside the
@@ -495,7 +518,8 @@ img,svg{max-width:100%}
 .find{max-width:820px}
 @media (min-width:1024px){
   .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
-    grid-template-areas:"main paths" "actions paths";column-gap:30px;align-items:start}
+    grid-template-areas:"banner banner" "main paths" "actions paths";column-gap:30px;align-items:start}
+  .hero .first-cut{grid-area:banner}
   .hero-main{grid-area:main}
   .hero .paths{grid-area:paths;grid-template-columns:1fr;margin:6px 0 0;gap:10px}
   .hero .path{min-height:76px;padding:15px 18px}
@@ -731,7 +755,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
 
 /* Printing from the website link: content only, no chrome */
 @media print{
-  .topnav,.tabbar,.jump,.toast,.toolbar,.find,.paths,.feedback-panel,.viewbar,.guide-hub-actions{display:none!important}
+  .topnav,.tabbar,.jump,.toast,.toolbar,.find,.paths,.feedback-panel,.viewbar,.guide-hub-actions,.first-cut{display:none!important}
   [data-view][hidden]{display:block!important}
   .layout[data-view][hidden],.bottom-section[data-view][hidden]{display:grid!important}
   :root,:root[data-theme="dark"]{color-scheme:light;
@@ -767,6 +791,15 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
 
   <main>
   <div class="hero" id="homeView" data-view="home">
+  <div class="first-cut" id="firstCutBanner">
+    <span class="fc-pill">First cut</span>
+    <p><strong>This is the first cut — please poke holes in it.</strong>
+    Try one thing you actually need, then tell us in <strong>2 minutes</strong>:
+    what you came for, where you got stuck, and what&rsquo;s missing or wrong.
+    Blunt is helpful; half-finished thoughts count too.</p>
+    <button class="btn primary fc-cta" type="button" data-go="feedbackPanel">Give feedback &rarr;</button>
+    <button class="fc-close" type="button" id="firstCutClose" aria-label="Hide this first-cut note for this tab">&times;</button>
+  </div>
   <div class="hero-main">
   <h1>What do you need help with?</h1>
   <p class="hero-example">Tap a topic, or open My guide to build a guide shaped to you.</p>
@@ -970,8 +1003,9 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       <span data-next-check>1 January 2027</span> — but rules can change between checks, so confirm the
       official source named on each card before acting, and take advice on your own facts for inheritance,
       property sales and large transfers.
-      Spotted something wrong, missing or confusing?
-      <a href="#feedbackPanel">Tell us →</a></p>
+      <strong>First cut — did this guide help?</strong> Two minutes on what you came for,
+      where you got stuck, or what&rsquo;s missing shapes what gets fixed first.
+      <a href="#feedbackPanel">Give feedback →</a></p>
     </section>
   </div>
   </div>
@@ -1110,12 +1144,23 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   <section class="panel feedback-panel" id="feedbackPanel" aria-labelledby="feedbackTitle">
     <div class="feedback-main">
     <h2 id="feedbackTitle">Help improve this guide</h2>
-    <p class="feedback-intro">Spotted something <strong>wrong or out of date</strong>, a topic
-    that's <strong>missing</strong>, or wording that's <strong>confusing</strong>? Answer the
-    few questions below — it takes <strong>under a minute</strong>, with no sign-in and no
-    name needed. Corrections with a link to the official source are especially welcome, so
-    they can be checked and folded into the monthly update above. Please don't include a
+    <p class="feedback-intro"><strong>This is the first cut</strong>, so your feedback shapes
+    what gets fixed first. The most useful notes are specific: <strong>what you came to do</strong>,
+    <strong>where you got stuck</strong>, and <strong>what&rsquo;s missing or wrong</strong>.
+    Answer the few questions below — about <strong>2 minutes</strong>, no sign-in, no name needed.
+    Corrections with a link to the official source are especially welcome, so they can be
+    checked and folded into the monthly update above. Please don&rsquo;t include a
     PAN, Aadhaar or account number.</p>
+    <div class="feedback-prompts">
+      <p>Not sure where to start? Tap one — we&rsquo;ll copy a starter line to paste into the form:</p>
+      <div class="fp-row">
+        <button class="mini-btn" type="button" data-feedback-starter="I came here to… and I got stuck when…">I got stuck&hellip;</button>
+        <button class="mini-btn" type="button" data-feedback-starter="This looks wrong or out of date: … (official source, if you have it: …)">Something looks wrong&hellip;</button>
+        <button class="mini-btn" type="button" data-feedback-starter="I couldn&rsquo;t find… — I expected it under…">Something&rsquo;s missing&hellip;</button>
+        <button class="mini-btn" type="button" data-feedback-starter="This part confused me: … — plainer wording might be…">This confused me&hellip;</button>
+      </div>
+      <p class="fp-note">One sentence is plenty. If something worked well, say that too — it tells us what not to break.</p>
+    </div>
     <p class="feedback-hint" id="feedbackHint" hidden></p>
     <div class="tally-embed" id="tallyEmbed">
       <p class="tally-loading" id="tallyLoading">Loading the questions…</p>
@@ -4739,6 +4784,26 @@ document.querySelectorAll("[data-go]").forEach(function(b){
     loadEmbed();
   }
 })();
+var firstCutClose = document.getElementById("firstCutClose");
+if(firstCutClose) firstCutClose.addEventListener("click", function(){
+  var banner = document.getElementById("firstCutBanner");
+  if(banner) banner.hidden = true;
+});
+document.querySelectorAll("[data-feedback-starter]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var starter = b.getAttribute("data-feedback-starter");
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(starter).then(
+        function(){ toast("Starter copied — paste it into the form below and finish the sentence"); },
+        function(){ toast("Copy failed — the starter line is shown above the form"); });
+    }
+    var hintEl = document.getElementById("feedbackHint");
+    if(hintEl){
+      hintEl.textContent = "Paste this into the form and finish it: \u201C" + starter + "\u201D";
+      hintEl.hidden = false;
+    }
+  });
+});
 function openFeedback(hint){
   var hintEl = document.getElementById("feedbackHint");
   if(hint && hintEl){
