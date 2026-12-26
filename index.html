@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Roots &amp; Rules — your personal guide to OCI, PAN, tax and inheritance in India. Answer a few questions and get a guide shaped around your circumstances — what to do now, what to watch, and what you'd need to provide. No names asked, answers stay in this tab and are never stored." />
+<meta name="description" content="Roots &amp; Rules — a plain-language guide to OCI, PAN, tax and inheritance in India. Answer a few questions and get general information shaped by your answers — not tax, legal or financial advice — what to do now, what to watch, and what you'd need to provide. No names asked, answers stay in this tab and are never stored." />
 <!-- PWA: installable on Android/desktop Chrome and iOS (Add to Home Screen).
      Manifest and icons live in assets/. No service worker and no browser
      storage are used: answers live only in the open tab. See
@@ -803,7 +803,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   <div class="hero-main">
   <h1>What do you need help with?</h1>
   <p class="hero-example">Tap a topic, or open My guide to build a guide shaped to you.</p>
-  <p class="lede"><strong>Roots &amp; Rules</strong> explains NRI and OCI rules in plain language — your personal guide to OCI, PAN, tax and inheritance in India. <strong>Search or pick a topic</strong> and
+  <p class="lede"><strong>Roots &amp; Rules</strong> explains NRI and OCI rules in plain language — general information about OCI, PAN, tax and inheritance in India, shaped by the answers you give, not advice on your own circumstances. <strong>Search or pick a topic</strong> and
   you'll land in the right place — or build your personal guide in <strong>My guide</strong>, sorted into
   <strong>do now, plan next, and keep an eye on</strong>.
   Use it right here in your browser, or install it as an app — same guide either way.</p>
@@ -859,7 +859,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
 
   <div class="hero-actions">
   <p class="status-line" style="margin-top:16px"><span class="freshness" id="freshnessBadge">Checking freshness…</span>
-    <span>No names asked · answers stay in this tab, never stored · general information, not tax advice</span>
+    <span>No names asked · answers stay in this tab, never stored · general information only — not tax, legal or financial advice; check before you act</span>
   </p>
   </div>
   </div>
@@ -935,7 +935,9 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       <div class="eligibility-panel" id="eligibilityPanel">
         <h3>Can I…? Investing and other rights from overseas</h3>
         <p id="eligibilityIntro">Answer the status question and this identifies what someone in
-        your position can generally do in India — and what is closed or conditional.</p>
+        your position can generally do in India — and what is closed or conditional. This is general
+        information only, not tax, legal or financial advice: eligibility, tax treatment and product
+        terms depend on your circumstances, so check the current official or provider rules before acting.</p>
         <p style="margin-top:10px"><button class="mini-btn start-btn" type="button" id="eligibilityStatusBtn">Answer the status question →</button></p>
         <ul class="eligibility-list" id="eligibilityList"></ul>
       </div>
@@ -998,11 +1000,10 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
         <button class="btn primary" id="copyBtn" type="button">Copy my summary</button>
         <button class="btn" id="downloadBtn" type="button">Download as text</button>
       </div>
-      <p class="note">General information to help you plan, not tax or legal advice. Rules last checked
+      <p class="note"><strong>General information only — not tax, legal or financial advice, and not a recommendation for your circumstances.</strong> Tax outcomes depend on your residence, citizenship, income type, treaty position and the tax year, and on the rules where you live as well as in India. Rules last checked
       <span data-last-checked>25 December 2026</span>, with the next monthly check due
       <span data-next-check>1 January 2027</span> — but rules can change between checks, so confirm the
-      official source named on each card before acting, and take advice on your own facts for inheritance,
-      property sales and large transfers.
+      official source named on each card before acting. Before filing, selling, transferring money or relying on an exemption or treaty rate, check the current official guidance or take advice from a qualified adviser in the relevant country on your own facts.
       <strong>First cut — did this guide help?</strong> Two minutes on what you came for,
       where you got stuck, or what&rsquo;s missing shapes what gets fixed first.
       <a href="#feedbackPanel">Give feedback →</a></p>
@@ -1294,7 +1295,7 @@ var QUESTIONS = [
     options:[["uk","United Kingdom"],["us","United States"],["ca","Canada"],["gulf","UAE / Gulf"],["eu","EU / EEA"],["au","Australia / NZ"],["returning","Planning to return to India"],["other","Somewhere else"]] },
   { id:"days", section:0, type:"single",
     q:"Roughly how many days a year do you spend in India?",
-    hint:"This is the main test of tax residence in India.",
+    hint:"Day counts are a main part of the Indian tax-residence tests — the outcome also depends on citizenship, income and exceptions, so check your own position.",
     options:[["lt60","Under 60"],["60to181","60–181"],["182plus","182 or more"],["varies","It varies a lot"]] },
   { id:"status", section:1, type:"single",
     q:"What is your status in relation to India?",
@@ -1400,6 +1401,8 @@ var state = {};   // id -> value (single) or array (multi); in-memory only
 var CONTENT_LAST_CHECKED = "2026-12-25";
 var CONTENT_NEXT_CHECK = "2027-01-01";
 var CONTENT_CHANGELOG = [
+  { date:"26 December 2026",
+    note:"Tax-wording review: absolute-sounding tax statements (for example NRE interest, tax residence and RNOR, rent and sale TDS, PAN–Aadhaar exemption, treaty relief, filing/refunds, inheritance tax and UK/US reporting) were reworded as general information — generally / may / check — with the circumstances that can change the outcome named, and the not-advice framing strengthened on the home page, in My guide, in “Can I…?” and in copied/downloaded summaries. This was a wording review, not a new source check; rules were last checked against official sources on 25 December 2026." },
   { date:"25 December 2026",
     note:"Persona pass: the site was walked through as a first-OCI applicant, an OCI holder near 50 with a new passport, a Gulf NRI with property and rent, a US investor, a parent of a minor with no OCI, someone planning to return, a search-only visitor and a PAN checker with no PAN. Fixes: a \u201cSee my guide\u201d jump now appears on phones once answering creates cards below the questions (topic-first visitors previously had no sign their answer had produced anything); \u201cCan I\u2026?\u201d without a status answer now has a button straight to that question and no longer shows guide-adjustment controls for an empty guide; tapping First OCI no longer silently overwrites a \u201cforeign citizen, no OCI yet\u201d answer, and says when it sets the status for you; search understands plain words like renounce, citizenship, baby, newborn, retire, pension, loan, mortgage and capital gains; contradictory multi-answers (Both + India, Not sure + a specific record, Same details + Lost passport, A mix + one status) now clear each other; Start again needs a second tap so a guide cannot be wiped by accident; pinning/hiding/filtering the example no longer silently turns it into your own guide; a copied/downloaded summary includes every card even when the guide is filtered; returning-to-India wording no longer treats India as your current tax residence; and the PAN checker now routes people with no PAN or an inoperative one into their guide." },
   { date:"25 December 2026",
@@ -1593,11 +1596,11 @@ function buildEligibility(){
         ? "Living in the US is the hard case: some fund houses may not accept US residents — check first — and Indian mutual funds can be PFICs for US tax, so take advice before investing."
         : state.residence === "ca"
         ? "Living in Canada, some fund houses may not accept Canadian residents — check the AMC accepts you before applying."
-        : "Some fund houses restrict particular countries of residence, so confirm yours is accepted. Capital gains have TDS deducted; filing a return squares it up."));
+        : "Some fund houses restrict particular countries of residence, so confirm yours is accepted. Capital gains may have tax deducted at source (TDS); whether a return is needed, and whether any excess deduction is refundable, depends on your circumstances — check before you invest or sell."));
     row("conditional", "Yes, with conditions", "Buy shares — demat and trading account",
-      "Yes, through a PIS-linked demat and trading account with a designated bank branch, funded from NRE/NRO. It's delivery-based investing in listed shares; certain sectors and instruments are capped or closed to non-residents, and every sale has TDS and reporting attached.");
+      "Yes, through a PIS-linked demat and trading account with a designated bank branch, funded from NRE/NRO. It's delivery-based investing in listed shares; certain sectors and instruments are capped or closed to non-residents, and sales may have TDS and reporting attached — check the current rate and filing position for your circumstances.");
     row("yes", "Yes", "NRE / NRO / FCNR accounts and fixed deposits",
-      "NRE for foreign earnings — freely repatriable, interest tax-free in India. NRO for Indian income — taxed with TDS, repatriation capped with paperwork. FCNR holds foreign currency. What you can't keep is an ordinary resident savings account once you're non-resident.");
+      "NRE for foreign earnings — generally freely repatriable, and interest is generally described as exempt from Indian income tax for eligible non-residents; that does not decide how it is taxed where you live. NRO for Indian income — interest may be taxable in India and subject to TDS, and repatriation is generally capped with paperwork. FCNR holds foreign currency. An ordinary resident savings account generally cannot be kept once you are non-resident — check your bank's current rules.");
     row("conditional", "Mixed", "PPF, NPS and other government schemes",
       "NPS: yes — " + who + " can generally open a Tier-I NPS account. New PPF: no — non-residents can't open one, and an existing PPF opened while resident can generally continue to its original maturity (deposits allowed until then) but can't be extended. Some products are resident-only (Sovereign Gold Bonds, for example), so check each scheme's terms rather than assuming.");
     row("conditional", "Yes, with limits", "Buy property in India",
@@ -1654,22 +1657,22 @@ function buildFeed(){
 
   /* Residence & tax status */
   if(res && res !== "returning"){
-    card("watch","Tax residence","Your Indian tax residence is decided year by year",
-      "Living in " + home + ", you're taxed in India only on Indian-source income while you stay non-resident. " +
-      "The basic tests are 182+ days in the tax year, or 60+ days plus 365+ days in the previous four years — but for Indian citizens and people of Indian origin visiting India, generally only the 182-day test applies. Two exceptions catch people out: if your income other than foreign-source income exceeds ₹15 lakh, 120+ days (with the 365-day look-back) makes you resident but not ordinarily resident; and an Indian citizen with such income over ₹15 lakh who is not liable to tax in any other country can be deemed resident however few days they spend in India. " +
+    card("watch","Tax residence","Indian tax residence is generally decided year by year — check yours",
+      "Living in " + home + ", if you are non-resident for Indian tax purposes you are generally taxed in India on Indian-source (and certain India-received) income rather than worldwide income — but your status, the source of each income item and any treaty position need checking each year, and " + home + " may tax the same income under its own rules. " +
+      "In outline, the day-count tests generally look at 182+ days in the tax year, or 60+ days plus 365+ days in the previous four years — but for Indian citizens and people of Indian origin visiting India, generally only the 182-day test applies. Two exceptions catch people out: if your income other than foreign-source income exceeds ₹15 lakh, 120+ days (with the 365-day look-back) may make you resident but not ordinarily resident; and an Indian citizen with such income over ₹15 lakh who is not liable to tax in any other country may be deemed resident however few days they spend in India. Treat this as a prompt to check your own day count and income, not as a determination of your status. " +
       (has("days","182plus") ? "At 182+ days in India you may cross into resident status — that changes everything below, so get the day-count checked first."
         : has("days","60to181") ? "At 60–181 days, check the 120-day/₹15-lakh exception before assuming you're non-resident — it is exactly the band it applies to."
         : "Under 60 days you're outside the day-count tests, but the deemed-residence rule can still apply to an Indian citizen with high Indian income and no tax residence elsewhere."),
       ["Keep a simple log of India entry/exit dates each year",
        "Check both exceptions each year: 120 days plus ₹15 lakh of non-foreign-source income, and deemed residence if you're an Indian citizen not taxed anywhere else",
-       "Remember RNOR status if you ever return — foreign income can stay out of Indian tax for a transition period"],
+       "If you ever return, check whether RNOR status may apply — some foreign income may stay outside Indian tax for a transition period, depending on your history"],
       "Your India travel dates for the last 4 years");
     watchItem("Residential-status and day-count rules","Income Tax Department — incometax.gov.in");
   }
   if(res === "returning" || has("goals","return")){
     card("next","Returning","Plan the return around RNOR and account conversion",
-      "On return you typically get a window as Resident but Not Ordinarily Resident (RNOR) where foreign income stays outside Indian tax, and NRE/NRO accounts must be redesignated.",
-      ["Time the move and asset sales around the RNOR window",
+      "On return you may qualify for a period as Resident but Not Ordinarily Resident (RNOR), during which some foreign income may stay outside Indian tax depending on your residence history — check your position before timing a move or asset sales around it. NRE/NRO accounts generally need to be redesignated; confirm the timing with your bank.",
+      ["Check whether an RNOR window may apply to you before timing the move or asset sales around it",
        "Convert NRE/NRO to resident accounts and inform banks/brokers of the status change",
        "Decide what to bring in under transfer-of-residence customs rules"],
       "Intended return date and a list of overseas assets");
@@ -1872,7 +1875,7 @@ function buildFeed(){
   }
   if(has("pan","inoperative")){
     card("now","PAN","Bring your inoperative PAN back to life",
-      "PANs usually go inoperative over Aadhaar linking — but non-residents are exempt from that requirement. The fix is proving non-residence, not linking.",
+      "PANs often go inoperative over Aadhaar linking — but non-residents are generally exempt from that requirement if they meet the non-resident conditions. The usual fix is evidencing non-residence rather than linking; check the current official guidance for your status.",
       ["Set residential status to Non-Resident on the e-filing portal",
        "If it stays inoperative, write to your Jurisdictional Assessing Officer with PAN copy and proof of non-residence (passport/visa/foreign address proof)"],
       "PAN copy, passport with entry/exit stamps or residence proof");
@@ -1894,8 +1897,8 @@ function buildFeed(){
   if(has("aadhaar","no") || has("aadhaar","unsure")){
     if(res && res !== "returning"){
       card("watch","Aadhaar","No Aadhaar is fine while you're non-resident",
-        "Non-residents and non-citizens are exempt from PAN–Aadhaar linking. Enrolment depends on status: an NRI with a valid Indian passport can enrol on arrival in India without a 182-day wait, while OCI holders and other foreign nationals generally need 182 days or more in India in the preceding 12 months (and an OCI holder's Aadhaar is valid for ten years). Don't let anyone insist you link what you're exempt from.",
-        ["If a bank or broker demands linking, point them to the non-resident exemption and your updated PAN status"],
+        "Non-residents and non-citizens are generally exempt from PAN–Aadhaar linking, subject to meeting the conditions for that exemption. Enrolment depends on status: an NRI with a valid Indian passport can enrol on arrival in India without a 182-day wait, while OCI holders and other foreign nationals generally need 182 days or more in India in the preceding 12 months (and an OCI holder's Aadhaar is valid for ten years). If a bank or broker asks you to link, ask which rule they say applies to your status and check the current official guidance before acting.",
+        ["If a bank or broker demands linking, ask them to confirm the rule for your status, and share the official non-resident exemption guidance and your updated PAN status"],
         "Nothing now — just keep your non-resident status on record");
     }
   }
@@ -1950,8 +1953,8 @@ function buildFeed(){
   }
   if(has("documents","treaty")){
     card("next","Documents","Treaty relief paperwork: TRC and Form 41, before TDS is deducted",
-      "Another NRI-only record. To be taxed at India–" + home.replace("the ","") +
-      " treaty rates instead of full domestic TDS on interest, rent or gains, payers generally want a Tax Residency Certificate (TRC) from your home tax authority and Form 41 (formerly Form 10F) filed electronically on the e-filing portal — plus your PAN. For income from transferring an investment made before 1 April 2017, Form 41A may be the relevant form instead, so check which applies. Handed over after deduction, the same relief means filing a return and waiting for a refund.",
+      "Another NRI-only record. Treaty relief is not automatic: to be considered for India–" + home.replace("the ","") +
+      " treaty rates, where treaty relief is available for that income and its conditions are met, instead of full domestic TDS on interest, rent or gains, payers may ask for a Tax Residency Certificate (TRC) from your home tax authority and Form 41 (formerly Form 10F) filed electronically on the e-filing portal — plus your PAN. For income from transferring an investment made before 1 April 2017, Form 41A may be the relevant form instead, so check which applies. Handed over after deduction, claiming any relief may mean filing a return and waiting for a refund, if one is due.",
       ["Get the TRC from the tax authority in " + home + " for the relevant year (certificates of residence are usually year-specific)",
        "File Form 41 (or Form 41A where it applies) electronically on incometax.gov.in where the TRC doesn't carry all the required details",
        "Give TRC, Form 41 acknowledgement and PAN to each payer (bank, tenant, buyer) before the payment, and renew yearly"],
@@ -2009,25 +2012,25 @@ function buildFeed(){
   if(has("assets","nre") || has("assets","nro")){
     card("next","Banking","NRE vs NRO: keep the two pots clean",
       (has("assets","nre") && has("assets","nro") ? "You hold both: " : has("assets","nre") ? "Your NRE account: " : "Your NRO account: ") +
-      "NRE money is freely repatriable and its interest is tax-free in India; NRO holds Indian-source income, interest is taxed with TDS, and repatriation is capped (US$1 million per financial year, with paperwork). Mixing the two creates the messes.",
+      "NRE money is generally freely repatriable and its interest is generally described as exempt from Indian income tax for eligible non-residents — check how it is taxed where you live. NRO holds Indian-source income; interest may be taxable in India and subject to TDS, and repatriation is generally capped (US$1 million per financial year, with paperwork). Mixing the two creates the messes.",
       ["Route Indian income (rent, dividends, sale proceeds) to NRO, foreign earnings to NRE",
        "For NRO repatriation: Form 145 (formerly 15CA) and, where required, Form 146 (formerly 15CB) with a chartered accountant's certificate",
-       "File a return to reclaim excess TDS on NRO interest"],
+       "Check whether filing a return is required or may reclaim any excess TDS on NRO interest"],
       "Statements for each account and where each credit comes from");
     watchItem("FEMA repatriation limits and Form 145/146 procedure","RBI Master Directions");
   }
   if(has("assets","property") || has("goals","buy")){
     card("next","Property","Property rules for " + (has("status","oci") ? "OCI holders" : "non-residents"),
-      "Residential and commercial property: yes. Agricultural land, plantation property and farmhouses: no (inheritance is the exception — you can inherit them, just not buy). Payment must come through banking channels/NRE/NRO, and rent paid to a non-resident landlord generally has TDS at 31.2% (30% plus cess, plus surcharge where applicable) from the first rupee, unless a lower/nil-deduction certificate is obtained.",
+      "Residential and commercial property: yes. Agricultural land, plantation property and farmhouses: no (inheritance is the exception — you can inherit them, just not buy). Payment must come through banking channels/NRE/NRO, and rent paid to a non-resident landlord may be subject to TDS — often quoted at 31.2% (30% plus cess, plus surcharge where applicable) from the first rupee, unless a lower/nil-deduction certificate is obtained. Rates and surcharge depend on the year and income, so confirm the current rate and certificate position before rent is paid.",
       ["Keep the full paper trail: sale deed, payment proofs, TDS certificates (Form 131 for current years; Form 16A for earlier years)",
-       "On a future sale, buyers must deduct TDS on the full price for NRI sellers — a lower/nil-TDS certificate under section 395 (Form 128) avoids a huge refund wait",
+       "On a future sale, a buyer may be required to deduct TDS for an NRI seller, generally by reference to the sale consideration — check whether a lower/nil-TDS certificate under section 395 (Form 128) may apply before completion, rather than assuming a refund later",
        "Check state stamp duty and registration rules where the property sits"],
       "Property documents you hold, and whether it's let out");
     watchItem("Property TDS rates, section 395/Form 128 certificates, state registration rules","Income Tax Department and state registration portals");
   }
   if(has("assets","invest")){
     card("next","Investments","Investments: PIS, KYC status and TDS",
-      "Shares for NRIs run through a PIS-linked demat; mutual funds need NRI KYC with overseas address and FATCA/CRS declarations. Capital gains have TDS deducted at source, often above your final liability — the return is how you square it.",
+      "Shares for NRIs generally run through a PIS-linked demat; mutual funds need NRI KYC with overseas address and FATCA/CRS declarations. Capital gains may have TDS deducted at source, sometimes above the final liability — check whether a return is required, or may reconcile any excess, in your circumstances.",
       ["Confirm broker/AMC records show non-resident status and your foreign address",
        "Check nominee details on every folio and demat account",
        "Some fund houses may restrict investors resident in particular countries (including the US) — check acceptance first"],
@@ -2054,8 +2057,8 @@ function buildFeed(){
         "Mutual funds: NRI KYC + PAN, pay from NRE (repatriable) or NRO (non-repatriable); check the fund house accepts your country of residence" +
           (res === "us" ? " — check the fund house accepts US residents, and Indian funds can be PFICs for US tax, so take advice first" : ""),
         "Shares: PIS-linked demat/trading account via a designated bank branch, delivery-based",
-        "Deposits: NRE interest is tax-free in India and freely repatriable; NRO interest is taxed and repatriation is capped",
-        "NPS yes; new PPF no. Expect TDS on gains/interest and file a return to reconcile it"
+        "Deposits: NRE interest is generally described as exempt from Indian income tax for eligible non-residents and generally freely repatriable (check tax where you live); NRO interest may be taxable in India and repatriation is generally capped",
+        "NPS generally yes; new PPF generally no. TDS may apply to gains/interest — check whether a return is required or may reconcile it"
       ] : [
         "Check OCI eligibility first — it unlocks the NRI investment routes",
         "Otherwise, investing runs through regulated FDI/foreign-portfolio channels with sector caps and reporting",
@@ -2066,16 +2069,16 @@ function buildFeed(){
   }
   if(has("assets","epf")){
     card("watch","EPF / PPF","Old EPF/PPF: interest and status rules",
-      "EPF can stay invested after leaving India (interest becomes taxable after employment ends, and inoperative-account rules bite eventually). A PPF opened while resident can generally continue to its original maturity — deposits are allowed until maturity within the scheme limits — but it can't be extended once you're non-resident.",
+      "EPF can stay invested after leaving India (interest may become taxable after employment ends, depending on the circumstances, and inoperative-account rules bite eventually). A PPF opened while resident can generally continue to its original maturity — deposits are allowed until maturity within the scheme limits — but it can't be extended once you're non-resident.",
       ["Check UAN access and nominee details for EPF",
        "Note your PPF maturity date: deposits can continue until maturity, but plan withdrawal/repatriation for then — no extension as a non-resident"],
       "UAN / PPF account details and maturity dates");
   }
   if(anyOf("income",["rent","interest","dividends","pension"])){
-    card("next","Tax filing","Indian income means an Indian return — and probably a refund",
-      "TDS on NRI income is usually deducted at flat, high rates. Filing the return form for individuals without business income (ITR-2 in recent years — check the current form) reconciles it, claims treaty relief, and is your proof of income for repatriation later.",
+    card("next","Tax filing","Indian income may mean an Indian return — check if a refund is due",
+      "TDS on NRI income is often deducted at flat rates that may not match the final liability. Where a return is required — or where filing may reconcile excess TDS or support a treaty-relief claim — the form for individuals without business income has been ITR-2 in recent years; check the current form, thresholds and deadlines for your year. A filed return can also help evidence income for repatriation later.",
       ["Check Form 168 on the e-filing portal against your own records before filing (AIS/TIS/26AS for earlier years)",
-       "Claim double-tax relief via the India–" + home.replace("the ","") + " treaty, with a Tax Residency Certificate where needed",
+       "Check whether double-tax relief may be available under the India–" + home.replace("the ","") + " treaty, and whether a Tax Residency Certificate is needed",
        "Mind the filing deadline — for most salaried/investor filers without business income it is 31 July, later for business/audit cases; confirm the current year's dates and any extension"],
       "Form 131 TDS certificates, bank interest certificates, rent receipts");
     watchItem("ITR forms, deadlines and Form 168 reporting","incometax.gov.in");
@@ -2090,8 +2093,8 @@ function buildFeed(){
   }
   if(res === "uk"){
     card("next","UK reporting","The UK side: foreign income, and the post-non-dom world",
-      "UK-resident taxpayers generally report Indian income (rent, interest, gains) on Self Assessment with credit for Indian tax paid. The old remittance basis ended in April 2025, replaced by a 4-year foreign income and gains (FIG) regime for qualifying new arrivals (generally after at least 10 consecutive years of non-UK residence) — and inheritance tax now turns on long-term UK residence (10 of the last 20 years) rather than domicile.",
-      ["Declare Indian income on the foreign pages of your return; keep Indian TDS certificates as evidence",
+      "UK-resident taxpayers may need to report Indian income (rent, interest, gains) on Self Assessment, with credit for Indian tax paid where the rules allow it — check your residence, the income type and any FIG claim. The old remittance basis ended in April 2025, replaced by a 4-year foreign income and gains (FIG) regime for qualifying new arrivals (generally after at least 10 consecutive years of non-UK residence) — and inheritance tax exposure now generally turns on long-term UK residence (10 of the last 20 years) rather than domicile — check how that applies to your years and assets.",
+      ["Check whether Indian income belongs on the foreign pages of your return; keep Indian TDS certificates as evidence either way",
        "If you arrived in the UK recently, check FIG eligibility before bringing money in",
        "Long-term UK residents: Indian assets can fall inside UK inheritance tax — factor that into wills"],
       "Your UK arrival year and whether you file Self Assessment");
@@ -2099,7 +2102,7 @@ function buildFeed(){
   }
   if(res === "us"){
     card("next","US reporting","The US side: FBAR, FATCA and PFIC traps",
-      "Indian accounts over US$10,000 in aggregate trigger FBAR (FinCEN 114); Form 8938 may also apply. Indian mutual funds can be PFICs, with punitive US tax treatment — take advice on what you hold.",
+      "Indian accounts may trigger FBAR (FinCEN 114) if the aggregate maximum balances exceed US$10,000 at any point in the year, subject to the current rules and exemptions; Form 8938 may also apply at its own thresholds. Indian mutual funds can be PFICs, with complex US tax treatment — check the current IRS guidance or take advice on what you hold.",
       ["List every Indian account's peak balance each year",
        "Take advice before adding to Indian mutual funds"],
       "Peak balances of Indian accounts for the last year");
@@ -2107,7 +2110,7 @@ function buildFeed(){
   }
   if(has("goals","repatriate")){
     card("next","Repatriation","Moving money out: the route depends on the pot",
-      "NRE balances move freely. NRO money — including inheritance proceeds — is capped at US$1 million per financial year and needs Forms 145/146 (formerly 15CA/15CB) plus proof the tax is paid. Inherited assets have their own documentation trail, so build it before you need it.",
+      "NRE balances are generally freely repatriable, subject to bank/FEMA checks. NRO money — including inheritance proceeds — is generally capped at US$1 million per financial year and may need Forms 145/146 (formerly 15CA/15CB) plus evidence about tax paid or payable; confirm the current requirements with the bank before transferring. Inherited assets have their own documentation trail, so build it before you need it.",
       ["Separate 'freely repatriable' from 'capped' money now",
        "Keep source-of-funds evidence for anything you may move later"],
       "Rough amounts, and which accounts they sit in");
@@ -2116,7 +2119,7 @@ function buildFeed(){
   /* Inheritance */
   if(has("inheritance","expecting") || has("inheritance","unknown") || has("goals","inherit")){
     card("next","Inheritance","Preparing for a future inheritance in India",
-      "India has no inheritance tax, but inheriting well is a paperwork exercise: nominations, wills and clean titles decide how smoothly transmission goes. Capital gains tax arrives later, when you sell — with the original owner's purchase date and cost carried over.",
+      "India does not currently have a separate inheritance or estate tax in the sources checked for this guide, but other taxes, reporting and paperwork may still apply — nominations, wills and clean titles decide how smoothly transmission goes. Capital gains tax may arise later if you sell; how the original owner's purchase date and cost are treated needs checking for that asset and year.",
       ["Ask (gently, early) whether wills exist and where they're kept; check nominations on bank accounts, demat, mutual funds, insurance and property society records",
        "Make sure your own PAN, OCI and KYC are in order now — heirs with messy records stall everything",
        "Understand the sequence when the time comes: death certificate → legal-heir/succession certificate or probate (rules vary by state and religion) → transmission to heirs → then sale/repatriation",
@@ -2126,7 +2129,7 @@ function buildFeed(){
   }
   if(has("inheritance","recent")){
     card("now","Inheritance","Recently inherited: transmission first, decisions second",
-      "Assets pass by transmission, not transfer — each bank, depository and registrar has its own checklist, and property needs mutation in revenue/society records. No inheritance tax in India, but keep the valuation and cost records for future capital gains.",
+      "Assets generally pass by transmission, not transfer — each bank, depository and registrar has its own checklist, and property needs mutation in revenue/society records. India does not currently have a separate inheritance tax in the sources checked, but keep valuation and cost records and check the tax position before any later sale.",
       ["Gather: death certificate, will/probate or legal-heir certificate, your PAN/OCI/passport, address proof",
        "Transmit financial assets first (fastest), property mutation in parallel",
        "Decide hold/sell/repatriate only once title is in your name"],
@@ -2146,8 +2149,8 @@ function buildFeed(){
     var ages = (state.childAges || []).map(function(a){ return label("childAges", a); }).join(", ");
     card("next","Children","Minors and India: the rules that apply to your " +
         (has("children","one") ? "child" : "children") + (ages ? " (age band " + ages + ")" : ""),
-      "Children sit in a different rulebook in both countries — status documents renew more often, their income is usually taxed as yours, and assets in their name can't simply be sold by a parent.",
-      ["Income clubbing: a minor's income is generally clubbed with the higher-earning parent's in India (section 99(1)(c) of the Income-tax Act, 2025), with a small ₹1,500-per-child exemption — gifts from parents don't create a separate tax-free pot",
+      "Children sit in a different rulebook in both countries — status documents renew more often, their income may be clubbed with a parent's for Indian tax, depending on the rules and exceptions, and assets in their name can't simply be sold by a parent.",
+      ["Income clubbing: a minor's income is generally clubbed with the higher-earning parent's in India (section 99(1)(c) of the Income-tax Act, 2025), with a small ₹1,500-per-child exemption — gifts from parents do not by themselves create a separate tax-free pot — check the clubbing rules for your circumstances",
        "A minor can have a PAN (applied for by a guardian) and NRE/NRO accounts operated by a guardian; mutual fund folios in a minor's name need guardian KYC and freeze for re-KYC when the child turns 18",
        "Check how deposits into a minor's PPF count against annual deposit limits before funding it heavily",
        "Property inherited by a minor: a guardian generally needs court permission to sell or mortgage it (Hindu Minority and Guardianship Act / Guardians and Wards Act) — plan who holds what, and consider whether a trust fits better"],
@@ -2179,7 +2182,7 @@ function buildFeed(){
     if(has("childPlans","accounts")){
       card("next","Children · money","Accounts and investments in a child's name",
         "Possible in India (guardian-operated NRE/NRO, minor mutual-fund folios) and in " + home +
-        (res === "uk" ? " (Junior ISA — tax-free and generally locked until 18)" : "") +
+        (res === "uk" ? " (Junior ISA — generally tax-advantaged under current UK rules for eligible children, and generally locked until 18; check eligibility and limits)" : "") +
         " — but remember clubbing in India and that the money becomes legally theirs at 18 in most structures. Decide whether that's the intent before funding heavily.",
         ["Compare: your name earmarked for them vs their name vs a trust",
          "If using minor folios, set a reminder for the 18th-birthday re-KYC"],
@@ -2626,10 +2629,10 @@ function starterKind(card){
      t.indexOf("kyc still resident") !== -1) return "banking";
   if(t.indexOf("invest") !== -1) return "investments";
   if(t.indexOf("property rules") !== -1) return "property";
-  if(t.indexOf("indian income means") !== -1 || t.indexOf("required to file") !== -1) return "taxFiling";
+  if(t.indexOf("indian income may mean") !== -1 || t.indexOf("required to file") !== -1) return "taxFiling";
   if(t.indexOf("uk side") !== -1 || t.indexOf("us side") !== -1) return "homeTax";
   if(t.indexOf("moving money out") !== -1) return "repatriation";
-  if(t.indexOf("tax residence is decided") !== -1) return "residenceLog";
+  if(t.indexOf("tax residence is generally decided") !== -1) return "residenceLog";
   if(t.indexOf("plan the return") !== -1) return "returning";
   if(t.indexOf("epf/ppf") !== -1) return "epfPpf";
   if(card.topic === "Children") return "children";
@@ -2678,7 +2681,7 @@ function starterSpec(card){
       intro:"Two separate fixes, prepared in order: residential status on the e-filing portal, then address for communication on Form CR-01, then bank/broker KYC using the draft below.",
       links:["tax","protean","uti"] },
     panInoperative:{ heading:"Start: make the PAN operative again",
-      intro:"As a non-resident you're exempt from PAN–Aadhaar linking; the route is proving non-residence. The draft letter to your Jurisdictional Assessing Officer is written for you below.",
+      intro:"As a non-resident you are generally exempt from PAN–Aadhaar linking if you meet the conditions; the route is usually evidencing non-residence — check the current official guidance for your status. The draft letter to your Jurisdictional Assessing Officer is written for you below.",
       links:["tax"] },
     panNew:{ heading:"Start: apply for a PAN as a non-resident",
       intro:"Apply in the non-resident category from the start. Since 1 April 2026 the forms are Form 93 (Indian citizens) and Form 95 (foreign citizens, including OCI holders) — older guides saying 49A/49AA are out of date.",
@@ -2846,7 +2849,7 @@ function buildDraft(card, spec){
         "Non-Resident and make PAN operative — PAN [enter when sending]\n\nRespected Sir/Madam,\n\n" +
         "I am writing because my PAN is showing as inoperative. I live in " + homeName() + " and am " +
         "non-resident for Indian tax purposes" + (state.days ? " (I spend " + label("days", state.days).toLowerCase() + " days a year in India)" : "") +
-        ". Non-residents are exempt from mandatory PAN–Aadhaar linking, so I request you to update my " +
+        ". I understand non-residents are generally exempt from mandatory PAN–Aadhaar linking, so I request you to confirm the position for my status, update my " +
         "residential status to Non-Resident in the department's records and restore my PAN to operative status.\n\n" +
         "Enclosed: copy of PAN, passport (with entry/exit stamps), and proof of overseas residence. " +
         "Please let me know if anything further is required." + signOff();
@@ -3043,7 +3046,7 @@ function starterPackText(cards){
     lines.push("Suggested reminder: " + fmtDate(reminderDate(card, spec)), "");
   });
   lines.push("Prepared on-device from your answers. Final submission, identity checks and " +
-    "payment are yours to complete on the official site. General information, not tax or legal advice.");
+    "payment are yours to complete on the official site. General information only — not tax, legal or financial advice, and not a recommendation for your circumstances. Check current official guidance or take qualified advice before acting.");
   return lines.join("\n");
 }
 function buildStarterPanel(card){
@@ -3547,7 +3550,7 @@ function summaryText(){
     lastFeed.watch.forEach(function(w){ lines.push("  - " + w.title + " (" + w.source + ")"); });
     lines.push("");
   }
-  lines.push("General information only, not tax or legal advice.");
+  lines.push("General information only — not tax, legal or financial advice, and not a recommendation for your circumstances. Tax outcomes depend on residence, citizenship, income type, treaty position and tax year; check current official guidance or take qualified advice before filing, selling or transferring money.");
   return lines.join("\n");
 }
 function toast(msg){
