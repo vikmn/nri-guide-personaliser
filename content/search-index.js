@@ -62,8 +62,8 @@ var TOPICS = [
 ];
 var SECTIONS_INDEX = [
   { label:"My guide — build it, or see your built guide", kind:"Section",
-    desc:"Answer a few questions and your guide builds there: do now, plan next, keep an eye on, plus copy/download",
-    keywords:"my guide build start questions answer personalised personalized questionnaire cards summary copy download watchlist needed do now plan next example",
+    desc:"Answer a few questions and your guide builds there: do now, plan next, keep an eye on, plus copy/download and shareable checklist links",
+    keywords:"my guide build start questions answer personalised personalized questionnaire cards summary copy download share shareable link checklist watchlist needed do now plan next example",
     target:"myGuide" },
   { label:"Check a PAN number", kind:"Tool",
     desc:"Decode a PAN here, plus official links to verify status and fix records",
@@ -82,7 +82,7 @@ var SECTIONS_INDEX = [
     keywords:"updates monthly checked changelog fresh current rules changed budget",
     target:"updatesPanel" },
   { label:"Install & privacy", kind:"Section",
-    desc:"Add to your home screen; answers stay in the open tab, never stored",
+    desc:"Add to your home screen; answers stay in the open tab unless you share a checklist link",
     keywords:"install app home screen privacy answers tab stored shortcut",
     target:"appDetails" },
   { label:"Give feedback", kind:"Section",
