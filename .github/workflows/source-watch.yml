@@ -1,0 +1,32 @@
+name: Source watch (official pages)
+# Weekly detection only. This workflow can open a pull request containing
+# the change report + new baseline hashes. It cannot edit guide content,
+# cannot merge, and needs no LLM key. A human (or Muse, at your request)
+# makes the verified content edit inside that PR; merging deploys via Pages.
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Check official sources against baseline
+        run: python3 scripts/check_sources.py
+      - name: Open PR only if something changed or failed to fetch
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: source-watch
+          title: "Source watch: official page change to review"
+          body-path: source-change-report.md
+          commit-message: "Source watch: update baseline, flag changed official pages"
+          add-paths: |
+            content/sources-baseline.json
+            source-change-report.md
+          labels: source-watch
