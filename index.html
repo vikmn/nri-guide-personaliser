@@ -314,10 +314,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .start-progress i{display:block;height:100%;background:var(--teal);border-radius:99px}
 .start-date{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .start-date input{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:8px 12px;font:500 15px system-ui,-apple-system,"Segoe UI",sans-serif}
-.start-date input:focus-visible,.draft-box:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.start-date input:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
 .date-result{font-size:14.5px;font-weight:600}
-.draft-box{width:100%;min-height:190px;margin-top:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:12px;font:400 14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
-.start-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.start-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .start-note{color:var(--muted);font-size:13.5px;margin-top:10px}
 a.mini-btn{display:inline-flex;align-items:center;text-decoration:none}
 .updates-panel{border:1px solid var(--line);background:var(--panel);border-radius:14px;
@@ -596,7 +595,7 @@ img,svg{max-width:100%}
   .start-date input{flex:1 1 100%}
   /* 16px fields stop iOS zooming the page on focus */
   .custom-form input,.custom-form textarea,.custom-form select,
-  .start-date input,.draft-box,.priority-select{font-size:16px}
+  .start-date input,.priority-select{font-size:16px}
 }
 @media (max-width:380px){
   .platform-links{grid-template-columns:1fr}
@@ -3085,10 +3084,11 @@ function copyText(text, message){
       function(){ toast("Copy failed — use Download instead"); });
   } else toast("Copy unavailable — use Download instead");
 }
-/* The one checklist text: shown in the panel, copied, and
-   downloaded — identical every way, so there is never a
-   different "pack" version to wonder about. Several cards
-   simply concatenate their checklists under one heading. */
+/* The one checklist text, generated when Copy or Download is
+   pressed so it always carries the current ticks and dates —
+   identical either way, so there is never a different "pack"
+   version to wonder about. Several cards simply concatenate
+   their checklists under one heading. */
 function checklistsText(cards){
   var lines = [];
   if(cards.length > 1)
@@ -3137,7 +3137,7 @@ function buildStarterPanel(card){
     panel.appendChild(need);
   }
 
-  var draftArea = null, dateNote = null;
+  var dateNote = null;
   if(spec.date){
     var dateLabel = document.createElement("p");
     dateLabel.className = "start-label";
@@ -3158,7 +3158,6 @@ function buildStarterPanel(card){
     input.addEventListener("change", function(){
       setInputFor(card.key, input.value);
       dateNote.textContent = dateResultText(card, spec);
-      if(draftArea) draftArea.value = checklistsText([card]);
       toast(input.value ? "Deadline worked out — reminder date updated" : "Date cleared");
     });
     row.appendChild(lab); row.appendChild(input); row.appendChild(dateNote);
@@ -3203,38 +3202,24 @@ function buildStarterPanel(card){
     panel.appendChild(ul);
   }
 
-  var draftLabel = document.createElement("p");
-  draftLabel.className = "start-label";
-  draftLabel.textContent = "Your checklist to take away";
-  panel.appendChild(draftLabel);
-  var takeAway = document.createElement("p");
-  takeAway.className = "start-note";
-  takeAway.style.marginTop = "0";
-  takeAway.textContent = "Copy and Download give you this same text — documents to gather, " +
-    "steps with your ticks, any wording to adapt, and the official link. Fill the " +
-    "[placeholders] in your copy, not here.";
-  panel.appendChild(takeAway);
-  draftArea = document.createElement("textarea");
-  draftArea.className = "draft-box";
-  draftArea.readOnly = true;
-  draftArea.value = checklistsText([card]);
-  draftArea.setAttribute("aria-label", "Before you start checklist for: " + card.title);
-  panel.appendChild(draftArea);
-
+  /* Take it offline: just the buttons. No preview of the checklist
+     text and no explanation of what Copy/Download contain — the
+     steps above already show it, and the buttons generate the
+     same text (ticks included) when pressed. */
   var buttons = document.createElement("div");
   buttons.className = "start-buttons";
   var copyBtn = document.createElement("button");
   copyBtn.type = "button"; copyBtn.className = "mini-btn";
   copyBtn.textContent = "Copy checklist";
   copyBtn.addEventListener("click", function(){
-    copyText(draftArea.value, "Checklist copied — fill the [placeholders] in your copy");
+    copyText(checklistsText([card]), "Checklist copied — fill the [placeholders] in your copy");
   });
   buttons.appendChild(copyBtn);
   var dlBtn = document.createElement("button");
   dlBtn.type = "button"; dlBtn.className = "mini-btn";
   dlBtn.textContent = "Download checklist";
   dlBtn.addEventListener("click", function(){
-    downloadText("roots-and-rules-before-you-start-" + card.key + ".txt", draftArea.value);
+    downloadText("roots-and-rules-before-you-start-" + card.key + ".txt", checklistsText([card]));
     toast("Checklist downloaded");
   });
   buttons.appendChild(dlBtn);
