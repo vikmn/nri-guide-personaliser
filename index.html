@@ -783,6 +783,37 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
 [data-view].view-enter{animation:view-in .18s ease}
 @media (prefers-reduced-motion:reduce){[data-view].view-enter{animation:none}}
 
+/* Persona fixes: guided questions, focus mode, calmer sticky chrome */
+.qnav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.qnav button{flex:1 1 120px}
+.qnav .qnav-status{flex:1 1 100%;color:var(--muted);font-size:13.5px;font-weight:650}
+.section-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
+.section-tabs button{appearance:none;border:1.5px solid var(--line);background:var(--panel);color:var(--muted);
+  border-radius:999px;padding:7px 12px;min-height:40px;font:650 13px system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+.section-tabs button[aria-current="step"]{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+.section-tabs button:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.card-why{color:var(--muted);font-size:13.5px;margin-top:9px}
+.card-why b{color:var(--ink)}
+.focus-banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--marigold-soft);
+  border-radius:12px;padding:11px 14px;margin-top:14px;font-size:14.5px}
+.focus-banner span{flex:1 1 220px}
+.share-warning{background:var(--marigold-soft);border-radius:10px;padding:10px 13px;font-size:14px;margin-top:14px}
+.share-preview{margin-top:10px;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.share-preview code{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:9px 11px;margin-top:6px;font-size:12.5px;max-height:92px;overflow:auto}
+html{scroll-padding-top:150px;scroll-padding-bottom:120px}
+body.toast-show .jump{display:none!important}
+.toast{z-index:30}
+@media (max-width:760px){
+  html{scroll-padding-top:76px;scroll-padding-bottom:132px}
+  .viewbar{position:static}
+  .viewbar-main .view-status{display:-webkit-box;-webkit-line-clamp:2}
+  .toast{bottom:calc(142px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .first-cut{padding:11px 13px;margin-bottom:14px}
+  .howto li{padding-top:6px;padding-bottom:6px}
+  .path{min-height:64px}
+  .tally-embed iframe{min-height:420px}
+}
 /* Printing from the website link: content only, no chrome */
 @media print{
   .topnav,.tabbar,.jump,.toast,.toolbar,.find,.paths,.paths-head,.feedback-panel,.viewbar,.guide-hub-actions,.first-cut{display:none!important}
@@ -825,8 +856,8 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   <div class="first-cut" id="firstCutBanner">
     <span class="fc-pill">First cut</span>
     <p><strong>Please poke holes in it.</strong>
-    Try one thing you actually need, then spend <strong>2 minutes</strong> telling us
-    where you got stuck and what&rsquo;s missing or wrong.</p>
+    Try one thing you actually need, then tell us where you got stuck and
+    what&rsquo;s missing or wrong — a sentence or two is plenty.</p>
     <button class="btn primary fc-cta" type="button" data-go="feedbackPanel">Give feedback &rarr;</button>
     <button class="fc-close" type="button" id="firstCutClose" aria-label="Hide this first-cut note for this tab">&times;</button>
   </div>
@@ -843,11 +874,11 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       <li><strong>One question?</strong> Search below, tap a popular topic, or
       <a href="https://nri.thepracticeroom.blog/guides/">browse the short guides</a> —
       six shareable pages on the questions that come up most.</li>
-      <li><strong>Not sure where to start?</strong> Open <strong>My guide</strong> and
-      answer a few questions. You&rsquo;ll see the general information relevant to
-      your answers — what people in that position often need to <strong>do now</strong>,
-      <strong>plan next</strong>, and <strong>keep an eye on</strong>. Where a card has a
-      concrete action, <strong>Before you start</strong> gives you one checklist for it —
+      <li><strong>Not sure where to start?</strong> Open <a href="#myGuide">My guide</a> and
+      answer a few questions, one section at a time. You&rsquo;ll see the general information
+      relevant to your answers — <strong>do now</strong>, <strong>plan next</strong>, and
+      <strong>keep an eye on</strong>. Where a card has a concrete action,
+      <a href="#feed"><strong>Before you start</strong></a> gives you one checklist for it —
       what to gather and the steps in order, to copy, download or share as a link
       before you go to the official site or contact anyone.</li>
       <li class="caveat"><strong>Before you act:</strong> a guide can&rsquo;t know your
@@ -866,7 +897,8 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       <button class="btn primary find-go" type="submit">Find it</button>
     </div>
     <div class="find-results" id="findResults" hidden></div>
-    <p class="privacy" id="findHint" style="margin-top:8px">Searches the whole guide.
+    <p class="privacy" id="findHint" style="margin-top:8px">Results appear below — choose one.
+    Search covers topics, sections, the short guides and cards already in My guide.
     Nothing you type here leaves your device.</p>
     <div class="popular" aria-label="Popular topics">
       <span>Popular:</span>
@@ -965,11 +997,14 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
     <section class="panel" id="questionsPanel" aria-label="Questions">
       <div class="questions-head">
         <h2>Answer a few questions</h2>
-        <p>Only what changes the rules for you. Skip anything you're unsure of — there's no
-        separate submit step: your guide builds beside (or below) as you answer, and changing
-        an answer rebuilds it.</p>
+        <p>One section at a time. Only what changes the rules for you — skip anything
+        you're unsure of. There's no submit step: your guide builds beside (or below)
+        as you answer, and changing an answer rebuilds it. Topics you haven't
+        answered aren't assumed.</p>
+        <div class="section-tabs" id="sectionTabs" aria-label="Question sections"></div>
       </div>
       <div id="questions"></div>
+      <div class="qnav" id="questionNav"></div>
     </section>
 
     <section class="panel feed" id="feed" aria-label="My guide">
@@ -978,6 +1013,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       </div>
       <p class="sub-note" id="feedIntro">Answer the questions and your built guide appears here.</p>
       <div class="snapshot" id="snapshot"></div>
+      <div class="focus-banner" id="focusBanner" hidden></div>
 
       <div class="feed-toolbar" id="feedToolbar" hidden>
         <p id="feedToolbarText"><strong>Before you start</strong> appears on cards with a concrete
@@ -1052,7 +1088,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       </div>
 
       <h3 class="sub" id="watchHead" hidden>Your monthly watchlist</h3>
-      <p class="sub-note" id="watchNote" hidden>The rule changes worth checking for someone in your position, and where they're announced. These sources are covered by the monthly guide-and-app update (see “Updates &amp; install” in the navigation) (rules last checked <span data-last-checked>25 December 2026</span>) — copy your summary and ask Muse to run this list against your circumstances whenever you want a personal pass.</p>
+      <p class="sub-note" id="watchNote" hidden>The rule changes worth checking for someone in your position, and where they're announced. Copy your summary and ask Muse to run this list against your circumstances whenever you want a personal pass.</p>
       <ul class="watchlist" id="watchlist"></ul>
 
       <h3 class="sub" id="needHead" hidden>Needed from you, gathered in one place</h3>
@@ -1062,13 +1098,11 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
         <button class="btn primary" id="copyBtn" type="button">Copy my summary</button>
         <button class="btn" id="downloadBtn" type="button">Download as text</button>
       </div>
-      <p class="note"><strong>General information only — not tax, legal or financial advice, and not a recommendation for your circumstances.</strong> Tax outcomes depend on your residence, citizenship, income type, treaty position and the tax year, and on the rules where you live as well as in India. Rules last checked
-      <span data-last-checked>25 December 2026</span>, with the next monthly check due
-      <span data-next-check>1 January 2027</span> — but rules can change between checks, so confirm the
-      official source named on each card before acting. Before filing, selling, transferring money or relying on an exemption or treaty rate, check the current official guidance or take advice from a qualified adviser in the relevant country on your own facts.
-      <strong>First cut — did this guide help?</strong> Two minutes on what you came for,
-      where you got stuck, or what&rsquo;s missing shapes what gets fixed first.
-      <a href="#feedbackPanel">Give feedback →</a></p>
+      <p class="note"><strong>General information only — not tax, legal or financial advice.</strong>
+      Confirm the official source named on each card before acting, and take qualified advice
+      on your own facts before filing, selling, transferring money or relying on an exemption
+      or treaty rate. <span>Rules checked <span data-last-checked>25 December 2026</span>.</span>
+      <strong>Did this guide help?</strong> <a href="#feedbackPanel">Give feedback →</a></p>
     </section>
   </div>
   </div>
@@ -1210,12 +1244,14 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
     <p class="feedback-intro"><strong>This is the first cut</strong>, so your feedback shapes
     what gets fixed first. The most useful notes are specific: <strong>what you came to do</strong>,
     <strong>where you got stuck</strong>, and <strong>what&rsquo;s missing or wrong</strong>.
-    Answer the few questions below — about <strong>2 minutes</strong>, no sign-in, no name needed.
+    The form below asks several short questions — answer the ones that apply and skip
+    the rest. A specific sentence or two is enough; no sign-in, no name needed.
     Corrections with a link to the official source are especially welcome, so they can be
     checked and folded into the monthly update above. Please don&rsquo;t include a
     PAN, Aadhaar or account number.</p>
     <div class="feedback-prompts">
-      <p>Not sure where to start? Tap one — we&rsquo;ll copy a starter line to paste into the form:</p>
+      <p>Not sure where to start? Tap one — it copies a starter line; paste it into the
+      form below and finish the sentence:</p>
       <div class="fp-row">
         <button class="mini-btn" type="button" data-feedback-starter="I came here to… and I got stuck when…">I got stuck&hellip;</button>
         <button class="mini-btn" type="button" data-feedback-starter="This looks wrong or out of date: … (official source, if you have it: …)">Something looks wrong&hellip;</button>
@@ -1422,6 +1458,12 @@ var QUESTIONS = [
   { id:"inheritance", section:3, type:"single",
     q:"Where does inheritance stand for you?",
     options:[["expecting","Expecting to inherit in India in future"],["recent","Recently inherited"],["unknown","Parents' wills / nominations unknown"],["ownwill","Sorting out my own will"],["none","Not on the horizon"]] },
+  { id:"inheritanceDetails", section:3, type:"multi", depends:["inheritance","recent","expecting","unknown"],
+    q:"What does the inheritance involve, as far as you know?",
+    hint:"This separates preparing, transmitting what has already arrived, and sorting title — pick everything that fits, or “Not sure”.",
+    options:[["property","Property / land"],["accounts","Bank accounts"],["investments","Shares, mutual funds or demat"],
+             ["probate","Will, probate or legal-heir process under way"],["received","Assets already transferred to me"],
+             ["unsure","Not sure yet"]] },
   { id:"children", section:3, type:"single",
     q:"Do you have children under 18?",
     hint:"Saying yes adds questions on their age bands, OCI/citizenship status, accounts or inheritance planned for them, study in India, and guardianship — so the rules for minors can be tailored. No names.",
@@ -1469,6 +1511,8 @@ var CONTENT_LAST_CHECKED = "2026-12-25";
 var CONTENT_NEXT_CHECK = "2027-01-01";
 var CONTENT_CHANGELOG = [
   { date:"27 December 2026",
+    note:"Persona-fix pass: questions now run one section at a time with section tabs, Previous/Next and a Start again in place; search shows results to choose from (with spelling help, did-you-mean and why each result matched) instead of jumping to the first match; popular topics and search focus My guide on that topic, with Show everything to clear it, and each card says which answers put it there. Broad tax, UK/US reporting, investing and watchlist cards no longer appear from residence or status alone; near-duplicate OCI/passport cards are trimmed and the passport cascade waits until the scenario is answered; children and inheritance cards wait for their follow-ups (inheritance now asks what it involves); NRE and NRO have separate cards; the shareable-link warning and a link preview now appear before copying; feedback wording no longer promises a few questions in 2 minutes, and each card has a Spot an error route. Guide pages can link here with #topic-first-oci, #topic-pan, #topic-money, #topic-inheritance, #topic-children (and similar) to land on that topic. Wording and behaviour only." },
+  { date:"27 December 2026",
     note:"Guides linked from the homepage: the six short guide pages (OCI after a new passport, a PAN that shows you as resident, NRE vs NRO, inheriting from the UK, first OCI, and OCI for a child) are now reachable from \u201cHow to use this site\u201d, from a \u201cBrowse the guides\u201d card under Ways to start, from the top navigation on wider screens, from the bottom tab bar on phones, and by searching \u201cguides\u201d. Each guide links back here to build a personalised guide. Link and wording only; rules were last checked against official sources on 25 December 2026." },
   { date:"27 December 2026",
     note:"Shareable checklist links: every \u201cBefore you start\u201d checklist now has Copy shareable link beside Copy and Download. The link carries the answers, ticks and any deadline date in its fragment (the part after #, which browsers don't send to the server), so opening it rebuilds the guide and opens that checklist with no sign-in and nothing stored by the site \u2014 anyone with the link can see those answers, which the checklist now says plainly. Opening a link clears the answers back out of the address bar, and your own custom notes are never included. Feature and wording only; rules were last checked against official sources on 25 December 2026." },
@@ -1513,9 +1557,7 @@ function renderContentStatus(){
     badge.className = "freshness due";
     badge.textContent = "Monthly check due — last checked " + last;
   } else {
-    badge.textContent = "Up to date — checked " + last +
-      (sinceChecked === 0 ? " (today)" : sinceChecked === 1 ? " (yesterday)" :
-       " (" + sinceChecked + " days ago)");
+    badge.textContent = "Rules checked " + last;
   }
 
   var list = document.getElementById("changelogList");
@@ -1532,6 +1574,73 @@ function renderContentStatus(){
 
 /* ---------- Rendering questions ---------- */
 var qWrap = document.getElementById("questions");
+var currentQuestionSection = 0;
+function questionById(id){ return QUESTIONS.filter(function(q){ return q.id === id; })[0]; }
+function firstUnansweredQuestion(){
+  return QUESTIONS.filter(function(q){ return isVisible(q) && !isAnswered(q); })[0] || null;
+}
+function openQuestion(id){
+  var q = questionById(id);
+  if(q){ currentQuestionSection = q.section; renderQuestions(); }
+  return document.getElementById("q-" + id) || document.getElementById("questionsPanel");
+}
+function renderQuestionNav(){
+  var tabs = document.getElementById("sectionTabs");
+  var nav = document.getElementById("questionNav");
+  if(!tabs || !nav) return;
+  tabs.innerHTML = ""; nav.innerHTML = "";
+  SECTIONS.forEach(function(sec, i){
+    var qs = QUESTIONS.filter(function(q){ return q.section === i && isVisible(q); });
+    var done = qs.filter(isAnswered).length;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = (i + 1) + ". " + sec.title + (qs.length ? " · " + done + "/" + qs.length : "");
+    if(i === currentQuestionSection) b.setAttribute("aria-current", "step");
+    b.addEventListener("click", function(){
+      currentQuestionSection = i; renderQuestions();
+      landOn(document.getElementById("questionsPanel"), null, { instant:true });
+    });
+    tabs.appendChild(b);
+  });
+  var visible = QUESTIONS.filter(isVisible);
+  var answered = visible.filter(isAnswered).length;
+  var status = document.createElement("span");
+  status.className = "qnav-status";
+  status.textContent = "Section " + (currentQuestionSection + 1) + " of " + SECTIONS.length +
+    " · " + answered + " of " + visible.length + " questions that currently apply answered" +
+    " — follow-ups appear as you answer, so the total can change.";
+  nav.appendChild(status);
+  var back = document.createElement("button");
+  back.type = "button"; back.className = "btn"; back.textContent = "← Previous section";
+  back.disabled = currentQuestionSection === 0;
+  back.addEventListener("click", function(){
+    currentQuestionSection = Math.max(0, currentQuestionSection - 1); renderQuestions();
+    landOn(document.getElementById("questionsPanel"), null, { instant:true });
+  });
+  nav.appendChild(back);
+  var next = document.createElement("button");
+  next.type = "button"; next.className = "btn primary";
+  next.textContent = currentQuestionSection === SECTIONS.length - 1 ? "See my guide ↓" : "Next section →";
+  next.addEventListener("click", function(){
+    if(currentQuestionSection === SECTIONS.length - 1){
+      landOn(document.getElementById("feed"), null, { instant:true });
+    } else {
+      currentQuestionSection++; renderQuestions();
+      landOn(document.getElementById("questionsPanel"), null, { instant:true });
+    }
+  });
+  nav.appendChild(next);
+  if(answered){
+    var reset = document.createElement("button");
+    reset.type = "button"; reset.className = "btn danger"; reset.textContent = "Start again";
+    reset.addEventListener("click", function(){
+      document.getElementById("resetBtn").click();
+      if(typeof resetArmed !== "undefined" && resetArmed)
+        reset.textContent = "Tap again to clear everything";
+    });
+    nav.appendChild(reset);
+  }
+}
 
 function isVisible(q){
   if(!q.depends) return true;
@@ -1547,7 +1656,7 @@ function renderQuestions(){
   qWrap.innerHTML = "";
   var currentSection = -1;
   QUESTIONS.forEach(function(q){
-    if(!isVisible(q)) return;
+    if(!isVisible(q) || q.section !== currentQuestionSection) return;
     if(q.section !== currentSection){
       currentSection = q.section;
       var head = document.createElement("div");
@@ -1587,10 +1696,12 @@ function renderQuestions(){
     fs.appendChild(opts);
     qWrap.appendChild(fs);
   });
+  renderQuestionNav();
 }
 
 function choose(q, value){
   isExample = false;
+  if(typeof jumpSuppressed !== "undefined") jumpSuppressed = false;
   if(q.type === "multi"){
     var arr = (state[q.id] || []).slice();
     var i = arr.indexOf(value);
@@ -1622,6 +1733,8 @@ function choose(q, value){
       delete state.childAges; delete state.childStatus; delete state.childPlans;
     }
     if(q.id === "passport" && state.passport === "no") delete state.passportChange;
+    if(q.id === "inheritance" && ["none","ownwill"].indexOf(state.inheritance) !== -1)
+      delete state.inheritanceDetails;
   }
   renderQuestions();
   renderFeed();
@@ -1723,13 +1836,20 @@ function buildFeed(){
     cards.push({priority:priority, cat:cat, title:title, why:why, steps:steps||[], needed:needed||null});
     if(needed) needs.push(needed);
   }
-  function watchItem(title, source){ watch.push({title:title, source:source}); }
+  function watchItem(title, source){
+    /* No watchlist is assumed: it appears only once a review rhythm
+       has actually been chosen. */
+    if(state.cadence) watch.push({title:title, source:source});
+  }
 
   var res = state.residence, home = COUNTRY[res] || "your country of residence";
   var hasKids = has("children","one") || has("children","more");
 
   /* Residence & tax status */
-  if(res && res !== "returning"){
+  if(res && res !== "returning" &&
+     (state.days || anyOf("income",["rent","interest","dividends","pension"]) ||
+      state.filing || anyOf("assets",["nre","nro","property","invest","epf","business"]) ||
+      has("goals","compliant"))){
     card("watch","Tax residence","Indian tax residence is generally decided year by year — check yours",
       "Living in " + home + ", if you are non-resident for Indian tax purposes you are generally taxed in India on Indian-source (and certain India-received) income rather than worldwide income — but your status, the source of each income item and any treaty position need checking each year, and " + home + " may tax the same income under its own rules. " +
       "In outline, the day-count tests generally look at 182+ days in the tax year, or 60+ days plus 365+ days in the previous four years — but for Indian citizens and people of Indian origin visiting India, generally only the 182-day test applies. Two exceptions catch people out: if your income other than foreign-source income exceeds ₹15 lakh, 120+ days (with the 365-day look-back) may make you resident but not ordinarily resident; and an Indian citizen with such income over ₹15 lakh who is not liable to tax in any other country may be deemed resident however few days they spend in India. Treat this as a prompt to check your own day count and income, not as a determination of your status. " +
@@ -1754,7 +1874,7 @@ function buildFeed(){
 
   /* OCI */
   if(has("status","oci") || has("childStatus","oci")){
-    if(has("status","oci")){
+    if(has("status","oci") && !anyOf("passport",["recent","late"])){
       card("watch","OCI","OCI doesn't expire — no renewal cycle, but there are trigger events",
         "OCI is a lifelong visa: the card has no expiry date and there is nothing to renew every few years, unlike a normal visa. What does need action is change — a new passport, turning 20, a legal name change, or a lost/damaged card. Travel always needs the OCI card plus a currently valid passport; an expired passport grounds you even though the OCI itself is fine.",
         ["New passport, same details (any age — child, adult, over 50): Passport Particulars Updation online within 3 months, uploading the new passport photo page and a recent photo. Free in that window; the US$25 late penalty is currently waived until 31 December 2026",
@@ -1766,7 +1886,7 @@ function buildFeed(){
          "OCI can be cancelled in circumstances set out in law and must be surrendered if you take Indian citizenship — neither is a 'renewal', but both end it"],
         "Your passport expiry date — that's the date that actually drives OCI action");
     }
-    if(has("age","near50") || has("age","50plus")){
+    if((has("age","near50") || has("age","50plus")) && !anyOf("passport",["recent","late"])){
       card("next","OCI","Reaching 50 — or 20 — no longer means a new OCI card",
         "The old age-based re-issue rules (once after 20, once after 50) have been dispensed with. At every passport renewal, whatever your age, you update the OCI record online instead, then download the updated e-OCI once approved. The one age-linked step left is biometrics after 20, at update or on first entry/departure after it.",
         ["On each new passport: Passport Particulars Updation under OCI Miscellaneous Services (ociservices.gov.in) — new passport photo page plus a recent photo",
@@ -1843,8 +1963,10 @@ function buildFeed(){
      visa/residence and booking records, each owned by a different
      institution. Same-details renewal, changed particulars, lost
      passport and travel-linked old passport are different routes. */
-  var passportScenario = anyOf("passport",["recent","late","done","expiring"]) ||
-    anyOf("passportChange",["same","details","nationality","lost","family","travel","child","unsure"]);
+  var passportScenarioAnswered = anyOf("passportChange",
+    ["same","details","nationality","lost","family","travel","child","unsure","none"]);
+  var passportScenario = passportScenarioAnswered ||
+    anyOf("passport",["done","expiring"]);
   if(passportScenario){
     var ppUrgent = anyOf("passport",["recent","late","expiring"]) ||
       anyOf("passportChange",["details","nationality","lost","travel"]);
@@ -1862,7 +1984,8 @@ function buildFeed(){
         "Which of these changed — pick it in the passport question above");
     }
     var cascadeSteps = [];
-    if(has("status","oci") || has("childStatus","oci"))
+    if((has("status","oci") || has("childStatus","oci")) &&
+       !(has("status","oci") && anyOf("passport",["recent","late"])))
       cascadeSteps.push("OCI first: Passport Particulars Updation online within 3 months of issue (free; US$25 late penalty waived until 31 December 2026), then download the updated e-OCI once approved");
     cascadeSteps.push("PAN record: the passport number on your PAN correction/profile record should be the current one — updating OCI does not touch it");
     cascadeSteps.push("Every bank, broker, fund house, insurer and EPF/PPF record: give the new passport copy for KYC/CKYC; each institution updates separately and a stale passport number can stall re-KYC, transmission or repatriation");
@@ -1874,6 +1997,7 @@ function buildFeed(){
     cascadeSteps.push("Bookings and travel authorisations: airline passenger details, ESTA/eTA-type authorisations and frequent-flyer profiles still hold the old number — check each authorisation's rules for a new passport and re-apply where required");
     cascadeSteps.push("Keep the cancelled old passport and clear scans of old + new photo pages permanently: it's the proof chain linking you to visas, OCI history, property deeds and inheritance paperwork in the old number/name");
     cascadeSteps.push("Any application already pending on the old number (OCI, visa, PAN, account opening): tell that authority/mission now, so the decision isn't issued against a cancelled passport");
+    if(passportScenarioAnswered || has("passport","done"))
     card(ppUrgent ? "now" : "next","Passport",
       has("passport","done") && !anyOf("passportChange",["details","nationality","lost","travel"])
         ? "OCI updated — now finish the downstream records"
@@ -2082,14 +2206,22 @@ function buildFeed(){
   }
 
   /* Assets & income */
-  if(has("assets","nre") || has("assets","nro")){
-    card("next","Banking","NRE vs NRO: keep the two pots clean",
-      (has("assets","nre") && has("assets","nro") ? "You hold both: " : has("assets","nre") ? "Your NRE account: " : "Your NRO account: ") +
-      "NRE money is generally freely repatriable and its interest is generally described as exempt from Indian income tax for eligible non-residents — check how it is taxed where you live. NRO holds Indian-source income; interest may be taxable in India and subject to TDS, and repatriation is generally capped (US$1 million per financial year, with paperwork). Mixing the two creates the messes.",
+  if(has("assets","nre")){
+    card("next","Banking","Your NRE account: foreign earnings, freely repatriable",
+      "NRE money is generally freely repatriable and its interest is generally described as exempt from Indian income tax for eligible non-residents — check how it is taxed where you live. Keep Indian-source income out of it; that belongs in NRO.",
+      ["Route foreign earnings to NRE; route Indian income (rent, dividends, sale proceeds) to NRO instead",
+       "Keep statements showing the foreign source of credits — that paper trail is what makes repatriation straightforward",
+       "Check the account still shows non-resident status and your overseas address after any move or passport renewal"],
+      "NRE statements and where each credit comes from");
+    watchItem("FEMA repatriation limits and Form 145/146 procedure","RBI Master Directions");
+  }
+  if(has("assets","nro")){
+    card("next","Banking","Your NRO account: Indian income, capped repatriation",
+      "NRO holds Indian-source income; interest may be taxable in India and subject to TDS, and repatriation is generally capped (US$1 million per financial year, with paperwork). Mixing foreign earnings into it, or Indian income into NRE, creates the messes.",
       ["Route Indian income (rent, dividends, sale proceeds) to NRO, foreign earnings to NRE",
        "For NRO repatriation: Form 145 (formerly 15CA) and, where required, Form 146 (formerly 15CB) with a chartered accountant's certificate",
        "Check whether filing a return is required or may reclaim any excess TDS on NRO interest"],
-      "Statements for each account and where each credit comes from");
+      "NRO statements, TDS certificates, and where each credit comes from");
     watchItem("FEMA repatriation limits and Form 145/146 procedure","RBI Master Directions");
   }
   if(has("assets","property") || has("goals","buy")){
@@ -2110,8 +2242,7 @@ function buildFeed(){
       "Demat/folio list and current nominee details");
     watchItem("SEBI NRI investment rules and capital-gains TDS","SEBI and Income Tax Department");
   }
-  if(!has("assets","invest") && (has("status","oci") || has("status","nri") ||
-      has("status","considering") || has("status","none") || has("goals","invest"))){
+  if(!has("assets","invest") && has("goals","invest")){
     var canInvest = has("status","oci") || has("status","nri");
     var statusKnown = !!state.status;
     card(has("goals","invest") ? "next" : "watch","Investments",
@@ -2164,7 +2295,10 @@ function buildFeed(){
        "Check the filing threshold and treaty position before deciding"],
       "A rough list of Indian income by year");
   }
-  if(res === "uk"){
+  if(res === "uk" && (anyOf("income",["rent","interest","dividends","pension"]) ||
+      anyOf("assets",["nre","nro","property","invest","epf","business"]) ||
+      anyOf("filing",["home","both","unsure"]) || has("inheritance","recent") ||
+      has("goals","compliant"))){
     card("next","UK reporting","The UK side: foreign income, and the post-non-dom world",
       "UK-resident taxpayers may need to report Indian income (rent, interest, gains) on Self Assessment, with credit for Indian tax paid where the rules allow it — check your residence, the income type and any FIG claim. The old remittance basis ended in April 2025, replaced by a 4-year foreign income and gains (FIG) regime for qualifying new arrivals (generally after at least 10 consecutive years of non-UK residence) — and inheritance tax exposure now generally turns on long-term UK residence (10 of the last 20 years) rather than domicile — check how that applies to your years and assets.",
       ["Check whether Indian income belongs on the foreign pages of your return; keep Indian TDS certificates as evidence either way",
@@ -2173,7 +2307,9 @@ function buildFeed(){
       "Your UK arrival year and whether you file Self Assessment");
     watchItem("HMRC foreign-income rules, FIG regime, IHT long-term-residence test","gov.uk / HMRC manuals");
   }
-  if(res === "us"){
+  if(res === "us" && (anyOf("income",["rent","interest","dividends","pension"]) ||
+      anyOf("assets",["nre","nro","property","invest","epf","business"]) ||
+      anyOf("filing",["home","both","unsure"]) || has("goals","compliant"))){
     card("next","US reporting","The US side: FBAR, FATCA and PFIC traps",
       "Indian accounts may trigger FBAR (FinCEN 114) if the aggregate maximum balances exceed US$10,000 at any point in the year, subject to the current rules and exemptions; Form 8938 may also apply at its own thresholds. Indian mutual funds can be PFICs, with complex US tax treatment — check the current IRS guidance or take advice on what you hold.",
       ["List every Indian account's peak balance each year",
@@ -2190,14 +2326,19 @@ function buildFeed(){
   }
 
   /* Inheritance */
-  if(has("inheritance","expecting") || has("inheritance","unknown") || has("goals","inherit")){
+  if(!has("inheritance","recent") &&
+     (has("inheritance","expecting") || has("inheritance","unknown") || has("goals","inherit"))){
     card("next","Inheritance","Preparing for a future inheritance in India",
       "India does not currently have a separate inheritance or estate tax in the sources checked for this guide, but other taxes, reporting and paperwork may still apply — nominations, wills and clean titles decide how smoothly transmission goes. Capital gains tax may arise later if you sell; how the original owner's purchase date and cost are treated needs checking for that asset and year.",
       ["Ask (gently, early) whether wills exist and where they're kept; check nominations on bank accounts, demat, mutual funds, insurance and property society records",
        "Make sure your own PAN, OCI and KYC are in order now — heirs with messy records stall everything",
        "Understand the sequence when the time comes: death certificate → legal-heir/succession certificate or probate (rules vary by state and religion) → transmission to heirs → then sale/repatriation",
        "Keep copies of parents' property documents and purchase deeds — you'll need the original cost for capital gains"],
-      "What you know of: wills, nominations, property list, where documents live");
+      (state.inheritanceDetails && state.inheritanceDetails.length &&
+       !has("inheritanceDetails","unsure")
+        ? "What you know of the " + listLabels("inheritanceDetails").join(", ").toLowerCase() +
+          ": wills, nominations, where documents live"
+        : "What you know of: wills, nominations, property list, where documents live"));
     watchItem("Succession, probate and transmission procedures","State courts / respective banks and depositories");
   }
   if(has("inheritance","recent")){
@@ -2206,7 +2347,11 @@ function buildFeed(){
       ["Gather: death certificate, will/probate or legal-heir certificate, your PAN/OCI/passport, address proof",
        "Transmit financial assets first (fastest), property mutation in parallel",
        "Decide hold/sell/repatriate only once title is in your name"],
-      "Death certificate, will or heirship documents, list of assets");
+      has("inheritanceDetails","received")
+        ? "Proof of what has already been transferred, plus anything still in the deceased's name"
+        : has("inheritanceDetails","probate")
+        ? "Where the will/probate or legal-heir process has got to, and which assets it covers"
+        : "Death certificate, will or heirship documents, list of assets");
   }
   if(has("inheritance","ownwill") || has("childPlans","guardian")){
     card("next","Wills","Your own will(s): one per jurisdiction usually beats one worldwide",
@@ -2218,7 +2363,9 @@ function buildFeed(){
   }
 
   /* Children & minors */
-  if(hasKids){
+  if(hasKids && (state.childAges && state.childAges.length ||
+                 state.childStatus && state.childStatus.length ||
+                 state.childPlans && state.childPlans.length)){
     var ages = (state.childAges || []).map(function(a){ return label("childAges", a); }).join(", ");
     card("next","Children","Minors and India: the rules that apply to your " +
         (has("children","one") ? "child" : "children") + (ages ? " (age band " + ages + ")" : ""),
@@ -2227,7 +2374,9 @@ function buildFeed(){
        "A minor can have a PAN (applied for by a guardian) and NRE/NRO accounts operated by a guardian; mutual fund folios in a minor's name need guardian KYC and freeze for re-KYC when the child turns 18",
        "Check how deposits into a minor's PPF count against annual deposit limits before funding it heavily",
        "Property inherited by a minor: a guardian generally needs court permission to sell or mortgage it (Hindu Minority and Guardianship Act / Guardians and Wards Act) — plan who holds what, and consider whether a trust fits better"],
-      "Children's age bands and status (already captured) — no names needed");
+      ages && state.childStatus && state.childStatus.length
+        ? "Nothing more for this card — age bands and status are enough; no names needed"
+        : "Children's age bands and status — answer the follow-up questions; no names needed");
     if(has("childStatus","oci")){
       card(has("passportChange","child") ? "now" : "next","Children · OCI","Child's passport renewed: update their OCI record every time",
         "Each new passport number must be updated on the child's OCI record online — whatever their age. There's no physical re-issue cycle at 20 any more; after 20, biometrics may be taken at update or on first entry/departure after it.",
@@ -2304,7 +2453,7 @@ function buildFeed(){
    Aadhaar is a topic that starts switched off — no Aadhaar linking
    or links are offered; the user can turn the topic on themselves. */
 function defaultTweaks(){
-  return { filter:"all", sort:"urgency", hiddenTopics:["Aadhaar"],
+  return { filter:"all", sort:"urgency", hiddenTopics:["Aadhaar"], focusTopic:null,
            hidden:[], pinned:[], priorities:{}, custom:[], showHidden:false };
 }
 function tweaks(){
@@ -2350,6 +2499,7 @@ function processFeed(feed){
   });
   var visible = all.filter(function(c){
     return !c.topicHidden && (t.showHidden || !c.isHidden) &&
+           (!t.focusTopic || c.topic === t.focusTopic) &&
            (t.filter === "all" || c.priority === t.filter);
   });
   visible.sort(function(a, b){
@@ -2372,7 +2522,7 @@ var ANSWER_SHORT = { residence:"Lives in", days:"Days in India", status:"Status"
   pan:"PAN", aadhaar:"Aadhaar", ociRoute:"OCI route",
   documents:"Documents & records",
   assets:"Holds in India", income:"Indian income", filing:"Files in",
-  inheritance:"Inheritance", children:"Children under 18", childAges:"Child age bands",
+  inheritance:"Inheritance", inheritanceDetails:"Inheritance involves", children:"Children under 18", childAges:"Child age bands",
   childStatus:"Children's status", childPlans:"Plans for children", goals:"Goals" };
 function answerText(id){
   var v = state[id];
@@ -2390,7 +2540,7 @@ function whyFor(card){
     "Documents & records":["documents","status","residence"],
     "Children":["children","childAges","childStatus","childPlans"],
     "Property":["assets","goals","status"],
-    "Inheritance & wills":["inheritance","goals","children","childPlans"],
+    "Inheritance & wills":["inheritance","inheritanceDetails","goals","children","childPlans"],
     "Money & accounts":["status","residence","assets","income","goals"],
     "Tax & status":["residence","days","income","filing","goals"]
   };
@@ -2479,6 +2629,14 @@ function appendCardActions(el, card){
   whyBtn.setAttribute("aria-expanded", "false");
   whyBtn.textContent = "Why am I seeing this?";
   row.appendChild(whyBtn);
+
+  var fbBtn = document.createElement("button");
+  fbBtn.type = "button"; fbBtn.className = "mini-btn";
+  fbBtn.textContent = "Spot an error?";
+  fbBtn.addEventListener("click", function(){
+    openFeedback("About the card \u201c" + card.title + "\u201d: what looks wrong, missing or confusing is\u2026");
+  });
+  row.appendChild(fbBtn);
 
   var priLabel = document.createElement("label");
   priLabel.className = "priority-label";
@@ -3407,6 +3565,18 @@ function buildStarterPanel(card){
      same text (ticks included) when pressed. The shareable link
      is the one button whose contents need saying out loud, in
      the note below: it carries the answers in the link itself. */
+  var shareWarn = document.createElement("p");
+  shareWarn.className = "share-warning";
+  shareWarn.textContent = "Before you copy a shareable link: it carries your answers, " +
+    "ticks and any date above in the link itself. Anyone with the link can open it and " +
+    "see them — there is no expiry or revoke, so only send it to people you're happy " +
+    "to share those answers with. Copy checklist / Download keep them out of a link.";
+  panel.appendChild(shareWarn);
+  var sharePreview = document.createElement("div");
+  sharePreview.className = "share-preview";
+  sharePreview.hidden = true;
+  panel.appendChild(sharePreview);
+
   var buttons = document.createElement("div");
   buttons.className = "start-buttons";
   var copyBtn = document.createElement("button");
@@ -3428,9 +3598,20 @@ function buildStarterPanel(card){
   shareBtn.type = "button"; shareBtn.className = "mini-btn";
   shareBtn.textContent = "Copy shareable link";
   shareBtn.addEventListener("click", function(){
-    copyText(checklistShareUrl(card),
+    var url = checklistShareUrl(card);
+    sharePreview.hidden = false;
+    sharePreview.innerHTML = "";
+    sharePreview.appendChild(document.createTextNode(
+      "Link copied below — it includes the answers behind this checklist, " +
+      progressFor(card.key).length + " ticked step(s)" +
+      (inputFor(card.key) ? " and the date you entered" : "") +
+      ". Anyone with it can see them; it cannot be revoked:"));
+    var code = document.createElement("code");
+    code.textContent = url;
+    sharePreview.appendChild(code);
+    copyText(url,
       "Shareable link copied — anyone with it sees the answers, ticks and date in this checklist",
-      "Copy failed — use Copy checklist instead");
+      "Copy failed — select the link shown above the buttons instead");
   });
   buttons.appendChild(shareBtn);
   var calBtn = document.createElement("button");
@@ -3461,10 +3642,7 @@ function buildStarterPanel(card){
   note.className = "start-note";
   note.textContent = "The checklist gets you ready up to the official door — this page doesn't log in, " +
     "submit, pay or send anything. Enter ID numbers, passwords and OTPs only on the official site. " +
-    "Ticks last for this visit only, so copy, download or copy a shareable link before closing the " +
-    "tab to keep them. A shareable link carries your answers, ticks and any date above in the link " +
-    "itself — nothing is stored by this site, but anyone with the link can open it and see them, " +
-    "so only send it to people you're happy to share those with.";
+    "Ticks last for this visit only, so copy or download before closing the tab to keep them.";
   panel.appendChild(note);
   return panel;
 }
@@ -3644,7 +3822,7 @@ function renderFeed(){
   document.getElementById("progressBar").style.width =
     (visible.length ? Math.round(answered / visible.length * 100) : 0) + "%";
   document.getElementById("progressLabel").textContent = answered
-    ? answered + " of " + visible.length + " questions answered — your guide updates as you go."
+    ? answered + " of " + visible.length + " questions that currently apply answered — follow-ups appear as you answer, so the total can change."
     : "No questions answered yet — start below and your guide builds as you go.";
   var feed = processFeed(buildFeed());
   lastFeed = feed;
@@ -3658,6 +3836,23 @@ function renderFeed(){
     var s = document.createElement("span"); s.textContent = t; snap.appendChild(s);
   });
 
+  var focusBanner = document.getElementById("focusBanner");
+  if(focusBanner){
+    var ft = tweaks().focusTopic;
+    focusBanner.hidden = !ft;
+    focusBanner.innerHTML = "";
+    if(ft){
+      var fs2 = document.createElement("span");
+      fs2.textContent = "Focused on " + ft + " only — other topics are still in your guide, just not shown.";
+      var clearFocus = document.createElement("button");
+      clearFocus.type = "button"; clearFocus.className = "mini-btn";
+      clearFocus.textContent = "Show everything";
+      clearFocus.addEventListener("click", function(){
+        tweaks().focusTopic = null; renderFeed();
+      });
+      focusBanner.appendChild(fs2); focusBanner.appendChild(clearFocus);
+    }
+  }
   var elig = feed.eligibility;
   document.getElementById("eligibilityIntro").textContent = elig.known
     ? "For " + elig.who + (state.residence === "returning" ? ", planning to return to India"
@@ -3687,6 +3882,9 @@ function renderFeed(){
     : "Answer the questions \u2014 or load the example at the top of My guide \u2014 and your built guide appears here.";
   /* Aadhaar cards start switched off (see Adjust your guide); say so
      where the guide is, not only in the adjustment panel below. */
+  if(feed.cards.length && answered < visible.length)
+    document.getElementById("feedIntro").textContent +=
+      " Based only on answers so far — topics you haven't answered aren't assumed.";
   if(feed.allCards.some(function(c){ return c.topicHidden && c.topic === "Aadhaar"; }))
     document.getElementById("feedIntro").textContent +=
       " Aadhaar guidance is switched off \u2014 turn it on under \u201cAdjust your guide\u201d below if you want it.";
@@ -3723,14 +3921,21 @@ function renderFeed(){
     el.appendChild(meta);
     var h = document.createElement("h3"); h.textContent = c.title; el.appendChild(h);
     var p = document.createElement("p"); p.textContent = c.why; el.appendChild(p);
-    if(c.steps.length){
+    var whyLine = document.createElement("p");
+    whyLine.className = "card-why";
+    var whyBold = document.createElement("b"); whyBold.textContent = "Because: ";
+    whyLine.appendChild(whyBold);
+    whyLine.appendChild(document.createTextNode(
+      whyFor(c).replace(/^Shown because you answered — /, "").replace(/\. Change any.*$/, ".")));
+    el.appendChild(whyLine);
+    if(c.steps.length && openStarterKey !== c.key){
       var ul = document.createElement("ul");
       c.steps.forEach(function(s){
         var li = document.createElement("li"); li.textContent = s; ul.appendChild(li);
       });
       el.appendChild(ul);
     }
-    if(c.needed){
+    if(c.needed && openStarterKey !== c.key){
       var n = document.createElement("div"); n.className = "needed";
       var b = document.createElement("b"); b.textContent = "Needed from you: ";
       n.appendChild(b); n.appendChild(document.createTextNode(c.needed));
@@ -3768,6 +3973,17 @@ function renderFeed(){
   /* Persona pass: no "Adjust your guide" controls for an empty guide,
      and "Can I\u2026?" offers the status question instead of describing it. */
   document.getElementById("tweakPanel").hidden = !feed.allCards.length;
+  /* Focused single-issue view: eligibility/watchlist/needs wait
+     until focus is cleared, so the topic isn't buried again. */
+  var focused = !!tweaks().focusTopic;
+  document.getElementById("eligibilityPanel").hidden = focused;
+  if(focused){
+    document.getElementById("watchHead").hidden = true;
+    document.getElementById("watchNote").hidden = true;
+    document.getElementById("watchlist").innerHTML = "";
+    document.getElementById("needHead").hidden = true;
+    document.getElementById("needlist").innerHTML = "";
+  }
   document.getElementById("eligibilityStatusBtn").hidden = !!elig.known;
   if(typeof syncJumpBtn === "function") syncJumpBtn();
 }
@@ -3814,9 +4030,13 @@ var toastTimer = null;
 function toast(msg){
   var t = document.getElementById("toast");
   t.textContent = msg; t.classList.add("show");
+  document.body.classList.add("toast-show");
   if(toastTimer) clearTimeout(toastTimer);
   /* Longer messages (the shareable-link warning) get time to be read. */
-  toastTimer = setTimeout(function(){ t.classList.remove("show"); },
+  toastTimer = setTimeout(function(){
+    t.classList.remove("show"); document.body.classList.remove("toast-show");
+    if(typeof syncJumpBtn === "function") syncJumpBtn();
+  },
     Math.max(2400, Math.min(6500, msg.length * 55)));
 }
 document.getElementById("copyBtn").addEventListener("click", function(){
@@ -3871,12 +4091,13 @@ document.getElementById("resetBtn").addEventListener("click", function(){
    appears whenever the guide has cards and is off screen \u2014 labelled
    with the topic you came for when there is one. */
 var pendingTopic = null;
+var jumpSuppressed = false;
 var feedOnScreen = false;
 function syncJumpBtn(){
   var btn = document.getElementById("jumpBtn");
   var inGuide = typeof currentView !== "undefined" && currentView === "guide";
   var count = lastFeed && lastFeed.allCards ? lastFeed.allCards.length : 0;
-  var show = inGuide && count > 0 && !feedOnScreen &&
+  var show = inGuide && count > 0 && !feedOnScreen && !jumpSuppressed &&
     window.scrollY < document.getElementById("feed").offsetTop - 200;
   btn.hidden = !show;
   if(show){
@@ -4708,11 +4929,25 @@ function landOn(el, message, opts){
   if(message && view.id === "home") toast(message);
   lastTargetInView[view.id] = targetId;
 }
+var TOPIC_ALIASES = { "topic-first-oci":"firstOci", "topic-firstoci":"firstOci",
+  "topic-passport":"passport", "topic-oci":"oci", "topic-pan":"pan",
+  "topic-documents":"documents", "topic-tax":"tax", "topic-money":"money",
+  "topic-nre-nro":"money", "topic-property":"property",
+  "topic-inheritance":"inheritance", "topic-children":"children",
+  "topic-minor-oci":"children", "topic-returning":"returning" };
 var TARGET_ALIASES = { home:"top", guide:"myGuide", myguide:"myGuide",
   questions:"questionsPanel", pan:"panChecker", more:"appDetails",
   updates:"appDetails", install:"appDetails", feedback:"feedbackPanel" };
 function goToTargetId(id, opts){
+  if(TOPIC_ALIASES[id]){
+    var topic = TOPICS.filter(function(t){ return t.id === TOPIC_ALIASES[id]; })[0];
+    if(topic){ goTopic(topic); return; }
+  }
+  if(id.indexOf("q-") === 0) openQuestion(id.slice(2));
   id = TARGET_ALIASES[id] || id;
+  if(id === "eligibilityPanel" && tweaks().focusTopic){
+    tweaks().focusTopic = null; renderFeed();
+  }
   var el = document.getElementById(id);
   if(!el){
     /* A plain linked card only exists once answers produce it
@@ -4803,9 +5038,19 @@ function goTopic(topic){
     renderFeed();
   }
   var card = topicCard(topic);
+  if(autoSetStatus){
+    /* Popular/search "First OCI" from a fresh start: land on the
+       follow-up question with context, not deep inside a card. */
+    pendingTopic = topic;
+    jumpSuppressed = true;
+    landOn(openQuestion("ociRoute"),
+      "We set your status to \u201cI want my first OCI\u201d — tell us how you'd qualify, or change the status answer above");
+    return;
+  }
   if(card){
     var t = tweaks();
     var changed = false;
+    if(t.focusTopic !== card.topic){ t.focusTopic = card.topic; changed = true; }
     if(t.hiddenTopics.indexOf(card.topic) !== -1){
       t.hiddenTopics = t.hiddenTopics.filter(function(x){ return x !== card.topic; });
       changed = true;
@@ -4818,17 +5063,17 @@ function goTopic(topic){
     if(changed) renderFeed();
     pendingTopic = null;
     landOn(document.getElementById("card-" + card.key),
-      autoSetStatus
-        ? "We set your status to \u201cI want my first OCI\u201d \u2014 change it in the questions if that's not you"
-        : "Here's the " + topic.label + " guidance in My guide");
+      "Here's the " + topic.label + " guidance in My guide — focused on this topic; use \u201cShow everything\u201d for the rest");
     return;
   }
-  var qEl = document.getElementById("q-" + topic.question);
-  landOn(qEl || document.getElementById("questionsPanel"), topic.hint);
+  jumpSuppressed = true;
+  landOn(openQuestion(topic.question), topic.hint);
+  syncJumpBtn();
 }
 function goCard(card){
   var t = tweaks();
   var changed = false;
+  if(t.focusTopic !== card.topic){ t.focusTopic = card.topic; changed = true; }
   if(t.hiddenTopics.indexOf(card.topic) !== -1){
     t.hiddenTopics = t.hiddenTopics.filter(function(x){ return x !== card.topic; });
     changed = true;
@@ -4839,27 +5084,70 @@ function goCard(card){
   }
   if(t.filter !== "all"){ t.filter = "all"; changed = true; }
   if(changed) renderFeed();
-  landOn(document.getElementById("card-" + card.key));
+  landOn(document.getElementById("card-" + card.key),
+    "Focused on " + card.topic + " — \u201cShow everything\u201d in My guide brings the rest back");
 }
 
+var SEARCH_SYNONYMS = {
+  inheritence:"inheritance", inheriting:"inheritance", heir:"inheritance",
+  minor:"children child", kids:"children", baby:"children", newborn:"children",
+  renewal:"passport oci", renew:"passport oci", resident:"pan tax",
+  repatriate:"repatriation money", invest:"investments money"
+};
+function searchWords(query){
+  var words = query.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  var out = [];
+  words.forEach(function(w){
+    out.push(w);
+    if(SEARCH_SYNONYMS[w]) SEARCH_SYNONYMS[w].split(" ").forEach(function(x){ out.push(x); });
+  });
+  return out;
+}
+function editDistance(a, b){
+  var m = [];
+  for(var i = 0; i <= b.length; i++) m[i] = [i];
+  for(var j = 0; j <= a.length; j++) m[0][j] = j;
+  for(i = 1; i <= b.length; i++) for(j = 1; j <= a.length; j++)
+    m[i][j] = Math.min(m[i-1][j] + 1, m[i][j-1] + 1,
+      m[i-1][j-1] + (b.charAt(i-1) === a.charAt(j-1) ? 0 : 1));
+  return m[b.length][a.length];
+}
+function fuzzyWord(word, haystack){
+  if(word.length < 5) return false;
+  return haystack.split(/[^a-z0-9]+/).some(function(h){
+    return h.length >= 5 && editDistance(word, h) <= (word.length > 7 ? 2 : 1);
+  });
+}
 function findScore(query, title, keywords, body){
-  var words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  var words = searchWords(query);
   if(!words.length) return 0;
   var t = title.toLowerCase(), k = (keywords || "").toLowerCase(),
-      b = (body || "").toLowerCase(), score = 0;
+      b = (body || "").toLowerCase(), score = 0, matched = 0;
   words.forEach(function(w){
-    if(t.indexOf(w) !== -1) score += 6;
-    if(k.indexOf(w) !== -1) score += 4;
-    if(b.indexOf(w) !== -1) score += 1;
+    var hit = false;
+    if(t.indexOf(w) !== -1){ score += 6; hit = true; }
+    if(k.indexOf(w) !== -1){ score += 5; hit = true; }
+    if(b.indexOf(w) !== -1){ score += 2; hit = true; }
+    if(!hit && (fuzzyWord(w, t) || fuzzyWord(w, k))){ score += 3; hit = true; }
+    if(hit) matched++;
   });
   if(t.indexOf(query.toLowerCase()) !== -1) score += 8;
+  if(words.length > 1 && matched === words.length) score += 6;
   return score;
+}
+function matchedTerms(query, title, keywords, body){
+  var hay = (title + " " + (keywords || "") + " " + (body || "")).toLowerCase();
+  return query.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)
+    .filter(function(w){ return hay.indexOf(w) !== -1 ||
+      (SEARCH_SYNONYMS[w] && hay.indexOf(SEARCH_SYNONYMS[w].split(" ")[0]) !== -1); });
 }
 function findResultsFor(query){
   var out = [];
   SECTIONS_INDEX.forEach(function(s){
     var score = findScore(query, s.label, s.keywords, s.desc);
-    if(score) out.push({ score:score, label:s.label, desc:s.desc, kind:s.kind,
+    if(score) out.push({ score:score, label:s.label,
+      desc:s.desc + " — matched: " + (matchedTerms(query, s.label, s.keywords, s.desc).join(", ") || "similar wording"),
+      kind:s.kind,
       go:function(){
         if(s.url){ window.location.assign(s.url); return; }
         /* Adjust panel is hidden until a guide exists. */
@@ -4874,7 +5162,9 @@ function findResultsFor(query){
   });
   TOPICS.forEach(function(topic){
     var score = findScore(query, topic.label, topic.keywords, topic.desc);
-    if(score) out.push({ score:score, label:topic.label, desc:topic.desc, kind:"Topic",
+    if(score) out.push({ score:score, label:topic.label,
+      desc:topic.desc + " — matched: " + (matchedTerms(query, topic.label, topic.keywords, topic.desc).join(", ") || "similar wording"),
+      kind:"Topic",
       go:function(){ goTopic(topic); } });
   });
   if(lastFeed && lastFeed.allCards){
@@ -4882,7 +5172,8 @@ function findResultsFor(query){
       var score = findScore(query, c.title, c.cat + " " + c.topic,
         c.why + " " + (c.steps || []).join(" "));
       if(score) out.push({ score:score + 2, label:c.title,
-        desc:PRIORITY_LABEL[c.priority] + " · " + c.cat + " — in My guide",
+        desc:PRIORITY_LABEL[c.priority] + " · " + c.cat + " — in My guide · matched: " +
+          (matchedTerms(query, c.title, c.cat, c.why).join(", ") || "similar wording"),
         kind:"My guide", go:function(){ goCard(c); } });
     });
   }
@@ -4914,10 +5205,27 @@ function renderFind(){
     var none = document.createElement("div");
     none.className = "find-none";
     var noneText = document.createElement("p");
-    noneText.textContent = "Nothing on this page matches “" + query + "” yet. " +
-      "Try a shorter word — OCI, PAN, tax, property, inheritance — or build " +
-      "your guide in My guide; it covers the topics that apply to you.";
+    noneText.textContent = "Nothing matches “" + query + "” yet. " +
+      "Try a shorter word — OCI, PAN, tax, property, inheritance — browse the short " +
+      "guides, or build your guide in My guide.";
     none.appendChild(noneText);
+    var closest = TOPICS.map(function(t){
+      return { topic:t, score:findScore(query, t.label, t.keywords, t.desc) };
+    }).sort(function(a, b){ return b.score - a.score; })[0];
+    if(closest && closest.score > 0){
+      var didBtn = document.createElement("button");
+      didBtn.type = "button"; didBtn.className = "mini-btn";
+      didBtn.textContent = "Did you mean: " + closest.topic.label + "?";
+      didBtn.addEventListener("click", function(){
+        findResults.hidden = true; goTopic(closest.topic);
+      });
+      none.appendChild(didBtn);
+    }
+    var guidesBtn = document.createElement("a");
+    guidesBtn.className = "mini-btn";
+    guidesBtn.href = "https://nri.thepracticeroom.blog/guides/";
+    guidesBtn.textContent = "Browse the short guides";
+    none.appendChild(guidesBtn);
     var requestBtn = document.createElement("button");
     requestBtn.type = "button";
     requestBtn.className = "mini-btn";
@@ -4960,11 +5268,11 @@ findInput.addEventListener("keydown", function(event){
 document.getElementById("findForm").addEventListener("submit", function(event){
   event.preventDefault();
   renderFind();
+  /* Show the results and let the reader choose — submitting search
+     no longer jumps straight to the first match. */
   if(currentFind.length){
-    findResults.hidden = true;
-    currentFind[0].go();
-  } else if(findInput.value.trim().length >= 2){
-    toast("No match yet — try OCI, PAN, tax, property or inheritance");
+    var first = findResults.querySelector(".find-result");
+    if(first) first.focus();
   }
 });
 document.querySelectorAll("[data-topic-go]").forEach(function(b){
@@ -4976,18 +5284,22 @@ document.querySelectorAll("[data-topic-go]").forEach(function(b){
   });
 });
 document.getElementById("eligibilityStatusBtn").addEventListener("click", function(){
-  landOn(document.getElementById("q-status"),
+  landOn(openQuestion("status"),
     "Tell us your status and \u201cCan I\u2026?\u201d becomes specific to you",
     { instant:true });
 });
 document.getElementById("panGuideBtn").addEventListener("click", function(){
-  landOn(document.getElementById("q-pan"),
+  landOn(openQuestion("pan"),
     "Tell us your PAN situation and the fix for it will appear in your guide",
     { instant:true });
 });
 document.querySelectorAll("[data-go]").forEach(function(b){
   b.addEventListener("click", function(){
-    landOn(document.getElementById(b.getAttribute("data-go")));
+    var target = b.getAttribute("data-go");
+    if(target === "eligibilityPanel" && tweaks().focusTopic){
+      tweaks().focusTopic = null; renderFeed();
+    }
+    landOn(document.getElementById(target));
   });
 });
 /* Loading the example stays on the hub: the hub now shows the built
@@ -4996,7 +5308,13 @@ document.querySelectorAll("[data-go]").forEach(function(b){
    jumps are instant for the same reason. */
 ["hubPrimaryBtn","hubSecondaryBtn"].forEach(function(id){
   document.getElementById(id).addEventListener("click", function(){
-    landOn(document.getElementById(this.dataset.target), null, { instant:true });
+    if(this.dataset.target === "questionsPanel"){
+      var q = firstUnansweredQuestion();
+      landOn(q ? openQuestion(q.id) : document.getElementById("questionsPanel"),
+        q ? "Next unanswered: " + q.q : null, { instant:true });
+    } else {
+      landOn(document.getElementById(this.dataset.target), null, { instant:true });
+    }
   });
 });
 
