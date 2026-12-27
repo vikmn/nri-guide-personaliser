@@ -31,7 +31,7 @@ var TOPICS = [
     hint:"Pick which records might be missing or out of date — or “Not sure” for the full NRI records checklist" },
   { id:"tax", label:"Tax & filing",
     desc:"Tax residence, day counts, Indian returns, UK/US reporting, TDS refunds",
-    keywords:"tax filing return itr residence resident days tds refund rent interest treaty uk self assessment fbar fatca pfic hmrc capital gains pension retire retirement",
+    keywords:"tax filing return itr residence resident days tds refund rent interest treaty uk self assessment fbar fatca pfic hmrc capital gains pension retire retirement fig foreign income gains relief hs266",
     cats:["Tax residence","Tax filing","UK reporting","US reporting","Status"], question:"residence",
     hint:"Start with where you live — tax residence drives the rest" },
   { id:"money", label:"Money, accounts & investing",
@@ -55,8 +55,8 @@ var TOPICS = [
     cats:null, catPrefix:"Children", question:"children",
     hint:"Tell us about children under 18 and the rules for minors will appear in your guide" },
   { id:"returning", label:"Returning to India",
-    desc:"RNOR window, converting accounts, timing the move",
-    keywords:"return returning move back rnor relocate settle india permanently",
+    desc:"RNOR window, converting accounts, UK pension/ISA and UK property, timing the move",
+    keywords:"return returning move back rnor relocate settle india permanently pension isa state pension qrops property sell rent landlord",
     cats:["Returning"], question:"residence",
     hint:"Choose “Planning to return to India” and the return plan will appear in your guide" }
 ];

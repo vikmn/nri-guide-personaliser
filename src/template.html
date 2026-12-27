@@ -1892,6 +1892,8 @@ function starterKind(card){
   if(t.indexOf("uk side") !== -1 || t.indexOf("us side") !== -1) return "homeTax";
   if(t.indexOf("moving money out") !== -1) return "repatriation";
   if(t.indexOf("tax residence is generally decided") !== -1) return "residenceLog";
+  if(t.indexOf("uk pension and isa") !== -1) return "ukPensionIsa";
+  if(t.indexOf("keeping or selling a uk home") !== -1) return "ukProperty";
   if(t.indexOf("plan the return") !== -1) return "returning";
   if(t.indexOf("epf/ppf") !== -1) return "epfPpf";
   if(card.topic === "Children") return "children";
@@ -1968,6 +1970,8 @@ function starterSpec(card){
       intro:"Your travel log template is below — copy it into a note or spreadsheet and add each trip. Two minutes per trip keeps your residence position provable.",
       links:["tax"] },
     returning:{ heading:"Before you start: return-to-India plan", links:[] },
+    ukPensionIsa:{ heading:"Before you start: UK pension and ISA checks", links:[] },
+    ukProperty:{ heading:"Before you start: UK property checks", links:[] },
     epfPpf:{ heading:"Before you start: EPF/PPF check",
       links:[], date:{ label:"PPF maturity date (if you have one)", type:"date" } },
     children:{ heading:"Before you start: children and India", links:["oci"] },

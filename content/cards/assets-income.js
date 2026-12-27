@@ -85,7 +85,8 @@
     card("next","UK reporting","The UK side: foreign income, and the post-non-dom world",
       "UK-resident taxpayers may need to report Indian income (rent, interest, gains) on Self Assessment, with credit for Indian tax paid where the rules allow it — check your residence, the income type and any FIG claim. The old remittance basis ended in April 2025, replaced by a 4-year foreign income and gains (FIG) regime for qualifying new arrivals (generally after at least 10 consecutive years of non-UK residence) — and inheritance tax exposure now generally turns on long-term UK residence (10 of the last 20 years) rather than domicile — check how that applies to your years and assets.",
       ["Check whether Indian income belongs on the foreign pages of your return; keep Indian TDS certificates as evidence either way",
-       "If you arrived in the UK recently, check FIG eligibility before bringing money in",
+       "If you arrived in the UK recently, check FIG eligibility before bringing money in — it is a year-by-year claim (HS266), and claiming may affect allowances and foreign losses",
+       "Where Indian tax was paid, check foreign tax credit vs treaty-exclusive treatment for each item",
        "Long-term UK residents: Indian assets can fall inside UK inheritance tax — factor that into wills"],
       "Your UK arrival year and whether you file Self Assessment");
     watchItem("HMRC foreign-income rules, FIG regime, IHT long-term-residence test","gov.uk / HMRC manuals");

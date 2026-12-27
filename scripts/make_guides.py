@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Generate static SEO/guide pages for Roots & Rules from existing card content.
-Content is transcribed/condensed only from content/cards/*.js (checked 25 Dec 2026).
-No new claims. Run once; output committed as static HTML under guides/."""
+First six pages transcribed/condensed from content/cards/*.js (checked 25 Dec 2026);
+UK return/pension/property/FIG pages checked against GOV.UK/HMRC/Income Tax
+Department pages on 27 Dec 2026. No unverified claims. Run once; output committed as static HTML under guides/."""
 import html, json, pathlib
 ROOT = pathlib.Path.home()/"workspace/nri-app-deploy"
 BASE = "https://nri.thepracticeroom.blog"
 CHECKED = "25 December 2026"
+CHECKED_NEW = "27 December 2026"
 
 CSS = """
 /* Same colours, fonts and chrome as the main site (index.html): warm paper
@@ -297,7 +299,7 @@ documentation trail, so it may be worth building it before you need it, and keep
 source-of-funds evidence for anything you may move later.</p>
 """,
  sources=[("Income Tax Department — income-tax forms","https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms","current form numbers")],
- related=["pan-shows-resident","inheriting-in-india-from-uk","first-oci"],
+ related=["pan-shows-resident","inheriting-in-india-from-uk","returning-to-india-from-uk"],
  extra_sources_note="RBI Master Directions (FEMA accounts and repatriation) also apply."))
 
 PAGES.append(dict(
@@ -355,7 +357,7 @@ discuss with a solicitor in both countries.</p>
  sources=[("HMRC — inheritance tax long-term residence","https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm47020",""),
           ("HMRC — foreign income and gains (FIG) regime helpsheet","https://www.gov.uk/government/publications/foreign-income-and-gains-fig-regime-self-assessment-helpsheet-hs266/hs266-foreign-income-and-gains-fig-regime-2026",""),
           ("Income Tax Department — income-tax forms","https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms","current form numbers")],
- related=["nre-vs-nro","pan-shows-resident","minor-child-oci"],
+ related=["nre-vs-nro","pan-shows-resident","indian-income-uk-fig-relief"],
  extra_sources_note="Succession, probate and transmission are generally state-court, bank or depository matters; RBI Master Directions (FEMA) cover repatriation."))
 
 PAGES.append(dict(
@@ -465,25 +467,138 @@ the nomination.</li>
           ("OCI Services — e-OCI FAQs","https://ociservices.gov.in/onlineOCI/eOCICardFAQs","")],
  related=["first-oci","oci-update-new-passport","inheriting-in-india-from-uk"]))
 
+PAGES.append(dict(slug="returning-to-india-from-uk", checked=CHECKED_NEW,
+   title="Returning to India from the UK: the order to do things in",
+   desc="Moving back to India from the UK — telling HMRC, split-year treatment, RNOR, converting NRE/NRO accounts and customs — in plain language. General information, not advice.",
+   lede="A return touches two tax systems at once: the UK generally wants to know you have left, and India generally starts taxing you by its own residence tests. The order matters — check each step against your dates before you move money or sell anything.",
+   body="""
+<h2>Leaving the UK: tell HMRC</h2>
+<p>GOV.UK says to tell HMRC if you leave the UK permanently or to work full-time abroad for at least one full tax year. If you do not usually send a Self Assessment return, that is generally form P85; if you do, you generally report it on the residence pages (SA109) with your return. Check which applies to you before you leave, because the leaving date can affect the tax year you are in.</p>
+<h2>Split year and UK tax after you leave</h2>
+<p>Depending on your circumstances, split-year treatment may mean you are treated as UK non-resident from the day after you leave for the rest of that tax year — it is not automatic, so check the conditions. Generally, a UK non-resident does not pay UK tax on foreign income or gains, but UK-source income such as rent from a UK property may still be taxed in the UK, and the UK–India double-taxation agreement may affect which country taxes what. Income and double-taxation questions are exactly where a qualified chartered accountant or tax adviser earns their fee.</p>
+<h2>Arriving in India: residence and the RNOR window</h2>
+<p>Indian tax residence is generally decided year by year by day counts. On a return after years abroad you may qualify for a period as Resident but Not Ordinarily Resident (RNOR), during which some foreign income may stay outside Indian tax depending on your residence history — check whether an RNOR window may apply to you before timing the move, or asset sales, around it.</p>
+<h2>Accounts: NRE and NRO generally need redesignating</h2>
+<p>When you return to India for good, NRE and NRO accounts generally need to be redesignated as resident accounts (or, in some cases, moved to a Resident Foreign Currency account) — the exact timing and options depend on your status, so confirm with your bank rather than assuming the accounts can stay as they are. Tell brokers and fund houses about the status change too; KYC records do not update themselves.</p>
+<h2>Belongings, health cover and the small print</h2>
+<p>Household effects brought in on a transfer of residence may get customs concessions, but the allowances and conditions change — check the current Baggage Rules on the CBIC site before shipping anything. There is generally no reciprocal health agreement between the UK and India, so arrange your own cover for the move. Keep travel dates, boarding passes and the HMRC correspondence: both countries may ask you to prove when you actually moved.</p>
+""",
+   sources=[("GOV.UK — tax when you leave the UK to live abroad","https://www.gov.uk/tax-right-retire-abroad-return-to-uk",""),
+            ("GOV.UK — get your income tax right if you're leaving the UK (P85)","https://www.gov.uk/guidance/get-your-income-tax-right-if-youre-leaving-the-uk-p85",""),
+            ("GOV.UK — living in India","https://www.gov.uk/guidance/living-in-india",""),
+            ("Income Tax Department — provisions useful for non-residents (residence and RNOR)","https://wm.incometaxindia.gov.in/w/provisions-of-income-tax-law-and-fema-useful-for-non-residents","")],
+   extra_sources_note="Also checked against RBI Master Directions on returning-resident accounts and CBIC baggage/transfer-of-residence material, named above without a single stable link.",
+   related=["uk-pension-isa-moving-to-india","keeping-selling-uk-property","nre-vs-nro"]))
+PAGES.append(dict(slug="uk-pension-isa-moving-to-india", checked=CHECKED_NEW,
+   title="UK pension and ISA when you move to India",
+   desc="What generally happens to a UK State Pension, workplace or personal pension, and an ISA when you move to India — payments abroad, yearly increases, paying in, and pension transfers. General information, not advice.",
+   lede="None of these accounts has to be closed just because you move — but paying in, yearly increases and tax treatment can all change. Check each one with the provider and HMRC/DWP guidance before you decide anything.",
+   body="""
+<h2>State Pension: it can generally be paid in India</h2>
+<p>You can generally claim the UK State Pension while living in India if you have paid enough National Insurance, through the International Pension Centre, and choose the country it is paid into. Yearly increases are the catch: GOV.UK says your State Pension only increases each year if you live in the EEA, Gibraltar, Switzerland, or a country with a social security agreement with the UK that covers increases. The UK–India double contributions convention is about National Insurance contributions for detached workers and does not itself give benefit increases — so do not assume yearly increases in India; check the current DWP position for your case.</p>
+<h2>Workplace and personal pensions</h2>
+<p>A UK workplace or personal pension generally stays where it is when you move; whether the provider will pay it to an Indian bank account, and what identification they need, is a provider question — ask before you leave. Tax is a two-country question: you may be taxed by the country you live in and by the UK, and the UK–India double-taxation agreement may decide where pension income is taxed — check the treaty position and tell HMRC you have moved. Most UK government pensions (such as civil service) are generally only taxed in the UK.</p>
+<h2>Transferring a pension out: take advice first</h2>
+<p>Moving a UK pension to an overseas scheme generally means a recognised transfer to a qualifying recognised overseas pension scheme (QROPS). HMRC guidance says an overseas transfer charge of 25% may apply unless an exclusion covers you — for example, generally, being resident in the same country as the QROPS — and a transfer to a scheme that is not a QROPS may be an unauthorised payment with tax of at least 40%. This guide does not recommend transferring; check the scheme's status on HMRC's list and take regulated advice before signing anything.</p>
+<h2>ISAs: keep it, but generally stop paying in</h2>
+<p>If you opened an ISA while UK resident and then move abroad, GOV.UK says you can generally keep it open and keep the UK tax relief on money already in it, but you cannot pay in new money while non-resident (unless you are a Crown employee, or married to one) — and you must tell your provider when you stop being UK resident. You may be able to transfer between providers while abroad, and pay in again if you become UK resident again, subject to that year's allowance. UK tax relief does not decide how India taxes the income or gains, so check the Indian side, especially once any RNOR period ends. A Junior ISA is different: GOV.UK says cash can generally still be added if the child moves abroad, and the money is generally locked until 18.</p>
+""",
+   sources=[("GOV.UK — State Pension if you retire abroad","https://www.gov.uk/state-pension-if-you-retire-abroad",""),
+            ("GOV.UK — tax when you get a pension and live abroad","https://www.gov.uk/tax-on-pension/tax-when-you-live-abroad",""),
+            ("GOV.UK — ISAs if you move abroad","https://www.gov.uk/individual-savings-accounts/if-you-move-abroad",""),
+            ("GOV.UK — overseas pensions: pension transfers (QROPS and the overseas transfer charge)","https://www.gov.uk/guidance/overseas-pensions-pension-transfers","")],
+   extra_sources_note="",
+   related=["returning-to-india-from-uk","keeping-selling-uk-property","indian-income-uk-fig-relief"]))
+PAGES.append(dict(slug="keeping-selling-uk-property", checked=CHECKED_NEW,
+   title="Keeping or selling a UK property from India",
+   desc="Renting out or selling a UK home while living in India — the Non-resident Landlord Scheme, Self Assessment, and the 60-day capital gains report. General information, not advice.",
+   lede="UK property stays inside the UK tax system wherever you live. Renting it out and selling it each have their own reporting route — check both before you sign a tenancy or accept an offer.",
+   body="""
+<h2>Rent: UK tax generally still applies</h2>
+<p>Rental income from a UK property is generally charged to UK tax even if you are non-resident. Under the Non-resident Landlord Scheme — which generally applies if your usual place of abode is outside the UK — a letting agent (or the tenant, if there is no agent) generally has to deduct basic-rate tax from the rent unless HMRC has approved you to receive it gross; individuals generally apply on form NRL1i. Deduction at source is not the end of it: you generally declare the rent on Self Assessment (property pages SA105, with residence pages SA109) unless HMRC tells you not to, and non-residents generally cannot use HMRC's own online filing, so check the paper deadline or use commercial software. India may also tax the rent once you are resident there, with treaty relief to check — a chartered accountant can line the two up.</p>
+<h2>Selling: report within 60 days</h2>
+<p>Non-residents generally must report a sale of UK property or land to HMRC even if no tax is due or you make a loss, and report and pay any capital gains tax within 60 days of completion. If you are already in Self Assessment, the sale generally also goes on your return. Rates, reliefs and which years count change, so check the current HMRC helpsheet for your completion date rather than relying on figures you remember.</p>
+<h2>Before you decide</h2>
+<p>Keeping the property means an agent, insurance that allows non-resident landlords, and a UK tax return most years; selling means the 60-day clock and possibly Indian tax on the gain depending on your residence status at the time. Either way, keep completion statements, valuations and improvement receipts — both countries may ask for the paperwork years later.</p>
+""",
+   sources=[("GOV.UK — tax on UK rental income if you live abroad","https://www.gov.uk/tax-uk-income-live-abroad/rent",""),
+            ("HMRC Property Income Manual — Non-resident Landlord Scheme","https://www.gov.uk/hmrc-internal-manuals/property-income-manual/pim4810",""),
+            ("GOV.UK — report and pay Capital Gains Tax","https://www.gov.uk/report-and-pay-your-capital-gains-tax",""),
+            ("HMRC helpsheet HS307 — non-resident capital gains on UK land and property","https://www.gov.uk/government/publications/non-resident-capital-gains-for-land-and-property-in-the-uk-self-assessment-helpsheet-hs307/hs307-non-resident-capital-gains-on-direct-and-indirect-disposals-of-interest-in-uk-land-and-property-2026","")],
+   extra_sources_note="",
+   related=["returning-to-india-from-uk","uk-pension-isa-moving-to-india","indian-income-uk-fig-relief"]))
+PAGES.append(dict(slug="indian-income-uk-fig-relief", checked=CHECKED_NEW,
+   title="Indian income while UK resident: reporting and FIG relief",
+   desc="Rent, interest, dividends and gains from India while you live in the UK — Self Assessment foreign pages, foreign tax credit, and the 4-year foreign income and gains (FIG) regime. General information, not advice.",
+   lede="If you are UK resident, Indian income generally belongs on your UK tax return as well as in India — unless the foreign income and gains (FIG) regime covers it. Which route applies depends on your arrival history, so check before you file, not after.",
+   body="""
+<h2>The general rule: worldwide income</h2>
+<p>UK residents generally pay UK tax on worldwide income, including Indian rent, interest, dividends and gains, reported on the foreign pages of Self Assessment; non-residents generally do not pay UK tax on foreign income. If you need to register for Self Assessment, GOV.UK generally gives 5 October after the tax year as the deadline — check whether you need to register at all, and keep Indian TDS certificates either way.</p>
+<h2>Credit for Indian tax</h2>
+<p>Where the same income is taxed in India, foreign tax credit relief may reduce the UK tax on that item — generally only up to the UK tax on it, and only for foreign tax that was properly payable. Where the UK–India double-taxation agreement gives one country the exclusive right to tax an item, there may be no credit to claim because the other country should not have taxed it. Income and double-taxation questions are exactly where a qualified chartered accountant or tax adviser earns their fee.</p>
+<h2>The FIG regime: four years for qualifying new arrivals</h2>
+<p>From 6 April 2025 the old remittance basis was replaced by the foreign income and gains (FIG) regime. In outline, a qualifying new resident — generally someone in their first four tax years of UK residence after at least ten consecutive years of non-UK residence — may claim relief on chosen foreign income and gains for those years, and money relieved under FIG may generally be brought into the UK without further UK tax. It is a claim, made year by year: HMRC's helpsheet HS266 sets out the boxes (SA109 box 28 for income, box 29 for gains, with the foreign and capital gains pages) and a deadline of the anniversary of 31 January after the tax year. Claiming may affect allowances and foreign losses, so check HS266 for your years before claiming — or deciding not to.</p>
+<h2>Split years and older years</h2>
+<p>If you arrived or left part-way through a tax year, split-year treatment may change which income is UK-taxable for that year — check the conditions rather than assuming. Income from before 6 April 2025 may fall under the old remittance-basis rules if your permanent home was outside the UK; that is transitional territory, so take advice before bringing older money in.</p>
+""",
+   sources=[("GOV.UK — tax on foreign income","https://www.gov.uk/tax-foreign-income",""),
+            ("HMRC helpsheet HS266 — foreign income and gains (FIG) regime","https://www.gov.uk/government/publications/foreign-income-and-gains-fig-regime-self-assessment-helpsheet-hs266/hs266-foreign-income-and-gains-fig-regime-2026",""),
+            ("HMRC helpsheet HS263 — foreign tax credit relief on income","https://www.gov.uk/government/publications/calculating-foreign-tax-credit-relief-on-income-hs263-self-assessment-helpsheet/relief-for-foreign-tax-paid-2026-hs263",""),
+            ("GOV.UK — UK tax residence guidance","https://www.gov.uk/government/collections/uk-tax-residence-guidance","")],
+   extra_sources_note="",
+   related=["nre-vs-nro","inheriting-in-india-from-uk","returning-to-india-from-uk"]))
+
 BY_SLUG = {p["slug"]: p for p in PAGES}
 
 TOPIC = {"oci-update-new-passport":"topic-passport","pan-shows-resident":"topic-pan",
  "nre-vs-nro":"topic-nre-nro","inheriting-in-india-from-uk":"topic-inheritance",
- "first-oci":"topic-first-oci","minor-child-oci":"topic-minor-oci"}
+ "first-oci":"topic-first-oci","minor-child-oci":"topic-minor-oci",
+ "returning-to-india-from-uk":"topic-returning","uk-pension-isa-moving-to-india":"topic-returning",
+ "keeping-selling-uk-property":"topic-returning","indian-income-uk-fig-relief":"topic-tax"}
 CHECKLISTS = {
  "oci-update-new-passport":["New passport photo page scan","Recent passport-style photograph","Certificate for any detail change, if that applies","Old passport kept as the proof chain","List of PAN, bank, broker and booking records quoting the old number"],
  "pan-shows-resident":["Passport and overseas address proof","E-filing login, or PAN and date of birth to register","Check whether the PAN is operative on the official portal","List of banks and brokers whose KYC also needs updating"],
  "nre-vs-nro":["Statements for each account","Where each credit comes from (foreign earnings or Indian income)","TDS and bank interest certificates, if Indian income is involved","Confirm repatriation paperwork with the bank before transferring"],
  "inheriting-in-india-from-uk":["Wills and where they are kept","Nominations on accounts, demat, funds, insurance and property records","Parents' property documents and purchase deeds","Your PAN, OCI and KYC in order","Valuation and cost records for anything you may sell"],
  "first-oci":["Current passport and address proof","Proof of Indian origin for your route","Spouse route: registered marriage certificate and spouse passport/OCI","Check your mission's current document list and fees"],
+ "returning-to-india-from-uk":["Your intended leaving date and whether you usually file Self Assessment (P85 vs SA109)",
+   "UK residence position for the leaving year, including split-year conditions",
+   "Indian day-count history and whether an RNOR window may apply",
+   "List of NRE/NRO accounts, brokers and funds to redesignate or notify",
+   "Current CBIC baggage/transfer-of-residence rules before shipping belongings",
+   "Health cover for the move (no UK–India reciprocal agreement to rely on)",
+   "Travel dates and HMRC correspondence kept as proof of the move"],
+ "uk-pension-isa-moving-to-india":["State Pension: National Insurance record and International Pension Centre claim route",
+   "Whether yearly State Pension increases apply in India — check, do not assume",
+   "Each workplace/personal pension provider: will they pay to India, and what ID do they need?",
+   "Treaty position for pension income, and telling HMRC you have moved",
+   "Any pension transfer: QROPS status and overseas transfer charge checked, advice taken",
+   "ISA provider told when you stop being UK resident; no new payments in while non-resident",
+   "Indian tax treatment of ISA income/gains checked, especially after any RNOR period"],
+ "keeping-selling-uk-property":["Letting agent's Non-resident Landlord Scheme position, or form NRL1i for gross rent",
+   "Self Assessment route for rent (SA105 + SA109) and the paper/commercial-software deadline",
+   "Indian tax and treaty relief on the rent once resident in India",
+   "If selling: 60-day report-and-pay clock from completion, even if no tax is due",
+   "Completion statements, valuations and improvement receipts kept for both countries",
+   "Landlord insurance and agent terms that allow a non-resident owner"],
+ "indian-income-uk-fig-relief":["Your UK residence history: arrival year and the ten years before it",
+   "List of Indian income and gains by UK tax year, with TDS certificates",
+   "Whether you need to register for Self Assessment, and the 5 October deadline",
+   "FIG eligibility and HS266 claim boxes/deadline for each of the first four years",
+   "Effect of a FIG claim on allowances and foreign losses, checked before claiming",
+   "Foreign tax credit or treaty-exclusive treatment for each income item"],
  "minor-child-oci":["Child's birth certificate naming both parents","Child's passport and a recent photograph","Both parents' passports and OCI/citizenship proof","Consent paperwork your mission requires","Diary note for the child's passport expiry"],
 }
 RELATED_WHY = {
  "oci-update-new-passport":{"first-oci":"New to OCI altogether? Start with eligibility.","minor-child-oci":"Updating a child's OCI after their passport renewal.","pan-shows-resident":"Your passport changed — check the PAN record too."},
  "pan-shows-resident":{"nre-vs-nro":"Once records are right, which account for which money.","inheriting-in-india-from-uk":"A clean PAN helps if you may inherit.","oci-update-new-passport":"New passport as well? Update OCI in the same pass."},
- "nre-vs-nro":{"pan-shows-resident":"Fix the PAN record before accounts stall.","inheriting-in-india-from-uk":"Moving inherited money out of India.","first-oci":"No OCI yet? Eligibility first."},
- "inheriting-in-india-from-uk":{"nre-vs-nro":"Which account inherited money sits in.","pan-shows-resident":"Heirs with messy PAN records can stall transmission.","minor-child-oci":"If children may inherit or hold assets."},
+ "nre-vs-nro":{"pan-shows-resident":"Fix the PAN record before accounts stall.","inheriting-in-india-from-uk":"Moving inherited money out of India.","returning-to-india-from-uk":"On return these accounts generally need redesignating — see the order of steps."},
+ "inheriting-in-india-from-uk":{"nre-vs-nro":"Which account inherited money sits in.","pan-shows-resident":"Heirs with messy PAN records can stall transmission.","indian-income-uk-fig-relief":"Income from inherited assets may belong on your UK return — or under FIG."},
  "first-oci":{"oci-update-new-passport":"After grant: every future passport renewal.","minor-child-oci":"Applying for your child as well.","nre-vs-nro":"Accounts and money once OCI is sorted."},
+ "returning-to-india-from-uk":{"uk-pension-isa-moving-to-india":"Pensions and ISAs change rules when you move — check them before you leave.","keeping-selling-uk-property":"A UK home stays in UK tax after the move, rented or sold.","nre-vs-nro":"Accounts generally need redesignating on return — know which is which first."},
+ "uk-pension-isa-moving-to-india":{"returning-to-india-from-uk":"The move itself: HMRC, split year, RNOR and account conversion in order.","keeping-selling-uk-property":"The other UK asset that keeps UK tax and reporting after a move.","indian-income-uk-fig-relief":"Still UK resident? Indian income and FIG relief may apply first."},
+ "keeping-selling-uk-property":{"returning-to-india-from-uk":"The wider return: HMRC, RNOR and converting accounts.","uk-pension-isa-moving-to-india":"Pensions and ISAs have their own move-abroad rules.","indian-income-uk-fig-relief":"UK resident with Indian income? Reporting and FIG relief explained."},
+ "indian-income-uk-fig-relief":{"nre-vs-nro":"Which account the Indian income sits in changes its Indian tax treatment.","inheriting-in-india-from-uk":"Inheriting in India while UK resident brings its own reporting questions.","returning-to-india-from-uk":"Planning the move back: HMRC, split year and RNOR in order."},
  "minor-child-oci":{"first-oci":"Your own first OCI, if you do not have one.","oci-update-new-passport":"The update steps at each child passport renewal.","inheriting-in-india-from-uk":"If your child may inherit Indian assets."},
 }
 SEARCH_ITEMS = [(p["title"], f"{BASE}/guides/{p['slug']}/") for p in PAGES] + [
@@ -540,7 +655,7 @@ def tabbar_html():
     More</a>
 </nav>"""
 
-def footer_html(guides_href):
+def footer_html(guides_href, checked=CHECKED):
     """Footer panel matching the main site; the checked date appears here only."""
     return f"""<footer>
 <p><strong>Roots &amp; Rules</strong> — a plain-language guide to OCI, PAN, tax and inheritance
@@ -548,7 +663,7 @@ in India, from publicly available information. General information only: not tax
 financial advice, and not advice on your own situation.</p>
 <p><a href="{BASE}/">Home</a> · <a href="{guides_href}">All guides</a> ·
 <a href="{BASE}/#myGuide">My guide</a> · <a href="{BASE}/#feedbackPanel">Feedback</a></p>
-<p class="rules-checked">Rules checked {CHECKED}.</p>
+<p class="rules-checked">Rules checked {checked}.</p>
 </footer>"""
 
 def footer_js(title=""):
@@ -644,7 +759,7 @@ and see the general information that may apply to you.</p>
 <h2>Related guides</h2>
 <ul>{rel}</ul>
 </main>
-{footer_html("../")}
+{footer_html("../", p.get("checked", CHECKED))}
 </div>
 {tabbar_html()}
 {footer_js()}
@@ -654,7 +769,7 @@ and see the general information that may apply to you.</p>
 
 def hub_html():
     url = f"{BASE}/guides/"
-    desc = "Plain-language Roots & Rules guides: OCI update after a new passport, PAN residential status, NRE vs NRO, inheriting in India from the UK, first OCI, and OCI for a minor child. General information, not advice."
+    desc = "Plain-language Roots & Rules guides: OCI update after a new passport, PAN residential status, NRE vs NRO, inheriting in India from the UK, first OCI, OCI for a minor child, returning to India from the UK, UK pensions and ISAs, keeping or selling UK property, and Indian income under the UK FIG regime. General information, not advice."
     items = "".join(f'<li><a href="{p["slug"]}/">{html.escape(p["title"])}</a><br><span class="small">{html.escape(p["lede"])}</span></li>' for p in PAGES)
     return f"""<!doctype html>
 <html lang="en-GB" data-theme="system">
@@ -691,7 +806,7 @@ to the parts that may apply to you. No names, no sign-in.</p>
 <p><a class="cta" href="{BASE}/#myGuide">Build my guide →</a></p>
 <p class="small">Spotted an error or something missing? <a href="{BASE}/#feedbackPanel">Give feedback</a></p>
 </main>
-{footer_html("./")}
+{footer_html("./", CHECKED_NEW)}
 </div>
 {tabbar_html()}
 {footer_js()}

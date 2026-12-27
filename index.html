@@ -940,8 +940,9 @@ body.toast-show .jump{display:none!important}
     </button>
     <a class="path guides-path" href="https://nri.thepracticeroom.blog/guides/">
       <span class="path-main"><b>Browse the guides</b>
-      <small>Six short, shareable pages: OCI after a new passport, a PAN that shows
-      you as resident, NRE vs NRO, inheriting from the UK, first OCI, and OCI for a child.</small></span>
+      <small>Ten short, shareable pages: OCI after a new passport, a PAN that shows
+      you as resident, NRE vs NRO, inheriting from the UK, first OCI, OCI for a child,
+      returning to India, UK pension and ISA, UK property, and Indian income/FIG relief.</small></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
   </div>
@@ -1226,6 +1227,14 @@ body.toast-show .jump{display:none!important}
         <li><a href="https://www.gov.uk/evisa/update-ukvi-account" target="_blank" rel="noopener noreferrer">GOV.UK — update your UKVI account / eVisa</a></li>
         <li><a href="https://www.gov.uk/government/publications/foreign-income-and-gains-fig-regime-self-assessment-helpsheet-hs266/hs266-foreign-income-and-gains-fig-regime-2026" target="_blank" rel="noopener noreferrer">HMRC — foreign income and gains (FIG) regime helpsheet</a></li>
         <li><a href="https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm47020" target="_blank" rel="noopener noreferrer">HMRC — inheritance tax long-term residence</a></li>
+        <li><a href="https://www.gov.uk/tax-right-retire-abroad-return-to-uk" target="_blank" rel="noopener noreferrer">GOV.UK — tax when you leave the UK to live abroad</a> (P85, split year)</li>
+        <li><a href="https://www.gov.uk/state-pension-if-you-retire-abroad" target="_blank" rel="noopener noreferrer">GOV.UK — State Pension if you retire abroad</a> (payment and yearly increases)</li>
+        <li><a href="https://www.gov.uk/tax-on-pension/tax-when-you-live-abroad" target="_blank" rel="noopener noreferrer">GOV.UK — tax on your pension when you live abroad</a></li>
+        <li><a href="https://www.gov.uk/individual-savings-accounts/if-you-move-abroad" target="_blank" rel="noopener noreferrer">GOV.UK — ISAs if you move abroad</a></li>
+        <li><a href="https://www.gov.uk/guidance/overseas-pensions-pension-transfers" target="_blank" rel="noopener noreferrer">GOV.UK — overseas pension transfers</a> (QROPS, overseas transfer charge)</li>
+        <li><a href="https://www.gov.uk/tax-uk-income-live-abroad/rent" target="_blank" rel="noopener noreferrer">GOV.UK — tax on UK rental income if you live abroad</a> (Non-resident Landlord Scheme)</li>
+        <li><a href="https://www.gov.uk/report-and-pay-your-capital-gains-tax" target="_blank" rel="noopener noreferrer">GOV.UK — report and pay Capital Gains Tax</a> (60-day property report)</li>
+        <li><a href="https://www.gov.uk/tax-foreign-income" target="_blank" rel="noopener noreferrer">GOV.UK — tax on foreign income</a></li>
         <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar" target="_blank" rel="noopener noreferrer">IRS — FBAR (FinCEN Form 114)</a></li>
       </ul>
       <p style="margin:8px 0 4px">Also checked against RBI Master Directions (FEMA accounts and
@@ -1510,6 +1519,8 @@ var state = {};   // id -> value (single) or array (multi); in-memory only
 var CONTENT_LAST_CHECKED = "2026-12-25";
 var CONTENT_NEXT_CHECK = "2027-01-01";
 var CONTENT_CHANGELOG = [
+  { date:"27 December 2026",
+    note:"Four UK guides added, checked against GOV.UK/HMRC and Income Tax Department pages on 27 December 2026: returning to India from the UK (telling HMRC, split year, RNOR, account redesignation, customs), UK pension and ISA when moving to India (State Pension payment and yearly increases, provider/treaty checks, QROPS transfer charge, ISA pay-in rules), keeping or selling UK property (Non-resident Landlord Scheme, Self Assessment, 60-day capital gains report), and Indian income while UK resident (foreign pages, foreign tax credit, FIG claim mechanics). Matching cards appear in My guide for returning/return-goal answers, and the UK reporting card now spells out the FIG claim. General information only, not advice; the rest of the guide was last checked on 25 December 2026." },
   { date:"27 December 2026",
     note:"Persona-fix pass: questions now run one section at a time with section tabs, Previous/Next and a Start again in place; search shows results to choose from (with spelling help, did-you-mean and why each result matched) instead of jumping to the first match; popular topics and search focus My guide on that topic, with Show everything to clear it, and each card says which answers put it there. Broad tax, UK/US reporting, investing and watchlist cards no longer appear from residence or status alone; near-duplicate OCI/passport cards are trimmed and the passport cascade waits until the scenario is answered; children and inheritance cards wait for their follow-ups (inheritance now asks what it involves); NRE and NRO have separate cards; the shareable-link warning and a link preview now appear before copying; feedback wording no longer promises a few questions in 2 minutes, and each card has a Spot an error route. Guide pages can link here with #topic-first-oci, #topic-pan, #topic-money, #topic-inheritance, #topic-children (and similar) to land on that topic. Wording and behaviour only." },
   { date:"27 December 2026",
@@ -1864,12 +1875,29 @@ function buildFeed(){
   }
   if(res === "returning" || has("goals","return")){
     card("next","Returning","Plan the return around RNOR and account conversion",
-      "On return you may qualify for a period as Resident but Not Ordinarily Resident (RNOR), during which some foreign income may stay outside Indian tax depending on your residence history — check your position before timing a move or asset sales around it. NRE/NRO accounts generally need to be redesignated; confirm the timing with your bank.",
-      ["Check whether an RNOR window may apply to you before timing the move or asset sales around it",
+      "Leaving the UK for good generally means telling HMRC — form P85 if you do not usually file Self Assessment, or the residence pages (SA109) if you do — and split-year treatment may make you UK non-resident from the day after you leave, depending on your circumstances, so check the conditions. On return to India you may qualify for a period as Resident but Not Ordinarily Resident (RNOR), during which some foreign income may stay outside Indian tax depending on your residence history — check your position before timing a move or asset sales around it. NRE/NRO accounts generally need to be redesignated as resident accounts; confirm the timing and options with your bank.",
+      ["Tell HMRC you are leaving (P85 or SA109, whichever applies) and check split-year conditions",
+       "Check whether an RNOR window may apply to you before timing the move or asset sales around it",
        "Convert NRE/NRO to resident accounts and inform banks/brokers of the status change",
-       "Decide what to bring in under transfer-of-residence customs rules"],
+       "Check the current CBIC baggage/transfer-of-residence rules before shipping belongings",
+       "Arrange health cover for the move — there is generally no UK–India reciprocal agreement"],
       "Intended return date and a list of overseas assets");
-    watchItem("RNOR, FEMA returning-resident and customs rules","RBI (rbi.org.in) and CBIC");
+    card("next","Returning","UK pension and ISA if you return to India",
+      "A UK State Pension can generally be claimed and paid while living in India if you have enough National Insurance, but yearly increases generally only apply in the EEA, Gibraltar, Switzerland or countries whose social security agreement covers increases — the UK–India double contributions convention covers contributions, not benefit increases, so check rather than assume. Workplace/personal pensions generally stay put; whether the provider pays to India is their call, and which country taxes the pension may turn on the UK–India double-taxation agreement. An ISA opened while UK resident can generally stay open with its UK tax relief, but you generally cannot pay in while non-resident and must tell the provider when you stop being UK resident; UK relief does not decide Indian tax on it.",
+      ["Check State Pension claim route (International Pension Centre) and whether yearly increases apply in India",
+       "Ask each pension provider whether they will pay to an Indian bank account, and what ID they need",
+       "Before any pension transfer, check QROPS status and the 25% overseas transfer charge — take regulated advice",
+       "Tell your ISA provider when you stop being UK resident; no new payments in while non-resident",
+       "Check Indian tax on pension and ISA income, especially once any RNOR period ends"],
+      "List of UK pensions and ISAs, and providers");
+    card("next","Returning","Keeping or selling a UK home after you return",
+      "Rent from a UK property is generally taxed in the UK even if you are non-resident: under the Non-resident Landlord Scheme an agent (or tenant) generally deducts basic-rate tax unless HMRC approves gross payment (individuals generally apply on form NRL1i), and the rent generally still goes on Self Assessment (SA105 with SA109) unless HMRC says otherwise. Selling is its own route: non-residents generally must report a UK property sale even if no tax is due, and report and pay any capital gains tax within 60 days of completion. India may also tax the rent or gain once you are resident there, with treaty relief to check.",
+      ["Decide keep or sell before the move; if keeping, sort the agent and Non-resident Landlord Scheme position",
+       "If renting, plan the Self Assessment route and deadline (non-residents generally cannot use HMRC online filing)",
+       "If selling, diarise the 60-day report-and-pay clock from completion",
+       "Keep completion statements, valuations and improvement receipts for both countries"],
+      "UK property details and whether you plan to keep or sell");
+    watchItem("RNOR, FEMA returning-resident, customs, UK pension/ISA and UK property rules","RBI (rbi.org.in), CBIC and GOV.UK/HMRC");
   }
 
   /* OCI */
@@ -2302,7 +2330,8 @@ function buildFeed(){
     card("next","UK reporting","The UK side: foreign income, and the post-non-dom world",
       "UK-resident taxpayers may need to report Indian income (rent, interest, gains) on Self Assessment, with credit for Indian tax paid where the rules allow it — check your residence, the income type and any FIG claim. The old remittance basis ended in April 2025, replaced by a 4-year foreign income and gains (FIG) regime for qualifying new arrivals (generally after at least 10 consecutive years of non-UK residence) — and inheritance tax exposure now generally turns on long-term UK residence (10 of the last 20 years) rather than domicile — check how that applies to your years and assets.",
       ["Check whether Indian income belongs on the foreign pages of your return; keep Indian TDS certificates as evidence either way",
-       "If you arrived in the UK recently, check FIG eligibility before bringing money in",
+       "If you arrived in the UK recently, check FIG eligibility before bringing money in — it is a year-by-year claim (HS266), and claiming may affect allowances and foreign losses",
+       "Where Indian tax was paid, check foreign tax credit vs treaty-exclusive treatment for each item",
        "Long-term UK residents: Indian assets can fall inside UK inheritance tax — factor that into wills"],
       "Your UK arrival year and whether you file Self Assessment");
     watchItem("HMRC foreign-income rules, FIG regime, IHT long-term-residence test","gov.uk / HMRC manuals");
@@ -2870,6 +2899,8 @@ function starterKind(card){
   if(t.indexOf("uk side") !== -1 || t.indexOf("us side") !== -1) return "homeTax";
   if(t.indexOf("moving money out") !== -1) return "repatriation";
   if(t.indexOf("tax residence is generally decided") !== -1) return "residenceLog";
+  if(t.indexOf("uk pension and isa") !== -1) return "ukPensionIsa";
+  if(t.indexOf("keeping or selling a uk home") !== -1) return "ukProperty";
   if(t.indexOf("plan the return") !== -1) return "returning";
   if(t.indexOf("epf/ppf") !== -1) return "epfPpf";
   if(card.topic === "Children") return "children";
@@ -2946,6 +2977,8 @@ function starterSpec(card){
       intro:"Your travel log template is below — copy it into a note or spreadsheet and add each trip. Two minutes per trip keeps your residence position provable.",
       links:["tax"] },
     returning:{ heading:"Before you start: return-to-India plan", links:[] },
+    ukPensionIsa:{ heading:"Before you start: UK pension and ISA checks", links:[] },
+    ukProperty:{ heading:"Before you start: UK property checks", links:[] },
     epfPpf:{ heading:"Before you start: EPF/PPF check",
       links:[], date:{ label:"PPF maturity date (if you have one)", type:"date" } },
     children:{ heading:"Before you start: children and India", links:["oci"] },
@@ -4676,7 +4709,7 @@ var TOPICS = [
     hint:"Pick which records might be missing or out of date — or “Not sure” for the full NRI records checklist" },
   { id:"tax", label:"Tax & filing",
     desc:"Tax residence, day counts, Indian returns, UK/US reporting, TDS refunds",
-    keywords:"tax filing return itr residence resident days tds refund rent interest treaty uk self assessment fbar fatca pfic hmrc capital gains pension retire retirement",
+    keywords:"tax filing return itr residence resident days tds refund rent interest treaty uk self assessment fbar fatca pfic hmrc capital gains pension retire retirement fig foreign income gains relief hs266",
     cats:["Tax residence","Tax filing","UK reporting","US reporting","Status"], question:"residence",
     hint:"Start with where you live — tax residence drives the rest" },
   { id:"money", label:"Money, accounts & investing",
@@ -4700,8 +4733,8 @@ var TOPICS = [
     cats:null, catPrefix:"Children", question:"children",
     hint:"Tell us about children under 18 and the rules for minors will appear in your guide" },
   { id:"returning", label:"Returning to India",
-    desc:"RNOR window, converting accounts, timing the move",
-    keywords:"return returning move back rnor relocate settle india permanently",
+    desc:"RNOR window, converting accounts, UK pension/ISA and UK property, timing the move",
+    keywords:"return returning move back rnor relocate settle india permanently pension isa state pension qrops property sell rent landlord",
     cats:["Returning"], question:"residence",
     hint:"Choose “Planning to return to India” and the return plan will appear in your guide" }
 ];
@@ -4711,8 +4744,8 @@ var SECTIONS_INDEX = [
     keywords:"my guide build start questions answer personalised personalized questionnaire cards summary copy download share shareable link checklist watchlist needed do now plan next example",
     target:"myGuide" },
   { label:"Browse the guides", kind:"Guides",
-    desc:"Six short, shareable pages: OCI after a new passport, a PAN that shows you as resident, NRE vs NRO, inheriting from the UK, first OCI, and OCI for a child",
-    keywords:"guides guide pages articles browse read share shareable oci passport pan resident nre nro inheritance inheriting first oci minor child",
+    desc:"Ten short, shareable pages: OCI after a new passport, a PAN that shows you as resident, NRE vs NRO, inheriting from the UK, first OCI, OCI for a child, returning to India, UK pension and ISA, UK property, and Indian income/FIG relief",
+    keywords:"guides guide pages articles browse read share shareable oci passport pan resident nre nro inheritance inheriting first oci minor child returning pension isa property fig",
     url:"https://nri.thepracticeroom.blog/guides/" },
   { label:"Check a PAN number", kind:"Tool",
     desc:"Decode a PAN here, plus official links to verify status and fix records",

@@ -1,19 +1,312 @@
 {
   "note": "One entry per official page the guide is checked against. 'cards' = content/cards files to re-read when this source changes. Add a row here whenever a new card cites a new official page; that row is what makes new content maintainable.",
   "sources": [
-    {"id":"oci-faqs","title":"OCI misc FAQs (MEA)","url":"https://ociservices.gov.in/onlineOCI/miscFAQs","cards":["content/cards/oci.js","content/cards/children.js"],"watch":"update triggers, fees, late-update penalty","keywords":["penalty","new passport","50 years"]},
-    {"id":"e-oci-faqs","title":"e-OCI card FAQs","url":"https://ociservices.gov.in/onlineOCI/eOCICardFAQs","cards":["content/cards/oci.js"],"watch":"e-OCI process changes","keywords":["e-OCI","download"]},
-    {"id":"oci-embassy","title":"Indian Embassy OCI services","url":"https://indianembassyusa.gov.in/consular-services/oci","cards":["content/cards/oci.js"],"watch":"eligibility and document lists","keywords":["eligibility","documents"]},
-    {"id":"cgibirmingham-circulars","title":"CGI Birmingham recent circulars","url":"https://www.cgibirmingham.gov.in/page/recent-circulars/","cards":["content/cards/oci.js","content/cards/passport.js"],"watch":"UK-specific OCI/passport circulars and amnesties","keywords":["amnesty","penalty","OCI"]},
-    {"id":"evisa","title":"Indian e-Visa","url":"https://indianvisaonline.gov.in/evisa/tvoa.html","cards":["content/cards/eligibility.js"],"watch":"e-visa categories and validity","keywords":["validity","categories"]},
-    {"id":"it-forms","title":"Income Tax India — forms help","url":"https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms","cards":["content/cards/residence-tax.js","content/cards/documents.js"],"watch":"form renumbering (Income-tax Act 2025)","keywords":["form","assessment year"]},
-    {"id":"it-link-aadhaar","title":"Income Tax India — link Aadhaar","url":"https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/link-aadhaar","cards":["content/cards/pan-aadhaar.js"],"watch":"PAN-Aadhaar linking and non-resident exemption","keywords":["non-resident","exempt","inoperative"]},
-    {"id":"uidai-docs","title":"UIDAI supporting documents list (PDF)","url":"https://uidai.gov.in/images/commdoc/List_of_Supporting_Document_for_Aadhaar_Enrolment_and_Update.pdf","cards":["content/cards/pan-aadhaar.js","content/cards/documents.js"],"watch":"Aadhaar enrolment/update document list","keywords":[]},
-    {"id":"govuk-ukvi","title":"GOV.UK — update UKVI account","url":"https://www.gov.uk/evisa/update-ukvi-account","cards":["content/cards/passport.js"],"watch":"eVisa/UKVI passport update steps","keywords":["passport","eVisa"]},
-    {"id":"hmrc-fig","title":"HMRC HS266 Foreign Income and Gains regime","url":"https://www.gov.uk/government/publications/foreign-income-and-gains-fig-regime-self-assessment-helpsheet-hs266/hs266-foreign-income-and-gains-fig-regime-2026","cards":["content/cards/residence-tax.js"],"watch":"FIG regime years and claim rules","keywords":["four-year","claim"]},
-    {"id":"hmrc-iht","title":"HMRC Inheritance Tax Manual IHTM47020","url":"https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm47020","cards":["content/cards/inheritance.js"],"watch":"long-term residence / IHT scope","keywords":["long-term resident","10 years"]},
-    {"id":"amfi-nomination","title":"AMFI nomination","url":"https://www.amfiindia.com/investor/become-mf-distributor?zoneName=nomination","cards":["content/cards/assets-income.js","content/cards/inheritance.js"],"watch":"mutual fund nomination rules","keywords":["nominee","opt out"]},
-    {"id":"dpiit-pdf","title":"DPIIT circular (PDF)","url":"https://www.dpiit.gov.in/static/uploads/2025/07/9dfbe22368e88d1d6c20915de5334427.pdf","cards":["content/cards/assets-income.js"],"watch":"FDI/NRI investment circular","keywords":[]},
-    {"id":"irs-fbar","title":"IRS FBAR reporting","url":"https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar","cards":["content/cards/residence-tax.js"],"watch":"US FBAR threshold and filing","keywords":["$10,000","FinCEN"]}
+    {
+      "id": "oci-faqs",
+      "title": "OCI misc FAQs (MEA)",
+      "url": "https://ociservices.gov.in/onlineOCI/miscFAQs",
+      "cards": [
+        "content/cards/oci.js",
+        "content/cards/children.js"
+      ],
+      "watch": "update triggers, fees, late-update penalty",
+      "keywords": [
+        "penalty",
+        "new passport",
+        "50 years"
+      ]
+    },
+    {
+      "id": "e-oci-faqs",
+      "title": "e-OCI card FAQs",
+      "url": "https://ociservices.gov.in/onlineOCI/eOCICardFAQs",
+      "cards": [
+        "content/cards/oci.js"
+      ],
+      "watch": "e-OCI process changes",
+      "keywords": [
+        "e-OCI",
+        "download"
+      ]
+    },
+    {
+      "id": "oci-embassy",
+      "title": "Indian Embassy OCI services",
+      "url": "https://indianembassyusa.gov.in/consular-services/oci",
+      "cards": [
+        "content/cards/oci.js"
+      ],
+      "watch": "eligibility and document lists",
+      "keywords": [
+        "eligibility",
+        "documents"
+      ]
+    },
+    {
+      "id": "cgibirmingham-circulars",
+      "title": "CGI Birmingham recent circulars",
+      "url": "https://www.cgibirmingham.gov.in/page/recent-circulars/",
+      "cards": [
+        "content/cards/oci.js",
+        "content/cards/passport.js"
+      ],
+      "watch": "UK-specific OCI/passport circulars and amnesties",
+      "keywords": [
+        "amnesty",
+        "penalty",
+        "OCI"
+      ]
+    },
+    {
+      "id": "evisa",
+      "title": "Indian e-Visa",
+      "url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+      "cards": [
+        "content/cards/eligibility.js"
+      ],
+      "watch": "e-visa categories and validity",
+      "keywords": [
+        "validity",
+        "categories"
+      ]
+    },
+    {
+      "id": "it-forms",
+      "title": "Income Tax India — forms help",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms",
+      "cards": [
+        "content/cards/residence-tax.js",
+        "content/cards/documents.js"
+      ],
+      "watch": "form renumbering (Income-tax Act 2025)",
+      "keywords": [
+        "form",
+        "assessment year"
+      ]
+    },
+    {
+      "id": "it-link-aadhaar",
+      "title": "Income Tax India — link Aadhaar",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/link-aadhaar",
+      "cards": [
+        "content/cards/pan-aadhaar.js"
+      ],
+      "watch": "PAN-Aadhaar linking and non-resident exemption",
+      "keywords": [
+        "non-resident",
+        "exempt",
+        "inoperative"
+      ]
+    },
+    {
+      "id": "uidai-docs",
+      "title": "UIDAI supporting documents list (PDF)",
+      "url": "https://uidai.gov.in/images/commdoc/List_of_Supporting_Document_for_Aadhaar_Enrolment_and_Update.pdf",
+      "cards": [
+        "content/cards/pan-aadhaar.js",
+        "content/cards/documents.js"
+      ],
+      "watch": "Aadhaar enrolment/update document list",
+      "keywords": []
+    },
+    {
+      "id": "govuk-ukvi",
+      "title": "GOV.UK — update UKVI account",
+      "url": "https://www.gov.uk/evisa/update-ukvi-account",
+      "cards": [
+        "content/cards/passport.js"
+      ],
+      "watch": "eVisa/UKVI passport update steps",
+      "keywords": [
+        "passport",
+        "eVisa"
+      ]
+    },
+    {
+      "id": "hmrc-fig",
+      "title": "HMRC HS266 Foreign Income and Gains regime",
+      "url": "https://www.gov.uk/government/publications/foreign-income-and-gains-fig-regime-self-assessment-helpsheet-hs266/hs266-foreign-income-and-gains-fig-regime-2026",
+      "cards": [
+        "content/cards/residence-tax.js"
+      ],
+      "watch": "FIG regime years and claim rules",
+      "keywords": [
+        "four-year",
+        "claim"
+      ]
+    },
+    {
+      "id": "hmrc-iht",
+      "title": "HMRC Inheritance Tax Manual IHTM47020",
+      "url": "https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm47020",
+      "cards": [
+        "content/cards/inheritance.js"
+      ],
+      "watch": "long-term residence / IHT scope",
+      "keywords": [
+        "long-term resident",
+        "10 years"
+      ]
+    },
+    {
+      "id": "amfi-nomination",
+      "title": "AMFI nomination",
+      "url": "https://www.amfiindia.com/investor/become-mf-distributor?zoneName=nomination",
+      "cards": [
+        "content/cards/assets-income.js",
+        "content/cards/inheritance.js"
+      ],
+      "watch": "mutual fund nomination rules",
+      "keywords": [
+        "nominee",
+        "opt out"
+      ]
+    },
+    {
+      "id": "dpiit-pdf",
+      "title": "DPIIT circular (PDF)",
+      "url": "https://www.dpiit.gov.in/static/uploads/2025/07/9dfbe22368e88d1d6c20915de5334427.pdf",
+      "cards": [
+        "content/cards/assets-income.js"
+      ],
+      "watch": "FDI/NRI investment circular",
+      "keywords": []
+    },
+    {
+      "id": "irs-fbar",
+      "title": "IRS FBAR reporting",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar",
+      "cards": [
+        "content/cards/residence-tax.js"
+      ],
+      "watch": "US FBAR threshold and filing",
+      "keywords": [
+        "$10,000",
+        "FinCEN"
+      ]
+    },
+    {
+      "id": "govuk-leaving-uk",
+      "title": "GOV.UK — tax when you leave the UK",
+      "url": "https://www.gov.uk/tax-right-retire-abroad-return-to-uk",
+      "cards": [
+        "content/cards/residence-tax.js"
+      ],
+      "watch": "P85/SA109 and split-year rules",
+      "keywords": [
+        "P85",
+        "split year",
+        "leaving"
+      ]
+    },
+    {
+      "id": "govuk-state-pension-abroad",
+      "title": "GOV.UK — State Pension if you retire abroad",
+      "url": "https://www.gov.uk/state-pension-if-you-retire-abroad",
+      "cards": [
+        "content/cards/residence-tax.js"
+      ],
+      "watch": "State Pension payment abroad and yearly increases",
+      "keywords": [
+        "increase",
+        "International Pension Centre"
+      ]
+    },
+    {
+      "id": "govuk-pension-tax-abroad",
+      "title": "GOV.UK — tax on pension when you live abroad",
+      "url": "https://www.gov.uk/tax-on-pension/tax-when-you-live-abroad",
+      "cards": [
+        "content/cards/residence-tax.js"
+      ],
+      "watch": "pension tax and double-taxation relief",
+      "keywords": [
+        "double-taxation",
+        "pension"
+      ]
+    },
+    {
+      "id": "govuk-isa-move-abroad",
+      "title": "GOV.UK — ISAs if you move abroad",
+      "url": "https://www.gov.uk/individual-savings-accounts/if-you-move-abroad",
+      "cards": [
+        "content/cards/residence-tax.js"
+      ],
+      "watch": "ISA pay-in rules for non-residents",
+      "keywords": [
+        "pay in",
+        "non-resident",
+        "Crown"
+      ]
+    },
+    {
+      "id": "govuk-qrops-transfers",
+      "title": "GOV.UK — overseas pension transfers",
+      "url": "https://www.gov.uk/guidance/overseas-pensions-pension-transfers",
+      "cards": [
+        "content/cards/residence-tax.js"
+      ],
+      "watch": "QROPS and overseas transfer charge",
+      "keywords": [
+        "QROPS",
+        "overseas transfer charge",
+        "25%"
+      ]
+    },
+    {
+      "id": "govuk-rent-abroad",
+      "title": "GOV.UK — tax on UK rental income if you live abroad",
+      "url": "https://www.gov.uk/tax-uk-income-live-abroad/rent",
+      "cards": [
+        "content/cards/residence-tax.js"
+      ],
+      "watch": "Non-resident Landlord Scheme and rent reporting",
+      "keywords": [
+        "Non-resident Landlord",
+        "NRL1i",
+        "deduct"
+      ]
+    },
+    {
+      "id": "govuk-cgt-report",
+      "title": "GOV.UK — report and pay Capital Gains Tax",
+      "url": "https://www.gov.uk/report-and-pay-your-capital-gains-tax",
+      "cards": [
+        "content/cards/residence-tax.js"
+      ],
+      "watch": "60-day UK property sale report",
+      "keywords": [
+        "60 days",
+        "completion"
+      ]
+    },
+    {
+      "id": "govuk-foreign-income",
+      "title": "GOV.UK — tax on foreign income",
+      "url": "https://www.gov.uk/tax-foreign-income",
+      "cards": [
+        "content/cards/assets-income.js"
+      ],
+      "watch": "foreign income reporting and FIG overview",
+      "keywords": [
+        "foreign income",
+        "FIG",
+        "Self Assessment"
+      ]
+    },
+    {
+      "id": "it-nonresident-provisions",
+      "title": "Income Tax India — provisions useful for non-residents",
+      "url": "https://wm.incometaxindia.gov.in/w/provisions-of-income-tax-law-and-fema-useful-for-non-residents",
+      "cards": [
+        "content/cards/residence-tax.js"
+      ],
+      "watch": "residence and RNOR conditions",
+      "keywords": [
+        "RNOR",
+        "182 days",
+        "729"
+      ]
+    }
   ]
 }
