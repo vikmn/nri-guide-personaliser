@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nri.thepracticeroom.blog/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://nri.thepracticeroom.blog/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://nri.thepracticeroom.blog/guides/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nri.thepracticeroom.blog/guides/oci-update-new-passport/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nri.thepracticeroom.blog/guides/pan-shows-resident/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nri.thepracticeroom.blog/guides/nre-vs-nro/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nri.thepracticeroom.blog/guides/inheriting-in-india-from-uk/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nri.thepracticeroom.blog/guides/first-oci/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nri.thepracticeroom.blog/guides/minor-child-oci/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
