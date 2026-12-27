@@ -96,6 +96,8 @@ p{margin:0}
   color:var(--next);font-size:13.5px;font-weight:700;
   display:flex;align-items:center;justify-content:center}
 .howto li strong{color:var(--ink)}
+.howto a{color:var(--teal);font-weight:650}
+.howto a:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
 .howto li.caveat{background:var(--marigold-soft);border-radius:12px;
   padding:11px 14px 11px 52px;margin-top:6px}
 .howto li.caveat::before{left:13px;top:10px;background:var(--panel)}
@@ -499,6 +501,17 @@ a.mini-btn{display:inline-flex;align-items:center;text-decoration:none}
 .path.primary-path{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
 .path.primary-path small{color:var(--on-teal-muted)}
 .path.primary-path .arrow{background:var(--on-teal-chip);color:var(--on-teal)}
+/* The Guides path is a real link to the standalone guide pages, styled
+   like the other ways to start so phones get the same thumb-sized target. */
+a.path{text-decoration:none}
+@media (min-width:701px) and (max-width:1023px){
+  .paths .guides-path{grid-column:1 / -1}
+}
+/* Top bar stays on one line: below this width the Guides link would
+   crowd out the theme switch, and the homepage card carries it instead. */
+@media (min-width:761px) and (max-width:940px){
+  .topnav .guides-link{display:none}
+}
 .landing-flash{outline:3px solid var(--marigold)!important;outline-offset:3px;
   transition:outline-color .3s}
 .q.landing-flash{border-radius:12px}
@@ -567,7 +580,7 @@ img,svg{max-width:100%}
     padding:6px 6px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   .tabbar a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;
     color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:650;line-height:1.2;
-    padding:6px 2px 5px;border-radius:12px;min-height:54px;justify-content:center}
+    padding:6px 2px 5px;border-radius:12px;min-height:54px;justify-content:center;white-space:nowrap}
   .tabbar a svg{width:22px;height:22px;flex:none}
   .tabbar a.active{color:var(--teal);background:var(--teal-soft)}
   .tabbar a:focus-visible{outline:3px solid var(--marigold);outline-offset:-3px}
@@ -793,6 +806,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
     <a class="brand" href="#top"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="13" r="7.5" style="fill:var(--amber)"/><circle cx="15.5" cy="17.5" r="5" style="fill:var(--amber)"/><circle cx="32.5" cy="17.5" r="5" style="fill:var(--amber)"/><path d="M24 20v8M24 28c-2.5 2-5 3-8 3.5M24 28c2.5 2 5 3 8 3.5M24 28v4.5" fill="none" style="stroke:var(--amber)" stroke-width="2.6" stroke-linecap="round"/><path d="M8 34c5.5-1 11 .2 16 3.2 5-3 10.5-4.2 16-3.2v7.5c-5.5-1-11 .2-16 3.2-5-3-10.5-4.2-16-3.2Z" style="fill:var(--nav-ink)"/></svg>Roots &amp; Rules</a>
     <a class="home-link" href="#top">Home</a>
     <a href="#myGuide">My guide</a>
+    <a class="guides-link" href="https://nri.thepracticeroom.blog/guides/">Guides</a>
     <a href="#panChecker">PAN check</a>
     <a href="#eligibilityPanel">Can I…?</a>
     <a href="#appDetails">Updates &amp; install</a>
@@ -826,8 +840,9 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   <section class="howto" aria-labelledby="howtoTitle">
     <h2 id="howtoTitle">How to use this site</h2>
     <ol>
-      <li><strong>One question?</strong> Search below, or tap a popular topic —
-      you&rsquo;ll land straight on that section.</li>
+      <li><strong>One question?</strong> Search below, tap a popular topic, or
+      <a href="https://nri.thepracticeroom.blog/guides/">browse the short guides</a> —
+      six shareable pages on the questions that come up most.</li>
       <li><strong>Not sure where to start?</strong> Open <strong>My guide</strong> and
       answer a few questions. You&rsquo;ll see the general information relevant to
       your answers — what people in that position often need to <strong>do now</strong>,
@@ -891,6 +906,12 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       <small>What's open, conditional or closed for someone in your position.</small></span>
       <span class="arrow" aria-hidden="true">→</span>
     </button>
+    <a class="path guides-path" href="https://nri.thepracticeroom.blog/guides/">
+      <span class="path-main"><b>Browse the guides</b>
+      <small>Six short, shareable pages: OCI after a new passport, a PAN that shows
+      you as resident, NRE vs NRO, inheriting from the UK, first OCI, and OCI for a child.</small></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
   </div>
   </div>
 
@@ -1311,6 +1332,9 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   <a href="#myGuide" data-nav="myGuide">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
     My guide</a>
+  <a href="https://nri.thepracticeroom.blog/guides/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg>
+    Guides</a>
   <a href="#panChecker" data-nav="panChecker">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>
     PAN check</a>
@@ -1444,6 +1468,8 @@ var state = {};   // id -> value (single) or array (multi); in-memory only
 var CONTENT_LAST_CHECKED = "2026-12-25";
 var CONTENT_NEXT_CHECK = "2027-01-01";
 var CONTENT_CHANGELOG = [
+  { date:"27 December 2026",
+    note:"Guides linked from the homepage: the six short guide pages (OCI after a new passport, a PAN that shows you as resident, NRE vs NRO, inheriting from the UK, first OCI, and OCI for a child) are now reachable from \u201cHow to use this site\u201d, from a \u201cBrowse the guides\u201d card under Ways to start, from the top navigation on wider screens, from the bottom tab bar on phones, and by searching \u201cguides\u201d. Each guide links back here to build a personalised guide. Link and wording only; rules were last checked against official sources on 25 December 2026." },
   { date:"27 December 2026",
     note:"Shareable checklist links: every \u201cBefore you start\u201d checklist now has Copy shareable link beside Copy and Download. The link carries the answers, ticks and any deadline date in its fragment (the part after #, which browsers don't send to the server), so opening it rebuilds the guide and opens that checklist with no sign-in and nothing stored by the site \u2014 anyone with the link can see those answers, which the checklist now says plainly. Opening a link clears the answers back out of the address bar, and your own custom notes are never included. Feature and wording only; rules were last checked against official sources on 25 December 2026." },
   { date:"27 December 2026",
@@ -4463,6 +4489,10 @@ var SECTIONS_INDEX = [
     desc:"Answer a few questions and your guide builds there: do now, plan next, keep an eye on, plus copy/download and shareable checklist links",
     keywords:"my guide build start questions answer personalised personalized questionnaire cards summary copy download share shareable link checklist watchlist needed do now plan next example",
     target:"myGuide" },
+  { label:"Browse the guides", kind:"Guides",
+    desc:"Six short, shareable pages: OCI after a new passport, a PAN that shows you as resident, NRE vs NRO, inheriting from the UK, first OCI, and OCI for a child",
+    keywords:"guides guide pages articles browse read share shareable oci passport pan resident nre nro inheritance inheriting first oci minor child",
+    url:"https://nri.thepracticeroom.blog/guides/" },
   { label:"Check a PAN number", kind:"Tool",
     desc:"Decode a PAN here, plus official links to verify status and fix records",
     keywords:"pan check decode verify holder type fourth character official inoperative",
@@ -4831,6 +4861,7 @@ function findResultsFor(query){
     var score = findScore(query, s.label, s.keywords, s.desc);
     if(score) out.push({ score:score, label:s.label, desc:s.desc, kind:s.kind,
       go:function(){
+        if(s.url){ window.location.assign(s.url); return; }
         /* Adjust panel is hidden until a guide exists. */
         if(s.target === "tweakPanel" &&
            document.getElementById("tweakPanel").hidden){
