@@ -32,6 +32,23 @@ nav{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;
 :root[data-theme="dark"]{--bg:var(--deep);--surface:#07303c;--ink:#e8f0f2;--heading:#fff;--accent:var(--amber);--callout:#0a3d4d;--muted:#b7cdd4;--line:#14505f}
 :root[data-theme="dark"] a{color:#9fd8e8}:root[data-theme="dark"] .cta{background:var(--amber);color:var(--deep)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--deep);--surface:#07303c;--ink:#e8f0f2;--heading:#fff;--accent:var(--amber);--callout:#0a3d4d;--muted:#b7cdd4;--line:#14505f}:root:not([data-theme="light"]) a{color:#9fd8e8}:root:not([data-theme="light"]) .cta{background:var(--amber);color:var(--deep)}}
+/* Header menu must stay obvious and tappable on phones (it previously read as
+   plain text in the header, and guides had no mobile tab bar like the main app). */
+header nav.main-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+header nav.main-nav a{color:#fff;background:rgba(255,246,230,.14);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 12px;line-height:1.25}
+header nav.main-nav a[aria-current="page"]{background:var(--amber);color:var(--deep);font-weight:bold}
+.tabbar{display:none}
+@media(max-width:640px){
+ body{padding-bottom:72px}
+ header nav.main-nav{display:flex;visibility:visible;opacity:1;flex-wrap:wrap;gap:8px}
+ header nav.main-nav a{flex:1 1 29%;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 6px}
+ header .theme-switch{flex:1 1 100%;margin-left:0}
+ header .theme-switch button{flex:1;min-height:44px}
+ .search{max-width:none}
+ nav.tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;gap:0;background:#003847;border-top:3px solid var(--amber);padding-bottom:env(safe-area-inset-bottom)}
+ nav.tabbar a{flex:1;color:#c9d8d2;text-align:center;text-decoration:none;font-size:.85rem;font-weight:normal;padding:12px 2px;line-height:1.2}
+ nav.tabbar a[aria-current="page"]{color:#f7cd85;background:rgba(255,246,230,.15);font-weight:bold}
+}
 """
 
 DISCLAIMER = """<div class="callout"><strong>A guide, not advice.</strong> General information from publicly available sources — check the official source below before acting, and consult a qualified CA on income or double-tax-treaty questions.</div>"""
@@ -373,9 +390,11 @@ SEARCH_ITEMS = [(p["title"], f"{BASE}/guides/{p['slug']}/") for p in PAGES] + [
 def header_html():
     items = "".join(f'<a href="{u}" data-search="{html.escape(t.lower())}">{html.escape(t)}</a>' for t,u in SEARCH_ITEMS)
     return f"""<header><a href="{BASE}/">Roots &amp; Rules<span class="tag">OCI, PAN, tax &amp; inheritance guide for NRIs — a guide, not advice</span></a>
-<nav aria-label="Main"><a href="{BASE}/">Home</a><a href="{BASE}/#myGuide">My guide</a><a href="{BASE}/guides/">Guides</a><a href="{BASE}/#panChecker">PAN check</a><a href="{BASE}/#eligibilityPanel">Can I…?</a><a href="{BASE}/#feedbackPanel">Feedback</a>
+<nav class="main-nav" aria-label="Main"><a href="{BASE}/">Home</a><a href="{BASE}/#myGuide">My guide</a><a href="{BASE}/guides/" aria-current="page">Guides</a><a href="{BASE}/#panChecker">PAN check</a><a href="{BASE}/#eligibilityPanel">Can I…?</a><a href="{BASE}/#feedbackPanel">Feedback</a>
 <span class="theme-switch" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="system" aria-pressed="true">System</button><button type="button" data-theme-choice="light" aria-pressed="false">Light</button><button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button></span></nav>
 <div class="search"><label for="guideSearch">Search guides</label><input id="guideSearch" type="search" placeholder="OCI, PAN, inheritance…" autocomplete="off"><div class="search-results" id="searchResults" hidden>{items}</div></div></header>"""
+def tabbar_html():
+    return f"""<nav class="tabbar" aria-label="Mobile"><a href="{BASE}/">Home</a><a href="{BASE}/#myGuide">My guide</a><a href="{BASE}/guides/" aria-current="page">Guides</a><a href="{BASE}/#panChecker">PAN</a><a href="{BASE}/#feedbackPanel">Feedback</a></nav>"""
 def footer_js(title=""):
     return """<script>
 (function(){
@@ -468,6 +487,7 @@ def page_html(p):
 <footer>Roots &amp; Rules — plain-language guide to OCI, PAN, tax and inheritance in India, drawn
 from publicly available information. General information only — not tax, legal or financial
 advice. <a href="{BASE}/">Open the guide</a> · <a href="../">All guides</a> · <a href="{BASE}/#feedbackPanel">Feedback</a></footer>
+{tabbar_html()}
 {footer_js()}
 </body>
 </html>
@@ -512,6 +532,7 @@ can see what may apply to your answers.</p>
 </main>
 <footer>Roots &amp; Rules — general information only, not tax, legal or financial advice.
 <a href="{BASE}/">Open the guide</a> · <a href="{BASE}/#feedbackPanel">Feedback</a></footer>
+{tabbar_html()}
 {footer_js()}
 </body>
 </html>
