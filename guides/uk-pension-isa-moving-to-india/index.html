@@ -137,6 +137,18 @@ th{background:var(--marigold-soft)}
 .btn:hover{border-color:var(--teal)}
 .btn:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
 .status{font-size:13.5px;color:var(--muted)}
+/* Calculators: local-only, no storage, same panel language as checklists. */
+.calc{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--teal-soft);margin:18px 0}
+.calc h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:20px;margin:0 0 8px}
+.calc label{display:block;font-weight:650;margin:.7em 0 .3em}
+.calc input,.calc select{width:100%;max-width:360px;min-height:44px;border:2px solid var(--teal);
+  border-radius:10px;background:var(--panel);color:var(--ink);padding:9px 12px;
+  font:500 16px system-ui,-apple-system,"Segoe UI",sans-serif}
+.calc input:focus-visible,.calc select:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.calc-result{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--panel);
+  border:1px solid var(--line);font-size:16px}
+.calc-result:empty{display:none}
+.calc .small{margin-top:10px}
 /* Footer: same panel surface as the main site; the checked date lives here only. */
 footer{max-width:820px;margin:16px auto 0;background:var(--panel);border:1px solid var(--line);
   border-radius:18px;box-shadow:var(--shadow);padding:20px 28px;color:var(--muted);font-size:14px}
@@ -186,7 +198,7 @@ footer .rules-checked{font-size:12.5px;margin:10px 0 0}
 <main>
 <div class="find"><label for="guideSearch">Search these guides</label>
 <input id="guideSearch" type="search" placeholder="Try OCI, PAN or inheritance…" autocomplete="off">
-<div class="search-results" id="searchResults" hidden><a href="https://nri.thepracticeroom.blog/guides/oci-update-new-passport/" data-search="oci update after a new passport: what to do, and by when">OCI update after a new passport: what to do, and by when</a><a href="https://nri.thepracticeroom.blog/guides/pan-shows-resident/" data-search="pan record shows you as resident in india? how non-residents generally fix it">PAN record shows you as resident in India? How non-residents generally fix it</a><a href="https://nri.thepracticeroom.blog/guides/nre-vs-nro/" data-search="nre vs nro accounts: which pot for which money">NRE vs NRO accounts: which pot for which money</a><a href="https://nri.thepracticeroom.blog/guides/inheriting-in-india-from-uk/" data-search="inheriting property or money in india while living in the uk">Inheriting property or money in India while living in the UK</a><a href="https://nri.thepracticeroom.blog/guides/first-oci/" data-search="getting your first oci: eligibility first, then documents">Getting your first OCI: eligibility first, then documents</a><a href="https://nri.thepracticeroom.blog/guides/minor-child-oci/" data-search="oci for a minor child: eligibility, documents and passport renewals">OCI for a minor child: eligibility, documents and passport renewals</a><a href="https://nri.thepracticeroom.blog/guides/returning-to-india-from-uk/" data-search="returning to india from the uk: the order to do things in">Returning to India from the UK: the order to do things in</a><a href="https://nri.thepracticeroom.blog/guides/uk-pension-isa-moving-to-india/" data-search="uk pension and isa when you move to india">UK pension and ISA when you move to India</a><a href="https://nri.thepracticeroom.blog/guides/keeping-selling-uk-property/" data-search="keeping or selling a uk property from india">Keeping or selling a UK property from India</a><a href="https://nri.thepracticeroom.blog/guides/indian-income-uk-fig-relief/" data-search="indian income while uk resident: reporting and fig relief">Indian income while UK resident: reporting and FIG relief</a><a href="https://nri.thepracticeroom.blog/#myGuide" data-search="my guide — what may apply to you">My guide — what may apply to you</a><a href="https://nri.thepracticeroom.blog/#panChecker" data-search="pan check">PAN check</a><a href="https://nri.thepracticeroom.blog/#eligibilityPanel" data-search="can i invest or buy?">Can I invest or buy?</a><a href="https://nri.thepracticeroom.blog/#feedbackPanel" data-search="feedback">Feedback</a></div></div>
+<div class="search-results" id="searchResults" hidden><a href="https://nri.thepracticeroom.blog/guides/oci-update-new-passport/" data-search="oci update after a new passport: what to do, and by when">OCI update after a new passport: what to do, and by when</a><a href="https://nri.thepracticeroom.blog/guides/pan-shows-resident/" data-search="pan record shows you as resident in india? how non-residents generally fix it">PAN record shows you as resident in India? How non-residents generally fix it</a><a href="https://nri.thepracticeroom.blog/guides/nre-vs-nro/" data-search="nre vs nro accounts: which pot for which money">NRE vs NRO accounts: which pot for which money</a><a href="https://nri.thepracticeroom.blog/guides/inheriting-in-india-from-uk/" data-search="inheriting property or money in india while living in the uk">Inheriting property or money in India while living in the UK</a><a href="https://nri.thepracticeroom.blog/guides/first-oci/" data-search="getting your first oci: eligibility first, then documents">Getting your first OCI: eligibility first, then documents</a><a href="https://nri.thepracticeroom.blog/guides/minor-child-oci/" data-search="oci for a minor child: eligibility, documents and passport renewals">OCI for a minor child: eligibility, documents and passport renewals</a><a href="https://nri.thepracticeroom.blog/guides/returning-to-india-from-uk/" data-search="returning to india from the uk: the order to do things in">Returning to India from the UK: the order to do things in</a><a href="https://nri.thepracticeroom.blog/guides/uk-pension-isa-moving-to-india/" data-search="uk pension and isa when you move to india">UK pension and ISA when you move to India</a><a href="https://nri.thepracticeroom.blog/guides/keeping-selling-uk-property/" data-search="keeping or selling a uk property from india">Keeping or selling a UK property from India</a><a href="https://nri.thepracticeroom.blog/guides/indian-income-uk-fig-relief/" data-search="indian income while uk resident: reporting and fig relief">Indian income while UK resident: reporting and FIG relief</a><a href="https://nri.thepracticeroom.blog/guides/oci-update-new-passport/" data-search="calculator: oci passport-update deadline (3-month free window)">Calculator: OCI passport-update deadline (3-month free window)</a><a href="https://nri.thepracticeroom.blog/guides/nre-vs-nro/" data-search="calculator: nro interest tds estimate">Calculator: NRO interest TDS estimate</a><a href="https://nri.thepracticeroom.blog/guides/returning-to-india-from-uk/" data-search="calculator: residency day-count checker">Calculator: residency day-count checker</a><a href="https://nri.thepracticeroom.blog/#myGuide" data-search="my guide — what may apply to you">My guide — what may apply to you</a><a href="https://nri.thepracticeroom.blog/#panChecker" data-search="pan check">PAN check</a><a href="https://nri.thepracticeroom.blog/#eligibilityPanel" data-search="can i invest or buy?">Can I invest or buy?</a><a href="https://nri.thepracticeroom.blog/#feedbackPanel" data-search="feedback">Feedback</a></div></div>
 <p class="crumbs"><a href="https://nri.thepracticeroom.blog/">Home</a> › <a href="../">Guides</a> › UK pension and ISA when you move to India</p>
 <h1>UK pension and ISA when you move to India</h1>
 <p class="lede">None of these accounts has to be closed just because you move — but paying in, yearly increases and tax treatment can all change. Check each one with the provider and HMRC/DWP guidance before you decide anything.</p>
@@ -200,6 +212,7 @@ footer .rules-checked{font-size:12.5px;margin:10px 0 0}
 <p>Moving a UK pension to an overseas scheme generally means a recognised transfer to a qualifying recognised overseas pension scheme (QROPS). HMRC guidance says an overseas transfer charge of 25% may apply unless an exclusion covers you — for example, generally, being resident in the same country as the QROPS — and a transfer to a scheme that is not a QROPS may be an unauthorised payment with tax of at least 40%. This guide does not recommend transferring; check the scheme's status on HMRC's list and take regulated advice before signing anything.</p>
 <h2>ISAs: keep it, but generally stop paying in</h2>
 <p>If you opened an ISA while UK resident and then move abroad, GOV.UK says you can generally keep it open and keep the UK tax relief on money already in it, but you cannot pay in new money while non-resident (unless you are a Crown employee, or married to one) — and you must tell your provider when you stop being UK resident. You may be able to transfer between providers while abroad, and pay in again if you become UK resident again, subject to that year's allowance. UK tax relief does not decide how India taxes the income or gains, so check the Indian side, especially once any RNOR period ends. A Junior ISA is different: GOV.UK says cash can generally still be added if the child moves abroad, and the money is generally locked until 18.</p>
+
 
 <h2 id="before-you-start">Before you start</h2>
 <p>Tick things off as you gather them. You can copy, download or share the list — nothing is
@@ -272,6 +285,49 @@ financial advice, and not advice on your own situation.</p>
   var url=location.origin+location.pathname+"#before-you-start&checklist="+ticks();
   if(navigator.share){navigator.share({title:document.title,url:url}).catch(function(){});}
   else copy(url,"Share link copied — it carries only your ticks.");});
+ /* Calculators: arithmetic on the reader's inputs only; nothing stored/sent. */
+ function fmtDate(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});}
+ function inr(n){return "₹"+n.toLocaleString("en-IN",{maximumFractionDigits:0});}
+ document.querySelectorAll("[data-calc='oci']").forEach(function(box){
+  var input=box.querySelector("[data-oci-date]"),out=box.querySelector("[data-oci-result]");
+  function run(){if(!input.value){out.textContent="";return;}
+   var p=input.value.split("-"),start=new Date(+p[0],+p[1]-1,+p[2]);
+   var due=new Date(start.getFullYear(),start.getMonth()+3,start.getDate());
+   /* clamp month-end overflow, e.g. 30 Nov + 3 months */
+   if(due.getDate()!==start.getDate())due=new Date(due.getFullYear(),due.getMonth(),0);
+   var today=new Date();today.setHours(0,0,0,0);
+   var days=Math.round((due-today)/86400000);
+   var when=days>0?("That is "+days+" day"+(days===1?"":"s")+" from today.")
+     :days===0?"That is today.":("That date passed "+(-days)+" day"+(days===-1?"":"s")+" ago.");
+   out.innerHTML="<strong>3-month date: "+fmtDate(due)+".</strong> "+when+
+    " Applying within 3 months of receipt is generally free; after that a US$25 fee may apply"+
+    " (check the waiver note below).";}
+  input.addEventListener("input",run);input.addEventListener("change",run);});
+ document.querySelectorAll("[data-calc='nro']").forEach(function(box){
+  var interest=box.querySelector("[data-nro-interest]"),rate=box.querySelector("[data-nro-rate]"),
+      extra=box.querySelector("[data-nro-extra]"),out=box.querySelector("[data-nro-result]");
+  function run(){var i=parseFloat(interest.value),r=parseFloat(rate.value),e=parseFloat(extra.value);
+   if(!(i>0)||!(r>=0)||!(e>=0)){out.textContent="";return;}
+   var tds=i*r/100*(1+e/100);
+   out.innerHTML="<strong>Estimated TDS: "+inr(tds)+"</strong> on "+inr(i)+
+    " of interest, leaving "+inr(i-tds)+" credited. Estimate only — surcharge, cess, any lower"+
+    " treaty rate and your final return can change the real figure.";}
+  [interest,rate,extra].forEach(function(el){el.addEventListener("input",run);});});
+ document.querySelectorAll("[data-calc='residency']").forEach(function(box){
+  var year=box.querySelector("[data-res-year]"),four=box.querySelector("[data-res-four]"),
+      cat=box.querySelector("[data-res-category]"),out=box.querySelector("[data-res-result]");
+  function run(){var y=parseFloat(year.value),f=parseFloat(four.value);
+   if(!(y>=0)||!(f>=0)){out.textContent="";return;}
+   var threshold=cat.value==="visit"?182:cat.value==="visit-high"?120:60;
+   var resident=y>=182||(y>=threshold&&f>=365);
+   var why=y>=182?"182 days or more in the year"
+     :(y>=threshold&&f>=365)?(threshold+" days or more in the year and 365 days or more in the preceding 4 years")
+     :"neither basic test is met on these numbers";
+   out.innerHTML="<strong>On these numbers, the basic tests point to "+
+    (resident?"resident":"non-resident")+" in India for that year</strong> ("+why+")."+
+    " Deemed-residence, RNOR and treaty rules are not covered here — check the official page"+
+    " above and consult a qualified CA before acting.";}
+  [year,four,cat].forEach(function(el){el.addEventListener("input",run);el.addEventListener("change",run);});});
 })();
 </script>
 </body>

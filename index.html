@@ -1520,6 +1520,8 @@ var CONTENT_LAST_CHECKED = "2026-12-25";
 var CONTENT_NEXT_CHECK = "2027-01-01";
 var CONTENT_CHANGELOG = [
   { date:"27 December 2026",
+    note:"Calculators in My guide: the OCI passport-update deadline, NRO interest TDS estimate and residency day-count tools from the guide pages now also appear as cards in My guide when your answers make them relevant, are findable by searching \u201ccalculator\u201d, and are listed on the guides hub. Inputs stay in the tab; each tool links the official source behind its rule. Persona re-test (first OCI, OCI near 50 with a new passport, Gulf property/rent, US investor, parent of a minor without OCI, planning a return, search-only, PAN checker with no PAN) also fixed a child-OCI card that implied a renewal had happened. General information only, not advice." },
+  { date:"27 December 2026",
     note:"Four UK guides added, checked against GOV.UK/HMRC and Income Tax Department pages on 27 December 2026: returning to India from the UK (telling HMRC, split year, RNOR, account redesignation, customs), UK pension and ISA when moving to India (State Pension payment and yearly increases, provider/treaty checks, QROPS transfer charge, ISA pay-in rules), keeping or selling UK property (Non-resident Landlord Scheme, Self Assessment, 60-day capital gains report), and Indian income while UK resident (foreign pages, foreign tax credit, FIG claim mechanics). Matching cards appear in My guide for returning/return-goal answers, and the UK reporting card now spells out the FIG claim. General information only, not advice; the rest of the guide was last checked on 25 December 2026." },
   { date:"27 December 2026",
     note:"Persona-fix pass: questions now run one section at a time with section tabs, Previous/Next and a Start again in place; search shows results to choose from (with spelling help, did-you-mean and why each result matched) instead of jumping to the first match; popular topics and search focus My guide on that topic, with Show everything to clear it, and each card says which answers put it there. Broad tax, UK/US reporting, investing and watchlist cards no longer appear from residence or status alone; near-duplicate OCI/passport cards are trimmed and the passport cascade waits until the scenario is answered; children and inheritance cards wait for their follow-ups (inheritance now asks what it involves); NRE and NRO have separate cards; the shareable-link warning and a link preview now appear before copying; feedback wording no longer promises a few questions in 2 minutes, and each card has a Spot an error route. Guide pages can link here with #topic-first-oci, #topic-pan, #topic-money, #topic-inheritance, #topic-children (and similar) to land on that topic. Wording and behaviour only." },
@@ -1843,8 +1845,8 @@ function buildEligibility(){
 
 function buildFeed(){
   var cards = [], watch = [], needs = [];
-  function card(priority, cat, title, why, steps, needed){
-    cards.push({priority:priority, cat:cat, title:title, why:why, steps:steps||[], needed:needed||null});
+  function card(priority, cat, title, why, steps, needed, link){
+    cards.push({priority:priority, cat:cat, title:title, why:why, steps:steps||[], needed:needed||null, link:link||null});
     if(needed) needs.push(needed);
   }
   function watchItem(title, source){
@@ -2407,7 +2409,9 @@ function buildFeed(){
         ? "Nothing more for this card — age bands and status are enough; no names needed"
         : "Children's age bands and status — answer the follow-up questions; no names needed");
     if(has("childStatus","oci")){
-      card(has("passportChange","child") ? "now" : "next","Children · OCI","Child's passport renewed: update their OCI record every time",
+      card(has("passportChange","child") ? "now" : "next","Children · OCI",
+        has("passportChange","child") ? "Child's passport renewed: update their OCI record every time"
+          : "Child with OCI: update their record at every passport renewal",
         "Each new passport number must be updated on the child's OCI record online — whatever their age. There's no physical re-issue cycle at 20 any more; after 20, biometrics may be taken at update or on first entry/departure after it.",
         ["At each child passport renewal: OCI Passport Particulars Updation within 3 months (free; late penalty waived until 31 December 2026), with new passport photo page and recent photo",
          "Name or other particulars changed on the child's new passport: Personal Particulars Updation with the supporting certificate instead",
@@ -2464,6 +2468,42 @@ function buildFeed(){
         "Who you'd choose, and whether they've agreed");
     }
     watchItem("Minor accounts, clubbing and guardian rules","Income Tax Department, RBI, SEBI");
+  }
+
+
+  /* Calculators: the same local-only tools that sit on the guide
+     pages, surfaced as cards here when the answers make them
+     relevant — otherwise they are only findable by browsing guides. */
+  if((has("status","oci") && anyOf("passport",["recent","late"])) ||
+     (has("childStatus","oci") && has("passportChange","child"))){
+    card("now","OCI","Calculator: OCI passport-update deadline — your 3-month free window",
+      "Passport updation is generally free if applied for within 3 months of receipt of the new passport; after that a US$25 fee is generally payable (check whether any late-penalty waiver covers you). The calculator adds 3 calendar months to the date you received the passport — people call it the 90-day window, but the official wording is 3 months. Your date stays in this tab; nothing is sent or stored. This is a guide, not advice.",
+      ["Open the calculator and enter the date the new passport was received",
+       "Or press Before you start on this card and enter the date there — the deadline is worked out in My guide too",
+       "Submit the online update before that date, then keep the acknowledgement"],
+      "The date you received the new passport",
+      { href:"https://nri.thepracticeroom.blog/guides/oci-update-new-passport/",
+        label:"Open the OCI deadline calculator" });
+  }
+  if(has("assets","nro") || (has("income","interest") && anyOf("assets",["nre","nro","invest"]))){
+    card("next","Banking","Calculator: estimate TDS on NRO interest",
+      "NRO interest may be taxable in India and subject to TDS — generally 30% under section 195 for deposit interest, plus applicable surcharge and cess, with a lower treaty rate where it applies — while NRE interest is generally exempt for eligible holders. Estimate the deduction on your own figures; it is not your final tax bill, which may be reconciled when you file. For income and double-taxation questions, consult a qualified CA. Figures stay in this tab.",
+      ["Open the calculator and enter the year's NRO interest",
+       "Leave surcharge/cess at 0 if you do not know yours and treat the result as a floor estimate",
+       "Compare with the bank's TDS certificate — that shows what was actually deducted"],
+      "NRO interest for the year and any TDS certificate",
+      { href:"https://nri.thepracticeroom.blog/guides/nre-vs-nro/",
+        label:"Open the NRO TDS calculator" });
+  }
+  if(anyOf("days",["60to181","182plus","varies"]) || res === "returning" || has("goals","return")){
+    card("watch","Tax residence","Calculator: residency day-count checker",
+      "Indian tax residence generally turns first on day counts — 182 days or more in the year, or 60 days or more plus 365 days or more in the preceding four years, with 182/120-day variants for visiting citizens and people of Indian origin depending on Indian income. Enter your counts to see how those basic tests come out; deemed residence, RNOR, FEMA and treaty tie-breakers can change the answer, so check the official page and consult a qualified CA. Figures stay in this tab.",
+      ["Open the checker and enter days in India this financial year and in the preceding four",
+       "Pick the description that fits the year — general, visiting, or visiting with Indian income over ₹15 lakh",
+       "Keep the entry/exit log behind the numbers so the count stays provable"],
+      "India entry/exit dates for this year and the preceding four",
+      { href:"https://nri.thepracticeroom.blog/guides/returning-to-india-from-uk/",
+        label:"Open the residency day-count checker" });
   }
 
   /* Watchlist defaults */
@@ -2610,6 +2650,14 @@ function appendCardActions(el, card){
     rerenderKeepingFocus('[data-start-for="' + card.key + '"]');
   });
   row.appendChild(startBtn);
+  }
+
+  if(card.link){
+    var linkBtn = document.createElement("a");
+    linkBtn.className = "mini-btn start-btn";
+    linkBtn.href = card.link.href;
+    linkBtn.textContent = card.link.label + " →";
+    row.appendChild(linkBtn);
   }
 
   var pinBtn = document.createElement("button");
@@ -2878,7 +2926,10 @@ function signOff(){
 function starterKind(card){
   var t = card.title.toLowerCase();
   if(card.custom) return "custom";
-  if(t.indexOf("child's passport renewed") !== -1 || t.indexOf("child oci") !== -1) return "childOci";
+  if(t.indexOf("child's passport renewed") !== -1 || t.indexOf("child oci") !== -1 ||
+     t.indexOf("child with oci") !== -1) return "childOci";
+  if(t.indexOf("calculator: oci passport-update deadline") !== -1) return "ociUpdate";
+  if(t.indexOf("calculator: residency day-count") !== -1) return "residenceLog";
   if(card.cat === "Passport") return "passportCascade";
   if(t.indexOf("oci still points") !== -1 || t.indexOf("update your oci") !== -1 ||
      t.indexOf("reaching 50") !== -1) return "ociUpdate";
@@ -4049,6 +4100,7 @@ function summaryText(){
     lines.push(c.why);
     c.steps.forEach(function(s){ lines.push("  - " + s); });
     if(c.needed) lines.push("  Needed from me: " + c.needed);
+    if(c.link) lines.push("  Calculator/tool: " + c.link.label + " — " + c.link.href);
     lines.push("");
   });
   if(lastFeed.watch.length){
@@ -4689,7 +4741,7 @@ var TOPICS = [
     hint:"Choose “I want my first OCI” and your application guide will appear" },
   { id:"passport", label:"New / updated passport scenarios",
     desc:"Renewed, replaced, lost, name or nationality changed, travel booked on the old one, expiring — and the OCI/PAN/KYC cascade",
-    keywords:"passport renewed renewal replaced new number update cascade lost stolen damaged name change spelling nationality second passport dual expired expiring expiry travel booked visa evisa eta transfer ukvi residence permit child passport particulars miscellaneous",
+    keywords:"calculator deadline passport renewed renewal replaced new number update cascade lost stolen damaged name change spelling nationality second passport dual expired expiring expiry travel booked visa evisa eta transfer ukvi residence permit child passport particulars miscellaneous",
     cats:["Passport","OCI","Children · OCI"], matchTitle:"passport", question:"passport",
     hint:"Tell us whether your passport was renewed/replaced and which scenario applies — the matching route will appear in your guide" },
   { id:"oci", label:"OCI expiry, renewal & passport updates",
@@ -4709,12 +4761,12 @@ var TOPICS = [
     hint:"Pick which records might be missing or out of date — or “Not sure” for the full NRI records checklist" },
   { id:"tax", label:"Tax & filing",
     desc:"Tax residence, day counts, Indian returns, UK/US reporting, TDS refunds",
-    keywords:"tax filing return itr residence resident days tds refund rent interest treaty uk self assessment fbar fatca pfic hmrc capital gains pension retire retirement fig foreign income gains relief hs266",
+    keywords:"calculator residency day count tax filing return itr residence resident days tds refund rent interest treaty uk self assessment fbar fatca pfic hmrc capital gains pension retire retirement fig foreign income gains relief hs266",
     cats:["Tax residence","Tax filing","UK reporting","US reporting","Status"], question:"residence",
     hint:"Start with where you live — tax residence drives the rest" },
   { id:"money", label:"Money, accounts & investing",
     desc:"NRE/NRO, mutual funds, shares, PPF/EPF, moving money out",
-    keywords:"money account nre nro invest mutual fund shares demat pis ppf epf nps repatriate repatriation transfer bank deposit kyc loan mortgage pension retire retirement capital gains 15ca 15cb form 145 146 joint",
+    keywords:"calculator tds money account nre nro invest mutual fund shares demat pis ppf epf nps repatriate repatriation transfer bank deposit kyc loan mortgage pension retire retirement capital gains 15ca 15cb form 145 146 joint",
     cats:["Banking","Investments","EPF / PPF","Repatriation"], question:"assets",
     hint:"Pick what you hold in India and the money guidance will appear in your guide" },
   { id:"property", label:"Property in India",
@@ -4747,6 +4799,18 @@ var SECTIONS_INDEX = [
     desc:"Ten short, shareable pages: OCI after a new passport, a PAN that shows you as resident, NRE vs NRO, inheriting from the UK, first OCI, OCI for a child, returning to India, UK pension and ISA, UK property, and Indian income/FIG relief",
     keywords:"guides guide pages articles browse read share shareable oci passport pan resident nre nro inheritance inheriting first oci minor child returning pension isa property fig",
     url:"https://nri.thepracticeroom.blog/guides/" },
+  { label:"Calculator: OCI passport-update deadline", kind:"Tool",
+    desc:"Enter the date the new passport was received and see the 3-month free-update window and US$25 late fee position",
+    keywords:"calculator deadline oci passport update 3 months 90 days free window late fee us$25",
+    url:"https://nri.thepracticeroom.blog/guides/oci-update-new-passport/" },
+  { label:"Calculator: NRO interest TDS estimate", kind:"Tool",
+    desc:"Estimate TDS on NRO interest at 30% plus surcharge/cess, and why NRE interest is generally exempt",
+    keywords:"calculator tds nro nre interest estimate 30% section 195 surcharge cess treaty",
+    url:"https://nri.thepracticeroom.blog/guides/nre-vs-nro/" },
+  { label:"Calculator: residency day-count checker", kind:"Tool",
+    desc:"Days in India this year and the preceding four, against the 182/60/120-day basic residence tests",
+    keywords:"calculator residency residence day count days 182 60 120 365 nri rnor tax status",
+    url:"https://nri.thepracticeroom.blog/guides/returning-to-india-from-uk/" },
   { label:"Check a PAN number", kind:"Tool",
     desc:"Decode a PAN here, plus official links to verify status and fix records",
     keywords:"pan check decode verify holder type fourth character official inoperative",

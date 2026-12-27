@@ -1465,8 +1465,8 @@ var COUNTRY = { uk:"the UK", us:"the US", ca:"Canada", gulf:"the Gulf", eu:"the 
 
 @@content/cards/eligibility.js@@function buildFeed(){
   var cards = [], watch = [], needs = [];
-  function card(priority, cat, title, why, steps, needed){
-    cards.push({priority:priority, cat:cat, title:title, why:why, steps:steps||[], needed:needed||null});
+  function card(priority, cat, title, why, steps, needed, link){
+    cards.push({priority:priority, cat:cat, title:title, why:why, steps:steps||[], needed:needed||null, link:link||null});
     if(needed) needs.push(needed);
   }
   function watchItem(title, source){ watch.push({title:title, source:source}); }
@@ -1474,7 +1474,7 @@ var COUNTRY = { uk:"the UK", us:"the US", ca:"Canada", gulf:"the Gulf", eu:"the 
   var res = state.residence, home = COUNTRY[res] || "your country of residence";
   var hasKids = has("children","one") || has("children","more");
 
-@@content/cards/residence-tax.js@@@@content/cards/oci.js@@@@content/cards/passport.js@@@@content/cards/pan-aadhaar.js@@@@content/cards/documents.js@@@@content/cards/assets-income.js@@@@content/cards/inheritance.js@@@@content/cards/children.js@@@@content/cards/watchlist.js@@  return { cards:cards, watch:watch, needs:needs, eligibility:buildEligibility() };
+@@content/cards/residence-tax.js@@@@content/cards/oci.js@@@@content/cards/passport.js@@@@content/cards/pan-aadhaar.js@@@@content/cards/documents.js@@@@content/cards/assets-income.js@@@@content/cards/inheritance.js@@@@content/cards/children.js@@@@content/cards/calculators.js@@@@content/cards/watchlist.js@@  return { cards:cards, watch:watch, needs:needs, eligibility:buildEligibility() };
 }
 
 /* ---------- Tweaking the feed ----------
@@ -1611,6 +1611,14 @@ function appendCardActions(el, card){
     rerenderKeepingFocus('[data-start-for="' + card.key + '"]');
   });
   row.appendChild(startBtn);
+  }
+
+  if(card.link){
+    var linkBtn = document.createElement("a");
+    linkBtn.className = "mini-btn start-btn";
+    linkBtn.href = card.link.href;
+    linkBtn.textContent = card.link.label + " →";
+    row.appendChild(linkBtn);
   }
 
   var pinBtn = document.createElement("button");
@@ -1871,7 +1879,10 @@ function signOff(){
 function starterKind(card){
   var t = card.title.toLowerCase();
   if(card.custom) return "custom";
-  if(t.indexOf("child's passport renewed") !== -1 || t.indexOf("child oci") !== -1) return "childOci";
+  if(t.indexOf("child's passport renewed") !== -1 || t.indexOf("child oci") !== -1 ||
+     t.indexOf("child with oci") !== -1) return "childOci";
+  if(t.indexOf("calculator: oci passport-update deadline") !== -1) return "ociUpdate";
+  if(t.indexOf("calculator: residency day-count") !== -1) return "residenceLog";
   if(card.cat === "Passport") return "passportCascade";
   if(t.indexOf("oci still points") !== -1 || t.indexOf("update your oci") !== -1 ||
      t.indexOf("reaching 50") !== -1) return "ociUpdate";
@@ -2984,6 +2995,7 @@ function summaryText(){
     lines.push(c.why);
     c.steps.forEach(function(s){ lines.push("  - " + s); });
     if(c.needed) lines.push("  Needed from me: " + c.needed);
+    if(c.link) lines.push("  Calculator/tool: " + c.link.label + " — " + c.link.href);
     lines.push("");
   });
   if(lastFeed.watch.length){

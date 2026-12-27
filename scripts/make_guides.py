@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate static SEO/guide pages for Roots & Rules from existing card content.
 First six pages transcribed/condensed from content/cards/*.js (checked 25 Dec 2026);
-UK return/pension/property/FIG pages checked against GOV.UK/HMRC/Income Tax
-Department pages on 27 Dec 2026. No unverified claims. Run once; output committed as static HTML under guides/."""
+UK return/pension/property/FIG pages and the OCI/NRO-TDS/residency calculators
+checked against GOV.UK/HMRC/Income Tax Department/OCI Services pages on 27 Dec 2026. No unverified claims. Run once; output committed as static HTML under guides/."""
 import html, json, pathlib
 ROOT = pathlib.Path.home()/"workspace/nri-app-deploy"
 BASE = "https://nri.thepracticeroom.blog"
@@ -129,6 +129,18 @@ th{background:var(--marigold-soft)}
 .btn:hover{border-color:var(--teal)}
 .btn:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
 .status{font-size:13.5px;color:var(--muted)}
+/* Calculators: local-only, no storage, same panel language as checklists. */
+.calc{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--teal-soft);margin:18px 0}
+.calc h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:20px;margin:0 0 8px}
+.calc label{display:block;font-weight:650;margin:.7em 0 .3em}
+.calc input,.calc select{width:100%;max-width:360px;min-height:44px;border:2px solid var(--teal);
+  border-radius:10px;background:var(--panel);color:var(--ink);padding:9px 12px;
+  font:500 16px system-ui,-apple-system,"Segoe UI",sans-serif}
+.calc input:focus-visible,.calc select:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.calc-result{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--panel);
+  border:1px solid var(--line);font-size:16px}
+.calc-result:empty{display:none}
+.calc .small{margin-top:10px}
 /* Footer: same panel surface as the main site; the checked date lives here only. */
 footer{max-width:820px;margin:16px auto 0;background:var(--panel);border:1px solid var(--line);
   border-radius:18px;box-shadow:var(--shadow);padding:20px 28px;color:var(--muted);font-size:14px}
@@ -164,7 +176,7 @@ DISCLAIMER = """<div class="callout"><p><strong>A guide, not advice.</strong> Th
 PAGES = []
 
 PAGES.append(dict(
- slug="oci-update-new-passport",
+ slug="oci-update-new-passport", checked=CHECKED_NEW,
  title="OCI update after a new passport: what to do, and by when",
  desc="Got a new passport? How OCI Passport Particulars Updation generally works, the 3-month free window, the late-penalty waiver to 31 December 2026, and when personal-particulars update applies instead. General information, not advice.",
  lede="A new passport generally means updating your OCI record online — OCI itself does not expire, but the record points at a passport number, and that number has changed.",
@@ -261,7 +273,7 @@ Protean/UTIITSL — check the current form numbers on the Income Tax Department 
  related=["nre-vs-nro","inheriting-in-india-from-uk","oci-update-new-passport"]))
 
 PAGES.append(dict(
- slug="nre-vs-nro",
+ slug="nre-vs-nro", checked=CHECKED_NEW,
  title="NRE vs NRO accounts: which pot for which money",
  desc="NRE for foreign earnings, NRO for Indian-source income — repatriation, interest and TDS in general terms, Forms 145/146, and why mixing the two pots creates problems. General information, not tax advice.",
  lede="The general split is simple: foreign earnings to NRE, Indian-source income to NRO. Most of the trouble comes from mixing the two.",
@@ -298,7 +310,9 @@ may need Forms 145/146 plus evidence about tax paid or payable. Inherited assets
 documentation trail, so it may be worth building it before you need it, and keeping
 source-of-funds evidence for anything you may move later.</p>
 """,
- sources=[("Income Tax Department — income-tax forms","https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms","current form numbers")],
+ sources=[("Income Tax Department — is income earned in NRE and NRO accounts taxable?","https://wm.incometaxindia.gov.in/w/is-income-earned-in-nre-and-nro-accounts-taxable-in-the-hands-of-nris-","NRE exemption, NRO taxable"),
+          ("Income Tax Department — TDS rate on NRI interest income from deposits","https://wm.incometaxindia.gov.in/w/what-is-the-applicable-tds-rate-for-nris-on-interest-income-earned-from-fixed-deposits-made-in-indian-banks-","30% under section 195, surcharge/cess, DTAA"),
+          ("Income Tax Department — income-tax forms","https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms","current form numbers")],
  related=["pan-shows-resident","inheriting-in-india-from-uk","returning-to-india-from-uk"],
  extra_sources_note="RBI Master Directions (FEMA accounts and repatriation) also apply."))
 
@@ -413,7 +427,7 @@ OCI application, with the PIO card as supporting evidence of origin.</p>
  related=["oci-update-new-passport","minor-child-oci","nre-vs-nro"]))
 
 PAGES.append(dict(
- slug="minor-child-oci",
+ slug="minor-child-oci", checked=CHECKED_NEW,
  title="OCI for a minor child: eligibility, documents and passport renewals",
  desc="When a minor child may be eligible for OCI, e-Visa vs OCI for occasional trips, updating a child's OCI at every passport renewal, and the minor-assets traps to check. General information, not advice.",
  lede="A minor child of an Indian citizen, or of a person eligible for OCI, may be eligible in their own right — and once they have OCI, every passport renewal generally means an OCI update too.",
@@ -548,6 +562,95 @@ PAGES.append(dict(slug="indian-income-uk-fig-relief", checked=CHECKED_NEW,
    extra_sources_note="",
    related=["nre-vs-nro","inheriting-in-india-from-uk","returning-to-india-from-uk"]))
 
+# Local-only calculators/deadline helpers. Every rule stated here links to its
+# official source inline; results are arithmetic on the reader's own inputs,
+# stored nowhere, and framed as general information, not advice.
+OCI_CALC = """
+<h2>Work out your OCI update deadline</h2>
+<div class="calc" data-calc="oci">
+<h3>OCI passport-update deadline calculator</h3>
+<p>The official OCI Miscellaneous Services FAQs say passport updation is free if applied for
+within <strong>3 months of receipt of the new passport</strong>; after that, a fee of
+<strong>US$25</strong> is payable. Enter the date you received the new passport to see that
+3-month date. (People often call this the “90-day” window — the official wording is 3 months,
+so this calculator adds 3 calendar months.)
+<a href="https://ociservices.gov.in/onlineOCI/miscFAQs" target="_blank" rel="noopener noreferrer">Official source: OCI Miscellaneous Services FAQs</a>.</p>
+<label for="ociPassportDate">Date you received the new passport</label>
+<input type="date" id="ociPassportDate" data-oci-date>
+<div class="calc-result" data-oci-result aria-live="polite"></div>
+<p class="small">A late-penalty waiver for applications received by 31 December 2026 has been
+announced in consulate circulars — check whether it covers you before assuming the US$25 does
+or does not apply: <a href="https://www.cgibirmingham.gov.in/page/recent-circulars/" target="_blank" rel="noopener noreferrer">Consulate General of India, Birmingham — recent circulars</a>.
+Your date stays in this tab; nothing is sent or stored. This is a guide, not advice.</p>
+</div>
+"""
+
+NRO_CALC = """
+<h2>Estimate TDS on NRO interest</h2>
+<div class="calc" data-calc="nro">
+<h3>NRO interest TDS estimate calculator</h3>
+<p>Interest in an NRO account is taxable in the hands of the NRI, while interest on NRE balances
+is exempt under section 10(4)(ii) for eligible holders
+(<a href="https://wm.incometaxindia.gov.in/w/is-income-earned-in-nre-and-nro-accounts-taxable-in-the-hands-of-nris-" target="_blank" rel="noopener noreferrer">official Income Tax Department page</a>).
+For interest on deposits, the Income Tax Department says banks deduct tax at source at
+<strong>30% under section 195</strong>, increased by applicable surcharge and Health and
+Education cess; if a lower rate applies under a double-taxation agreement (DTAA), tax is
+deducted at that lower rate
+(<a href="https://wm.incometaxindia.gov.in/w/what-is-the-applicable-tds-rate-for-nris-on-interest-income-earned-from-fixed-deposits-made-in-indian-banks-" target="_blank" rel="noopener noreferrer">official Income Tax Department page</a>).
+Use this to estimate the deduction on your own figures — it is not your final tax bill, which
+may be reconciled when you file, and treaty relief may change it. For income and
+double-taxation questions, consult a qualified CA.</p>
+<label for="nroInterest">NRO interest for the year (₹)</label>
+<input type="number" id="nroInterest" data-nro-interest min="0" step="any" inputmode="decimal" placeholder="e.g. 100000">
+<label for="nroRate">TDS rate before surcharge/cess (%)</label>
+<input type="number" id="nroRate" data-nro-rate min="0" max="100" step="any" inputmode="decimal" value="30">
+<label for="nroExtra">Surcharge + cess on the tax, if applicable (%)</label>
+<input type="number" id="nroExtra" data-nro-extra min="0" max="100" step="any" inputmode="decimal" value="0">
+<div class="calc-result" data-nro-result aria-live="polite"></div>
+<p class="small">Leave surcharge/cess at 0 if you do not know yours, and treat the result as a
+floor estimate; your bank's TDS certificate shows what was actually deducted. Figures stay in
+this tab; nothing is sent or stored. This is a guide, not tax advice.</p>
+</div>
+"""
+
+RESIDENCY_CALC = """
+<h2>Count your days: Indian tax residence in outline</h2>
+<div class="calc" data-calc="residency">
+<h3>Residency day-count checker</h3>
+<p>The Income Tax Department's non-resident guidance states the basic tests: an individual is
+resident in India for a year if they are in India for <strong>182 days or more</strong> in that
+year, or for <strong>60 days or more</strong> in the year <strong>and 365 days or more</strong>
+in the immediately preceding 4 years. For an Indian citizen or person of Indian origin visiting
+India, the 60 days is generally replaced by 182 days — or by <strong>120 days</strong> if their
+total income other than foreign-source income exceeds ₹15 lakh in the year
+(<a href="https://wm.incometaxindia.gov.in/w/provisions-of-income-tax-law-and-fema-useful-for-non-residents" target="_blank" rel="noopener noreferrer">official Income Tax Department page</a>).
+Enter your day counts to see how those basic tests come out. This does not decide your status:
+deemed-residence rules, RNOR, FEMA residence and treaty tie-breakers can all change the answer,
+so check the official page and consult a qualified CA before acting on it.</p>
+<label for="resDaysYear">Days in India in the financial year (1 April–31 March)</label>
+<input type="number" id="resDaysYear" data-res-year min="0" max="366" step="1" inputmode="numeric" placeholder="e.g. 90">
+<label for="resDays4">Days in India in the preceding 4 financial years, in total</label>
+<input type="number" id="resDays4" data-res-four min="0" max="1461" step="1" inputmode="numeric" placeholder="e.g. 200">
+<label for="resCategory">Which description fits the year?</label>
+<select id="resCategory" data-res-category>
+<option value="general">General case (60-day test as stated)</option>
+<option value="visit">Indian citizen / person of Indian origin visiting India, Indian income ₹15 lakh or less</option>
+<option value="visit-high">Indian citizen / person of Indian origin visiting India, Indian income over ₹15 lakh</option>
+</select>
+<div class="calc-result" data-res-result aria-live="polite"></div>
+<p class="small">Count part-days and travel days the way the official guidance and your adviser
+direct — this checker only does the arithmetic on the numbers you enter. Figures stay in this
+tab; nothing is sent or stored. This is a guide, not tax advice.</p>
+</div>
+"""
+
+CALCULATORS = {
+ "oci-update-new-passport": OCI_CALC,
+ "minor-child-oci": OCI_CALC,
+ "nre-vs-nro": NRO_CALC,
+ "returning-to-india-from-uk": RESIDENCY_CALC,
+}
+
 BY_SLUG = {p["slug"]: p for p in PAGES}
 
 TOPIC = {"oci-update-new-passport":"topic-passport","pan-shows-resident":"topic-pan",
@@ -602,6 +705,9 @@ RELATED_WHY = {
  "minor-child-oci":{"first-oci":"Your own first OCI, if you do not have one.","oci-update-new-passport":"The update steps at each child passport renewal.","inheriting-in-india-from-uk":"If your child may inherit Indian assets."},
 }
 SEARCH_ITEMS = [(p["title"], f"{BASE}/guides/{p['slug']}/") for p in PAGES] + [
+ ("Calculator: OCI passport-update deadline (3-month free window)", f"{BASE}/guides/oci-update-new-passport/"),
+ ("Calculator: NRO interest TDS estimate", f"{BASE}/guides/nre-vs-nro/"),
+ ("Calculator: residency day-count checker", f"{BASE}/guides/returning-to-india-from-uk/"),
  ("My guide — what may apply to you", f"{BASE}/#myGuide"),
  ("PAN check", f"{BASE}/#panChecker"),
  ("Can I invest or buy?", f"{BASE}/#eligibilityPanel"),
@@ -696,6 +802,49 @@ def footer_js(title=""):
   var url=location.origin+location.pathname+"#before-you-start&checklist="+ticks();
   if(navigator.share){navigator.share({title:document.title,url:url}).catch(function(){});}
   else copy(url,"Share link copied — it carries only your ticks.");});
+ /* Calculators: arithmetic on the reader's inputs only; nothing stored/sent. */
+ function fmtDate(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});}
+ function inr(n){return "₹"+n.toLocaleString("en-IN",{maximumFractionDigits:0});}
+ document.querySelectorAll("[data-calc='oci']").forEach(function(box){
+  var input=box.querySelector("[data-oci-date]"),out=box.querySelector("[data-oci-result]");
+  function run(){if(!input.value){out.textContent="";return;}
+   var p=input.value.split("-"),start=new Date(+p[0],+p[1]-1,+p[2]);
+   var due=new Date(start.getFullYear(),start.getMonth()+3,start.getDate());
+   /* clamp month-end overflow, e.g. 30 Nov + 3 months */
+   if(due.getDate()!==start.getDate())due=new Date(due.getFullYear(),due.getMonth(),0);
+   var today=new Date();today.setHours(0,0,0,0);
+   var days=Math.round((due-today)/86400000);
+   var when=days>0?("That is "+days+" day"+(days===1?"":"s")+" from today.")
+     :days===0?"That is today.":("That date passed "+(-days)+" day"+(days===-1?"":"s")+" ago.");
+   out.innerHTML="<strong>3-month date: "+fmtDate(due)+".</strong> "+when+
+    " Applying within 3 months of receipt is generally free; after that a US$25 fee may apply"+
+    " (check the waiver note below).";}
+  input.addEventListener("input",run);input.addEventListener("change",run);});
+ document.querySelectorAll("[data-calc='nro']").forEach(function(box){
+  var interest=box.querySelector("[data-nro-interest]"),rate=box.querySelector("[data-nro-rate]"),
+      extra=box.querySelector("[data-nro-extra]"),out=box.querySelector("[data-nro-result]");
+  function run(){var i=parseFloat(interest.value),r=parseFloat(rate.value),e=parseFloat(extra.value);
+   if(!(i>0)||!(r>=0)||!(e>=0)){out.textContent="";return;}
+   var tds=i*r/100*(1+e/100);
+   out.innerHTML="<strong>Estimated TDS: "+inr(tds)+"</strong> on "+inr(i)+
+    " of interest, leaving "+inr(i-tds)+" credited. Estimate only — surcharge, cess, any lower"+
+    " treaty rate and your final return can change the real figure.";}
+  [interest,rate,extra].forEach(function(el){el.addEventListener("input",run);});});
+ document.querySelectorAll("[data-calc='residency']").forEach(function(box){
+  var year=box.querySelector("[data-res-year]"),four=box.querySelector("[data-res-four]"),
+      cat=box.querySelector("[data-res-category]"),out=box.querySelector("[data-res-result]");
+  function run(){var y=parseFloat(year.value),f=parseFloat(four.value);
+   if(!(y>=0)||!(f>=0)){out.textContent="";return;}
+   var threshold=cat.value==="visit"?182:cat.value==="visit-high"?120:60;
+   var resident=y>=182||(y>=threshold&&f>=365);
+   var why=y>=182?"182 days or more in the year"
+     :(y>=threshold&&f>=365)?(threshold+" days or more in the year and 365 days or more in the preceding 4 years")
+     :"neither basic test is met on these numbers";
+   out.innerHTML="<strong>On these numbers, the basic tests point to "+
+    (resident?"resident":"non-resident")+" in India for that year</strong> ("+why+")."+
+    " Deemed-residence, RNOR and treaty rules are not covered here — check the official page"+
+    " above and consult a qualified CA before acting.";}
+  [year,four,cat].forEach(function(el){el.addEventListener("input",run);el.addEventListener("change",run);});});
 })();
 </script>"""
 
@@ -743,6 +892,7 @@ def page_html(p):
 <p class="lede">{html.escape(p["lede"])}</p>
 {DISCLAIMER}
 {p["body"]}
+{CALCULATORS.get(p["slug"], "")}
 <h2 id="before-you-start">Before you start</h2>
 <p>Tick things off as you gather them. You can copy, download or share the list — nothing is
 stored by this site, and you do not need to sign in.</p>
@@ -803,6 +953,15 @@ Pick the guide that matches your question — or build your own guide below and 
 to the parts that may apply to you. No names, no sign-in.</p>
 {DISCLAIMER}
 <ul>{items}</ul>
+<h2>Calculators</h2>
+<p>Local-only tools on the guide pages — figures stay in your tab, nothing is sent or stored,
+and each one links the official source behind its rule. They also appear as cards in
+<a href="{BASE}/#myGuide">My guide</a> when your answers make them relevant.</p>
+<ul>
+<li><a href="oci-update-new-passport/">OCI passport-update deadline calculator</a><br><span class="small">Date the new passport was received → the 3-month free-update window and US$25 late fee position.</span></li>
+<li><a href="nre-vs-nro/">NRO interest TDS estimate calculator</a><br><span class="small">Interest × 30% plus surcharge/cess, with the treaty-rate caveat.</span></li>
+<li><a href="returning-to-india-from-uk/">Residency day-count checker</a><br><span class="small">Days this year and the preceding four against the 182/60/120-day basic tests.</span></li>
+</ul>
 <p><a class="cta" href="{BASE}/#myGuide">Build my guide →</a></p>
 <p class="small">Spotted an error or something missing? <a href="{BASE}/#feedbackPanel">Give feedback</a></p>
 </main>

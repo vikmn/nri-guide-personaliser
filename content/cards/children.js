@@ -10,7 +10,9 @@
        "Property inherited by a minor: a guardian generally needs court permission to sell or mortgage it (Hindu Minority and Guardianship Act / Guardians and Wards Act) — plan who holds what, and consider whether a trust fits better"],
       "Children's age bands and status (already captured) — no names needed");
     if(has("childStatus","oci")){
-      card(has("passportChange","child") ? "now" : "next","Children · OCI","Child's passport renewed: update their OCI record every time",
+      card(has("passportChange","child") ? "now" : "next","Children · OCI",
+        has("passportChange","child") ? "Child's passport renewed: update their OCI record every time"
+          : "Child with OCI: update their record at every passport renewal",
         "Each new passport number must be updated on the child's OCI record online — whatever their age. There's no physical re-issue cycle at 20 any more; after 20, biometrics may be taken at update or on first entry/departure after it.",
         ["At each child passport renewal: OCI Passport Particulars Updation within 3 months (free; late penalty waived until 31 December 2026), with new passport photo page and recent photo",
          "Name or other particulars changed on the child's new passport: Personal Particulars Updation with the supporting certificate instead",
