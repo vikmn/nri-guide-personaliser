@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Roots &amp; Rules — a plain-language guide to OCI, PAN, tax and inheritance in India, drawn from publicly available information. Answer a few questions to see the general information relevant to your answers — this is a guide, not tax, legal or financial advice about your own circumstances. No names asked, answers stay in this tab and are never stored." />
+<meta name="description" content="Roots &amp; Rules — a plain-language guide to OCI, PAN, tax and inheritance in India, drawn from publicly available information. Answer a few questions to see the general information relevant to your answers — this is a guide, not tax, legal or financial advice about your own circumstances. No names asked, answers stay in this tab and are never stored — unless you copy a shareable checklist link, which carries them in the link itself." />
 <!-- PWA: installable on Android/desktop Chrome and iOS (Add to Home Screen).
      Manifest and icons live in assets/. No service worker and no browser
      storage are used: answers live only in the open tab. See
@@ -833,8 +833,8 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       your answers — what people in that position often need to <strong>do now</strong>,
       <strong>plan next</strong>, and <strong>keep an eye on</strong>. Where a card has a
       concrete action, <strong>Before you start</strong> gives you one checklist for it —
-      what to gather and the steps in order, to copy or download before you go to the
-      official site or contact anyone.</li>
+      what to gather and the steps in order, to copy, download or share as a link
+      before you go to the official site or contact anyone.</li>
       <li class="caveat"><strong>Before you act:</strong> a guide can&rsquo;t know your
       full circumstances, and tax — especially income and double-tax treaties —
       turns on them. Check the official source, and consult a qualified chartered
@@ -896,7 +896,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
 
   <div class="hero-actions">
   <p class="status-line" style="margin-top:16px"><span class="freshness" id="freshnessBadge">Checking freshness…</span>
-    <span>No names asked · answers stay in this tab and are never stored</span>
+    <span>No names asked · answers stay in this tab unless you copy a shareable link</span>
   </p>
   </div>
   </div>
@@ -936,7 +936,8 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
     </div>
     <p class="guide-hub-note">One guide at a time, in this tab only — answers are never stored,
     so a guide you built earlier can't be shown again here. Copy or download the summary at the
-    end of your guide to keep it; reloading or closing the tab clears it.</p>
+    end of your guide to keep it, or copy a shareable link from a checklist — that link carries
+    your answers in it. Reloading or closing the tab clears this guide.</p>
   </section>
 
   <div class="layout">
@@ -961,7 +962,8 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
         <p id="feedToolbarText"><strong>Before you start</strong> appears on cards with a concrete
         action behind them. It opens <strong>one checklist for that card</strong> — what to gather,
         the steps in order, any deadline, and wording to adapt where you need to write to someone —
-        built from your answers, to copy or download and keep beside you. Logging in, verifying
+        built from your answers, to copy, download or share as a link and keep beside you.
+        Logging in, verifying
         identity and submitting stay yours, on the official site — nothing is sent from this page.</p>
         <div class="feed-toolbar-buttons">
           <button class="mini-btn" type="button" id="downloadChecklistsBtn">Download all “Do now” checklists</button>
@@ -1262,8 +1264,10 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
     <a class="btn" href="#myGuide">Open My guide</a>
     <span class="privacy">Your answers live only in this open tab. Nothing is saved in
     your browser, uploaded, or stored anywhere else — closing or reloading the page
-    clears them. To keep your guide, download or copy the summary from “My guide”
-    before you close.</span>
+    clears them. The one exception is a shareable checklist link you choose to copy:
+    it carries your answers, ticks and any deadline date in the link itself, so only
+    send it to people you're happy to share those with. To keep your guide, download
+    or copy the summary from “My guide” before you close.</span>
   </div>
     </section>
   </div>
@@ -1972,7 +1976,7 @@ function starterSpec(card){
   };
   var spec = specs[kind] || specs.generic;
   spec.kind = kind;
-  if(!spec.intro) spec.intro = "One checklist for this card, built from your answers: what to gather, the steps in order, and any wording to adapt. Copy or download it to keep; you do the final submit yourself where one is needed.";
+  if(!spec.intro) spec.intro = "One checklist for this card, built from your answers: what to gather, the steps in order, and any wording to adapt. Copy, download or share a link to it to keep; you do the final submit yourself where one is needed.";
   if(!spec.links) spec.links = [];
   return spec;
 }
@@ -2285,12 +2289,179 @@ function downloadCalendar(filename, events){
   lines.push("END:VCALENDAR");
   downloadText(filename, lines.join("\r\n"), "text/calendar");
 }
-function copyText(text, message){
+function copyText(text, message, failureMessage){
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(
       function(){ toast(message); },
-      function(){ toast("Copy failed — use Download instead"); });
-  } else toast("Copy unavailable — use Download instead");
+      function(){ toast(failureMessage || "Copy failed — use Download instead"); });
+  } else toast(failureMessage || "Copy unavailable — use Download instead");
+}
+
+/* ---------- Shareable checklist links ----------
+   "Copy shareable link" in a checklist encodes just enough to
+   rebuild that checklist elsewhere: the answers (option ids
+   only — no names are ever asked), which card, its ticks, any
+   date entered for its deadline, and which topics were switched
+   off. It all sits in the URL fragment (#...), which browsers
+   do not send to the server, and nothing is stored anywhere by
+   this site — but anyone holding the link can open it and see
+   those answers, so the note under the buttons says so.
+   Opening a link rebuilds the guide, opens the checklist, then
+   replaces the fragment with the card's plain anchor so the
+   answers do not linger in the address bar or history;
+   forwarding is done with the button, which always encodes the
+   current state. Custom notes are never included. The link
+   always points at the live site, wherever it was copied from
+   (the site itself, an installed copy, a preview), so it opens
+   the same checklist for whoever receives it. */
+var SHARE_CANONICAL_URL = "https://nri.thepracticeroom.blog/";
+function encodeSharePayload(payload){
+  var json = JSON.stringify(payload);
+  var binary;
+  if(window.TextEncoder){
+    binary = "";
+    new TextEncoder().encode(json).forEach(function(b){
+      binary += String.fromCharCode(b);
+    });
+  } else binary = unescape(encodeURIComponent(json));
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function decodeSharePayload(text){
+  var b64 = text.replace(/-/g, "+").replace(/_/g, "/");
+  while(b64.length % 4) b64 += "=";
+  var binary = atob(b64);
+  if(window.TextDecoder){
+    var bytes = new Uint8Array(binary.length);
+    for(var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  return JSON.parse(decodeURIComponent(escape(binary)));
+}
+function checklistShareUrl(card){
+  var answers = {};
+  QUESTIONS.forEach(function(q){
+    var v = state[q.id];
+    if(v === undefined || v === null || v === "" ||
+       (Array.isArray(v) && !v.length)) return;
+    answers[q.id] = Array.isArray(v) ? v.slice() : v;
+  });
+  var t = tweaks();
+  var payload = { v:1, a:answers, c:card.key };
+  var done = progressFor(card.key);
+  if(done.length) payload.d = done.slice();
+  /* Default topic settings need no room in the link; anything
+     else (Aadhaar switched on, say) travels with it. */
+  if(JSON.stringify(t.hiddenTopics || []) !== JSON.stringify(["Aadhaar"]))
+    payload.h = (t.hiddenTopics || []).slice();
+  var date = inputFor(card.key);
+  if(date) payload.i = date;
+  if(t.priorities[card.key]) payload.p = t.priorities[card.key];
+  if(typeof isExample !== "undefined" && isExample) payload.e = 1;
+  return SHARE_CANONICAL_URL + "#checklist=" + encodeSharePayload(payload);
+}
+function openSharedChecklist(id){
+  /* Whatever happens next, the encoded answers come out of the
+     address bar and history straight away. */
+  function replaceFragment(anchor){
+    try{
+      window.history.replaceState(null, "", anchor);
+      lastHashHandled = anchor;
+    } catch(e){ /* the checklist still opens; the link stays in the bar */ }
+  }
+  var payload = null;
+  try{ payload = decodeSharePayload(id.slice("checklist=".length)); }
+  catch(e){ /* handled below as an unreadable link */ }
+  if(!payload || payload.v !== 1 || !payload.a ||
+     typeof payload.a !== "object" || Array.isArray(payload.a) ||
+     typeof payload.c !== "string" ||
+     !/^[a-z0-9][a-z0-9-]{0,119}$/.test(payload.c)){
+    replaceFragment("#myGuide");
+    landOn(document.getElementById("myGuide"),
+      "That shareable link couldn't be read — build your guide here instead",
+      { hash:false, instant:true, focus:false });
+    return;
+  }
+  /* Only answers this version of the guide recognises are taken
+     from the link; anything else in it is ignored. */
+  var answers = {};
+  QUESTIONS.forEach(function(q){
+    var valid = q.options.map(function(pair){ return pair[0]; });
+    var v = payload.a[q.id];
+    if(q.type === "multi"){
+      if(Array.isArray(v)){
+        var picked = v.filter(function(x, i){
+          return valid.indexOf(x) !== -1 && v.indexOf(x) === i;
+        });
+        if(picked.length) answers[q.id] = picked;
+      }
+    } else if(valid.indexOf(v) !== -1) answers[q.id] = v;
+  });
+  state = answers;
+  var t = defaultTweaks();
+  var topics = ["OCI", "Passport updates", "PAN", "Aadhaar",
+    "Documents & records", "Children", "Property",
+    "Inheritance & wills", "Money & accounts", "Tax & status"];
+  if(Array.isArray(payload.h))
+    t.hiddenTopics = payload.h.filter(function(x){
+      return topics.indexOf(x) !== -1;
+    });
+  if(["now", "next", "watch"].indexOf(payload.p) !== -1)
+    t.priorities[payload.c] = payload.p;
+  state.feedTweaks = t;
+  var done = Array.isArray(payload.d) ? payload.d.filter(function(x, i){
+    return typeof x === "number" && x % 1 === 0 && x >= 0 && x < 60 &&
+      payload.d.indexOf(x) === i;
+  }) : [];
+  if(done.length){
+    state.actionProgress = {};
+    state.actionProgress[payload.c] = { done:done };
+  }
+  if(typeof payload.i === "string" &&
+     /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(payload.i)){
+    state.actionInputs = {};
+    state.actionInputs[payload.c] = payload.i;
+  }
+  isExample = payload.e === 1;
+  openStarterKey = payload.c;
+  renderQuestions(); renderFeed();
+  function sharedCard(){
+    return (lastFeed.allCards || []).filter(function(c){
+      return c.key === payload.c;
+    })[0];
+  }
+  var card = sharedCard();
+  if(card && card.topicHidden){
+    t.hiddenTopics = t.hiddenTopics.filter(function(x){
+      return x !== card.topic;
+    });
+    renderFeed();
+    card = sharedCard();
+  }
+  if(card && state.actionProgress && state.actionProgress[payload.c]){
+    var pruned = state.actionProgress[payload.c].done.filter(function(x){
+      return x < card.steps.length;
+    });
+    if(pruned.length !== state.actionProgress[payload.c].done.length){
+      state.actionProgress[payload.c].done = pruned;
+      renderFeed();
+      card = sharedCard();
+    }
+  }
+  if(!card || !hasRelevantStarter(card)){
+    openStarterKey = null;
+    renderFeed();
+    replaceFragment("#feed");
+    landOn(document.getElementById("feed"),
+      "Shared guide opened, but that checklist no longer matches these answers",
+      { hash:false, instant:true, focus:false });
+    return;
+  }
+  replaceFragment("#card-" + payload.c);
+  landOn(document.getElementById("card-" + payload.c),
+    isExample
+      ? "Shared example checklist — change any answer to make it yours"
+      : "Shared checklist — built from the answers in the link; change any answer to make it yours",
+    { hash:false, instant:true, focus:false });
 }
 /* The one checklist text, generated when Copy or Download is
    pressed so it always carries the current ticks and dates —
@@ -2336,7 +2507,7 @@ function buildStarterPanel(card){
   var builtFrom = document.createElement("p");
   builtFrom.className = "start-note";
   builtFrom.textContent = "Built from your answers — tick the steps here as you do them, " +
-    "then copy or download the same checklist to take with you.";
+    "then copy, download or share a link to the same checklist to take with you.";
   panel.appendChild(builtFrom);
   if(card.needed){
     var need = document.createElement("p");
@@ -2410,10 +2581,12 @@ function buildStarterPanel(card){
     panel.appendChild(ul);
   }
 
-  /* Take it offline: just the buttons. No preview of the checklist
+  /* Take it with you: just the buttons. No preview of the checklist
      text and no explanation of what Copy/Download contain — the
      steps above already show it, and the buttons generate the
-     same text (ticks included) when pressed. */
+     same text (ticks included) when pressed. The shareable link
+     is the one button whose contents need saying out loud, in
+     the note below: it carries the answers in the link itself. */
   var buttons = document.createElement("div");
   buttons.className = "start-buttons";
   var copyBtn = document.createElement("button");
@@ -2431,6 +2604,15 @@ function buildStarterPanel(card){
     toast("Checklist downloaded");
   });
   buttons.appendChild(dlBtn);
+  var shareBtn = document.createElement("button");
+  shareBtn.type = "button"; shareBtn.className = "mini-btn";
+  shareBtn.textContent = "Copy shareable link";
+  shareBtn.addEventListener("click", function(){
+    copyText(checklistShareUrl(card),
+      "Shareable link copied — anyone with it sees the answers, ticks and date in this checklist",
+      "Copy failed — use Copy checklist instead");
+  });
+  buttons.appendChild(shareBtn);
   var calBtn = document.createElement("button");
   calBtn.type = "button"; calBtn.className = "mini-btn";
   calBtn.textContent = "Add reminder to calendar (" + fmtDate(reminderDate(card, spec)) + ")";
@@ -2459,7 +2641,10 @@ function buildStarterPanel(card){
   note.className = "start-note";
   note.textContent = "The checklist gets you ready up to the official door — this page doesn't log in, " +
     "submit, pay or send anything. Enter ID numbers, passwords and OTPs only on the official site. " +
-    "Ticks last for this visit only, so copy or download the checklist before closing the tab to keep them.";
+    "Ticks last for this visit only, so copy, download or copy a shareable link before closing the " +
+    "tab to keep them. A shareable link carries your answers, ticks and any date above in the link " +
+    "itself — nothing is stored by this site, but anyone with the link can open it and see them, " +
+    "so only send it to people you're happy to share those with.";
   panel.appendChild(note);
   return panel;
 }
@@ -2805,10 +2990,14 @@ function summaryText(){
   lines.push("General information only — not tax, legal or financial advice, and not a recommendation for your circumstances. Tax outcomes depend on residence, citizenship, income type, treaty position and tax year; check current official guidance or take qualified advice before filing, selling or transferring money.");
   return lines.join("\n");
 }
+var toastTimer = null;
 function toast(msg){
   var t = document.getElementById("toast");
   t.textContent = msg; t.classList.add("show");
-  setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  if(toastTimer) clearTimeout(toastTimer);
+  /* Longer messages (the shareable-link warning) get time to be read. */
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); },
+    Math.max(2400, Math.min(6500, msg.length * 55)));
 }
 document.getElementById("copyBtn").addEventListener("click", function(){
   var text = summaryText();
@@ -3010,7 +3199,7 @@ function installStepFor(id){
 function renderInstall(){
   if(installedHere){
     installTitle.textContent = "Roots & Rules is installed on this device";
-    installIntro.textContent = "You're using the installed app — it opens full-screen with its own icon, and your answers stay in the open tab and are never stored.";
+    installIntro.textContent = "You're using the installed app — it opens full-screen with its own icon, and your answers stay in the open tab and are never stored, unless you copy a shareable checklist link.";
     installReady.hidden = true;
     installNowBtn.hidden = true;
     platformLinks.innerHTML = "";
@@ -3609,8 +3798,10 @@ function goToTargetId(id, opts){
   id = TARGET_ALIASES[id] || id;
   var el = document.getElementById(id);
   if(!el){
-    /* A linked card only exists once answers produce it (answers are
-       never stored), so fall back to the guide that would hold it. */
+    /* A plain linked card only exists once answers produce it
+       (answers are never stored; a shareable checklist link is
+       the exception, and it carries its answers with it), so
+       fall back to the guide that would hold it. */
     el = document.getElementById(
       id.indexOf("q-") === 0 ? "questionsPanel"
       : id.indexOf("card-") === 0 ? "myGuide" : "homeView");
@@ -3639,6 +3830,10 @@ function initViews(){
     lastHashHandled = window.location.hash;
     var id = window.location.hash.slice(1);
     try{ id = decodeURIComponent(id); } catch(e){ /* keep raw id */ }
+    if(id.indexOf("checklist=") === 0){
+      openSharedChecklist(id);
+      return;
+    }
     if(!id || id === "example"){
       if(id === "example") loadExample();
       landOn(document.getElementById(id ? "feed" : "homeView"), null,
@@ -3651,7 +3846,9 @@ function initViews(){
   window.addEventListener("popstate", onHash);
   var startId = window.location.hash.slice(1);
   lastHashHandled = window.location.hash;
-  if(startId === "example"){
+  if(startId.indexOf("checklist=") === 0){
+    openSharedChecklist(startId);
+  } else if(startId === "example"){
     loadExample();
     landOn(document.getElementById("feed"),
       "Example guide — change any answer to make it yours",
