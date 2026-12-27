@@ -81,7 +81,25 @@ h3{font-size:16px;margin:0}
 p{margin:0}
 .lede{color:var(--muted);max-width:68ch;font-size:17px}
 .lede strong{color:var(--ink)}
-.hero-example{color:var(--ink);font-size:17px;font-weight:600;margin:0 0 12px}
+/* How to use this site: the feedback asked for this up front, so it
+   replaces the old repeated "tap a topic / build a guide" lines rather
+   than adding to them — three numbered rows, not another card grid.
+   Step 3 carries the tax caveat where people will actually read it,
+   before they reach any guidance, instead of in small print below. */
+.howto{margin:20px 0 2px}
+.howto h2{font-size:19px}
+.howto ol{list-style:none;counter-reset:howto;margin:8px 0 0;padding:0}
+.howto li{counter-increment:howto;position:relative;color:var(--muted);
+  font-size:15px;padding:8px 0 8px 40px}
+.howto li::before{content:counter(howto);position:absolute;left:0;top:7px;
+  width:27px;height:27px;border-radius:99px;background:var(--teal-soft);
+  color:var(--next);font-size:13.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+.howto li strong{color:var(--ink)}
+.howto li.caveat{background:var(--marigold-soft);border-radius:12px;
+  padding:11px 14px 11px 52px;margin-top:6px}
+.howto li.caveat::before{left:13px;top:10px;background:var(--panel)}
+.paths-head{font-size:19px;margin:22px 0 0}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 10px}
 .status-line{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--muted);font-size:13.5px}
 .bottom-section{display:grid;gap:16px;margin-top:26px}
@@ -468,7 +486,7 @@ a.mini-btn{display:inline-flex;align-items:center;text-decoration:none}
 .find-none{padding:15px 16px;color:var(--muted);font-size:15px}
 .popular{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .popular span{color:var(--muted);font-size:13.5px;font-weight:600}
-.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 4px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 4px}
 @media (max-width:700px){.paths{grid-template-columns:1fr}}
 .path{appearance:none;text-align:left;background:var(--panel);border:1.5px solid var(--line);
   border-radius:16px;padding:17px 19px;min-height:84px;cursor:pointer;color:var(--ink);font:inherit;
@@ -521,7 +539,9 @@ img,svg{max-width:100%}
     grid-template-areas:"banner banner" "main paths" "actions paths";column-gap:30px;align-items:start}
   .hero .first-cut{grid-area:banner}
   .hero-main{grid-area:main}
-  .hero .paths{grid-area:paths;grid-template-columns:1fr;margin:6px 0 0;gap:10px}
+  .hero .paths-wrap{grid-area:paths}
+  .hero .paths{grid-template-columns:1fr;margin:10px 0 0;gap:10px}
+  .hero .paths-head{margin-top:10px}
   .hero .path{min-height:76px;padding:15px 18px}
   .hero-actions{grid-area:actions}
   .find{max-width:none}
@@ -560,7 +580,7 @@ img,svg{max-width:100%}
   .lede{font-size:16px}
   .find{margin-top:16px}
   .find-go{padding-left:16px;padding-right:16px}
-  .paths{grid-template-columns:1fr;margin-top:18px}
+  .paths{grid-template-columns:1fr;margin-top:10px}
   .path{padding:15px 16px;min-height:72px}
   .toolbar .btn{flex:1 1 auto;justify-content:center;text-align:center}
   .layout{gap:18px;margin-top:14px}
@@ -755,7 +775,7 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
 
 /* Printing from the website link: content only, no chrome */
 @media print{
-  .topnav,.tabbar,.jump,.toast,.toolbar,.find,.paths,.feedback-panel,.viewbar,.guide-hub-actions,.first-cut{display:none!important}
+  .topnav,.tabbar,.jump,.toast,.toolbar,.find,.paths,.paths-head,.feedback-panel,.viewbar,.guide-hub-actions,.first-cut{display:none!important}
   [data-view][hidden]{display:block!important}
   .layout[data-view][hidden],.bottom-section[data-view][hidden]{display:grid!important}
   :root,:root[data-theme="dark"]{color-scheme:light;
@@ -793,20 +813,31 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   <div class="hero" id="homeView" data-view="home">
   <div class="first-cut" id="firstCutBanner">
     <span class="fc-pill">First cut</span>
-    <p><strong>This is the first cut — please poke holes in it.</strong>
-    Try one thing you actually need, then tell us in <strong>2 minutes</strong>:
-    what you came for, where you got stuck, and what&rsquo;s missing or wrong.
-    Blunt is helpful; half-finished thoughts count too.</p>
+    <p><strong>Please poke holes in it.</strong>
+    Try one thing you actually need, then spend <strong>2 minutes</strong> telling us
+    where you got stuck and what&rsquo;s missing or wrong.</p>
     <button class="btn primary fc-cta" type="button" data-go="feedbackPanel">Give feedback &rarr;</button>
     <button class="fc-close" type="button" id="firstCutClose" aria-label="Hide this first-cut note for this tab">&times;</button>
   </div>
   <div class="hero-main">
-  <h1>What do you need help with?</h1>
-  <p class="hero-example">Tap a topic, or open My guide to build a guide shaped to you.</p>
-  <p class="lede"><strong>Roots &amp; Rules</strong> explains NRI and OCI rules in plain language — general information about OCI, PAN, tax and inheritance in India, shaped by the answers you give, not advice on your own circumstances. <strong>Search or pick a topic</strong> and
-  you'll land in the right place — or build your personal guide in <strong>My guide</strong>, sorted into
-  <strong>do now, plan next, and keep an eye on</strong>.
-  Use it right here in your browser, or install it as an app — same guide either way.</p>
+  <h1>NRI and OCI rules, in plain language</h1>
+  <p class="lede"><strong>Roots &amp; Rules</strong> covers OCI, PAN, tax, money,
+  property and inheritance in India for people living outside it.</p>
+
+  <section class="howto" aria-labelledby="howtoTitle">
+    <h2 id="howtoTitle">How to use this site</h2>
+    <ol>
+      <li><strong>One question?</strong> Search below, or tap a popular topic —
+      you&rsquo;ll land straight on that section.</li>
+      <li><strong>Not sure where to start?</strong> Open <strong>My guide</strong> and
+      answer a few questions. You&rsquo;ll get what to <strong>do now</strong>, what to
+      <strong>plan next</strong>, and what to <strong>keep an eye on</strong>.</li>
+      <li class="caveat"><strong>Before you act:</strong> this is general information,
+      not tax, legal or financial advice. Tax — especially income and double-tax
+      treaties — depends on your circumstances, so check the official source and
+      consult a qualified chartered accountant (CA) or other adviser before deciding.</li>
+    </ol>
+  </section>
 
   <form class="find" id="findForm" role="search">
     <label for="findInput">Search this guide</label>
@@ -817,8 +848,8 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       <button class="btn primary find-go" type="submit">Find it</button>
     </div>
     <div class="find-results" id="findResults" hidden></div>
-    <p class="privacy" id="findHint" style="margin-top:8px">Searches everything on this page,
-    including your personal guide once you've answered. Nothing you type here leaves your device.</p>
+    <p class="privacy" id="findHint" style="margin-top:8px">Searches the whole guide.
+    Nothing you type here leaves your device.</p>
     <div class="popular" aria-label="Popular topics">
       <span>Popular:</span>
       <button class="mini-btn" type="button" data-topic-go="firstOci">First OCI</button>
@@ -834,7 +865,9 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
   </form>
   </div>
 
-  <div class="paths" aria-label="Ways to start">
+  <div class="paths-wrap">
+  <h2 class="paths-head" id="pathsTitle">Ways to start</h2>
+  <div class="paths" aria-labelledby="pathsTitle">
     <button class="path primary-path" type="button" data-go="myGuide">
       <span class="path-main"><b id="homeGuideTitle">My guide</b>
       <small id="homeGuideSub">Not started yet — build it there: answer a few questions, no names, and your guide builds as you answer.</small></span>
@@ -856,10 +889,11 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       <span class="arrow" aria-hidden="true">→</span>
     </button>
   </div>
+  </div>
 
   <div class="hero-actions">
   <p class="status-line" style="margin-top:16px"><span class="freshness" id="freshnessBadge">Checking freshness…</span>
-    <span>No names asked · answers stay in this tab, never stored · general information only — not tax, legal or financial advice; check before you act</span>
+    <span>No names asked · answers stay in this tab and are never stored</span>
   </p>
   </div>
   </div>
