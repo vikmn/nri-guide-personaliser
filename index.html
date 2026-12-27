@@ -301,8 +301,6 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .start-panel h4:focus{outline:3px solid var(--marigold);outline-offset:2px}
 .start-panel .start-intro{color:var(--muted);font-size:14px;margin-top:4px}
 .start-panel .start-label{font-weight:700;font-size:13.5px;margin:14px 0 7px}
-.start-facts{display:flex;flex-wrap:wrap;gap:6px}
-.start-facts span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600}
 .start-steps{list-style:none;margin:0;padding:0}
 .start-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14.5px}
 .start-steps li span{flex:1;min-width:0}
@@ -318,7 +316,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .start-date input{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:8px 12px;font:500 15px system-ui,-apple-system,"Segoe UI",sans-serif}
 .start-date input:focus-visible,.draft-box:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
 .date-result{font-size:14.5px;font-weight:600}
-.draft-box{width:100%;min-height:190px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:12px;font:400 14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+.draft-box{width:100%;min-height:190px;margin-top:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:12px;font:400 14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
 .start-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .start-note{color:var(--muted);font-size:13.5px;margin-top:10px}
 a.mini-btn{display:inline-flex;align-items:center;text-decoration:none}
@@ -834,7 +832,10 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       <li><strong>Not sure where to start?</strong> Open <strong>My guide</strong> and
       answer a few questions. You&rsquo;ll see the general information relevant to
       your answers — what people in that position often need to <strong>do now</strong>,
-      <strong>plan next</strong>, and <strong>keep an eye on</strong>.</li>
+      <strong>plan next</strong>, and <strong>keep an eye on</strong>. Where a card has a
+      concrete action, <strong>Before you start</strong> gives you one checklist for it —
+      what to gather and the steps in order, to copy or download before you go to the
+      official site or contact anyone.</li>
       <li class="caveat"><strong>Before you act:</strong> a guide can&rsquo;t know your
       full circumstances, and tax — especially income and double-tax treaties —
       turns on them. Check the official source, and consult a qualified chartered
@@ -958,11 +959,13 @@ h2{background:linear-gradient(var(--amber),var(--amber)) left bottom/36px 3px no
       <div class="snapshot" id="snapshot"></div>
 
       <div class="feed-toolbar" id="feedToolbar" hidden>
-        <p id="feedToolbarText"><strong>Start this</strong> appears only on cards with a concrete action behind them, and builds that action's prep sheet, draft,
-        deadline and calendar reminder from your answers. Logging in, verifying identity and
-        submitting stay yours, on the official site — nothing is sent from this page.</p>
+        <p id="feedToolbarText"><strong>Before you start</strong> appears on cards with a concrete
+        action behind them. It opens <strong>one checklist for that card</strong> — what to gather,
+        the steps in order, any deadline, and wording to adapt where you need to write to someone —
+        built from your answers, to copy or download and keep beside you. Logging in, verifying
+        identity and submitting stay yours, on the official site — nothing is sent from this page.</p>
         <div class="feed-toolbar-buttons">
-          <button class="mini-btn" type="button" id="starterPackBtn">Download starter pack for “Do now” actions</button>
+          <button class="mini-btn" type="button" id="downloadChecklistsBtn">Download all “Do now” checklists</button>
           <button class="mini-btn" type="button" id="watchCalendarBtn">Add watchlist review to my calendar</button>
         </div>
       </div>
@@ -1438,6 +1441,8 @@ var state = {};   // id -> value (single) or array (multi); in-memory only
 var CONTENT_LAST_CHECKED = "2026-12-25";
 var CONTENT_NEXT_CHECK = "2027-01-01";
 var CONTENT_CHANGELOG = [
+  { date:"27 December 2026",
+    note:"Simplified \u201cBefore you start\u201d: what was called a prep sheet, a starter and a starter pack in different places is now one checklist per card — what to gather, steps in order, any deadline and wording to adapt — explained where it appears, with Copy and Download giving exactly the same checklist text (the all-\u201cDo now\u201d download is those checklists in one file). Wording and layout only; rules were last checked against official sources on 25 December 2026." },
   { date:"26 December 2026",
     note:"Tax-wording review: absolute-sounding tax statements (for example NRE interest, tax residence and RNOR, rent and sale TDS, PAN–Aadhaar exemption, treaty relief, filing/refunds, inheritance tax and UK/US reporting) were reworded as general information — generally / may / check — with the circumstances that can change the outcome named, and the not-advice framing strengthened on the home page, in My guide, in “Can I…?” and in copied/downloaded summaries. This was a wording review, not a new source check; rules were last checked against official sources on 25 December 2026." },
   { date:"25 December 2026",
@@ -2386,9 +2391,10 @@ function appendCardActions(el, card){
   startBtn.type = "button"; startBtn.className = "mini-btn start-btn";
   startBtn.setAttribute("data-start-for", card.key);
   startBtn.setAttribute("aria-expanded", openStarterKey === card.key ? "true" : "false");
-  startBtn.setAttribute("aria-controls", "starter-" + card.key);
-  startBtn.textContent = openStarterKey === card.key ? "Close starter"
-    : doneCount ? "Continue (" + doneCount + "/" + card.steps.length + " done) →" : "Start this →";
+  startBtn.setAttribute("aria-controls", "before-you-start-" + card.key);
+  startBtn.textContent = openStarterKey === card.key ? "Close checklist"
+    : doneCount ? "Before you start (" + doneCount + "/" + card.steps.length + " done) →"
+    : "Before you start →";
   startBtn.addEventListener("click", function(){
     openStarterKey = openStarterKey === card.key ? null : card.key;
     rerenderKeepingFocus('[data-start-for="' + card.key + '"]');
@@ -2579,14 +2585,19 @@ document.getElementById("customForm").addEventListener("submit", function(event)
   toast("Added to your guide");
 });
 
-/* ---------- Starting an action (automation) ----------
-   What can be automated on-device: pre-filling prep sheets and
-   draft letters/emails from the answers already given, deadline
-   maths, calendar reminders (.ics), opening the official portal,
-   and tracking steps. What cannot: logging in, identity checks,
-   payment or submission — those stay with the user on the
-   official site. No ID numbers are asked for or stored here;
-   drafts use [placeholders] to complete before sending.
+/* ---------- "Before you start": one checklist per card ----------
+   This used to be called a prep sheet, a starter and a starter
+   pack in different places, which read as several different
+   things. It is one thing: a checklist for a single card —
+   what to gather, the steps in order (tickable here), any
+   deadline, and wording to adapt where the action means
+   writing to someone — built on-device from the answers given.
+   Copy and Download give the user exactly that same checklist
+   text; the all-"Do now" download is just those checklists in
+   one file. What cannot be automated: logging in, identity
+   checks, payment or submission — those stay with the user on
+   the official site. No ID numbers are asked for or stored
+   here; wording uses [placeholders] to complete before sending.
    Progress/dates live in `state`, so they follow the same rule
    as answers: in-memory only, for the open tab. */
 var openStarterKey = null;
@@ -2675,12 +2686,11 @@ function starterKind(card){
   if(card.topic === "Children") return "children";
   return "generic";
 }
-/* Start links only where the data behind the card supports a real,
-   tailored starter: a specific prep sheet/draft/deadline for that
-   action. Information-only cards (generic or children-overview
-   starters, the reaching-50 explainer, investing before status is
-   known or without OCI/NRI status, and the user's own notes) get
-   no Start link. */
+/* "Before you start" only where the data behind the card supports
+   a real, tailored checklist for that action. Information-only
+   cards (generic or children-overview checklists, the reaching-50
+   explainer, investing before status is known or without OCI/NRI
+   status, and the user's own notes) get no checklist button. */
 function hasRelevantStarter(card){
   if(card.custom || card.isHidden || !card.steps.length) return false;
   var kind = starterKind(card);
@@ -2696,66 +2706,66 @@ function hasRelevantStarter(card){
 function starterSpec(card){
   var kind = starterKind(card);
   var specs = {
-    ociUpdate:{ heading:"Start: OCI passport update",
-      intro:"Enter the new passport's issue date and this works out your free 3-month window, then opens the official portal with your prep sheet ready.",
+    ociUpdate:{ heading:"Before you start: OCI passport update",
+      intro:"Enter the new passport's issue date to work out your free 3-month window, then use the checklist below beside the official portal.",
       links:["oci"], date:{ label:"New passport issue date", type:"date" } },
-    passportCascade:{ heading:"Start: updated-passport cascade",
+    passportCascade:{ heading:"Before you start: updated-passport cascade",
       intro:"Work the records in order — OCI/personal particulars first, then PAN, KYC, residence status and bookings. Enter the new passport's issue date (or expiry date if it hasn't been renewed yet) for the deadline maths. Numbers go only on the official sites, never in this page.",
       links:(has("status","oci") || has("childStatus","oci") ? ["oci"] : [])
         .concat(has("passportChange","travel") || has("passportChange","lost") ? ["evisa"] : [])
         .concat(state.residence === "uk" ? ["ukvi"] : []),
       date:{ label:"New passport issue date (or current expiry date)", type:"date" } },
-    childOci:{ heading:"Start: child's OCI update",
+    childOci:{ heading:"Before you start: child's OCI update",
       intro:"Enter the child's passport expiry date and this sets the date to start the OCI update by — well before travel.",
       links:["oci"], date:{ label:"Child's passport expiry date", type:"date" } },
-    pio:{ heading:"Start: fresh OCI application (former PIO holder)",
+    pio:{ heading:"Before you start: fresh OCI application (former PIO holder)",
       intro:"PIO-to-OCI conversion ended on 31 December 2025, so this is a fresh New OCI Registration application. Your old PIO card is supporting evidence of Indian origin, not a travel document — use an e-Visa for trips until OCI is granted.",
       links:["oci"] },
-    ociEligibility:{ heading:"Start: your first OCI application",
-      intro:"Work through eligibility and gather proof-of-origin documents first, then open the official OCI portal with your prep sheet ready. Fees and submission routes vary by country, so confirm yours on your consulate's page.",
+    ociEligibility:{ heading:"Before you start: your first OCI application",
+      intro:"Work through eligibility and gather proof-of-origin documents first, then use the checklist below beside the official OCI portal. Fees and submission routes vary by country, so confirm yours on your consulate's page.",
       links:["oci"] },
-    panResident:{ heading:"Start: fix a resident-looking PAN record",
-      intro:"Two separate fixes, prepared in order: residential status on the e-filing portal, then address for communication on Form CR-01, then bank/broker KYC using the draft below.",
+    panResident:{ heading:"Before you start: fix a resident-looking PAN record",
+      intro:"Two separate fixes, prepared in order: residential status on the e-filing portal, then address for communication on Form CR-01, then bank/broker KYC using the wording in the checklist below.",
       links:["tax","protean","uti"] },
-    panInoperative:{ heading:"Start: make the PAN operative again",
-      intro:"As a non-resident you are generally exempt from PAN–Aadhaar linking if you meet the conditions; the route is usually evidencing non-residence — check the current official guidance for your status. The draft letter to your Jurisdictional Assessing Officer is written for you below.",
+    panInoperative:{ heading:"Before you start: make the PAN operative again",
+      intro:"As a non-resident you are generally exempt from PAN–Aadhaar linking if you meet the conditions; the route is usually evidencing non-residence — check the current official guidance for your status. Wording for a letter to your Jurisdictional Assessing Officer is in the checklist below.",
       links:["tax"] },
-    panNew:{ heading:"Start: apply for a PAN as a non-resident",
+    panNew:{ heading:"Before you start: apply for a PAN as a non-resident",
       intro:"Apply in the non-resident category from the start. Since 1 April 2026 the forms are Form 93 (Indian citizens) and Form 95 (foreign citizens, including OCI holders) — older guides saying 49A/49AA are out of date.",
       links:["protean","uti"] },
-    panCheck:{ heading:"Start: check what your PAN record says", links:["tax"] },
-    inheritancePrep:{ heading:"Start: inheritance preparation",
-      intro:"The gentle conversation is the hard part, so it's drafted for you — plus a nomination audit built from what you hold.",
+    panCheck:{ heading:"Before you start: check what your PAN record says", links:["tax"] },
+    inheritancePrep:{ heading:"Before you start: inheritance preparation",
+      intro:"The gentle conversation is the hard part, so the checklist below includes wording for it — plus a nomination audit built from what you hold.",
       links:[] },
-    inherited:{ heading:"Start: transmission of inherited assets", links:[] },
-    wills:{ heading:"Start: wills and guardianship brief",
+    inherited:{ heading:"Before you start: transmission of inherited assets", links:[] },
+    wills:{ heading:"Before you start: wills and guardianship brief",
       intro:"A solicitor brief pre-filled from your circumstances, so the first meeting starts from your facts, not a blank page.",
       links:[] },
-    banking:{ heading:"Start: bank account status check",
+    banking:{ heading:"Before you start: bank account status check",
       intro:"A ready-to-send message asking the bank to confirm your accounts show non-resident status, overseas address and current nominees.",
       links:[] },
-    investments:{ heading:"Start: investment account enquiry",
-      intro:"Ask before you apply: a draft enquiry that checks the provider accepts residents of " + homeName() + ", and exactly which KYC documents they need from you.",
+    investments:{ heading:"Before you start: investment account enquiry",
+      intro:"Ask before you apply: the checklist below includes enquiry wording that checks the provider accepts residents of " + homeName() + ", and exactly which KYC documents they need from you.",
       links:[] },
-    property:{ heading:"Start: property paperwork audit", links:[] },
-    taxFiling:{ heading:"Start: Indian tax filing",
-      intro:"Your document checklist and a brief for a chartered accountant, built from the income types you selected. Reminder set around the usual 31 July deadline for filers without business income — confirm your deadline and any extension each year.",
+    property:{ heading:"Before you start: property paperwork audit", links:[] },
+    taxFiling:{ heading:"Before you start: Indian tax filing",
+      intro:"The checklist below lists the documents to gather and includes a brief for a chartered accountant, built from the income types you selected. Reminder set around the usual 31 July deadline for filers without business income — confirm your deadline and any extension each year.",
       links:["tax"] },
-    homeTax:{ heading:"Start: " + homeName() + " tax side", links:[] },
-    repatriation:{ heading:"Start: moving money out of India", links:[] },
-    residenceLog:{ heading:"Start: India day-count log",
+    homeTax:{ heading:"Before you start: " + homeName() + " tax side", links:[] },
+    repatriation:{ heading:"Before you start: moving money out of India", links:[] },
+    residenceLog:{ heading:"Before you start: India day-count log",
       intro:"Your travel log template is below — copy it into a note or spreadsheet and add each trip. Two minutes per trip keeps your residence position provable.",
       links:["tax"] },
-    returning:{ heading:"Start: return-to-India plan", links:[] },
-    epfPpf:{ heading:"Start: EPF/PPF check",
+    returning:{ heading:"Before you start: return-to-India plan", links:[] },
+    epfPpf:{ heading:"Before you start: EPF/PPF check",
       links:[], date:{ label:"PPF maturity date (if you have one)", type:"date" } },
-    children:{ heading:"Start: children and India", links:["oci"] },
-    custom:{ heading:"Start: your own item", links:[] },
-    generic:{ heading:"Start this action", links:[] }
+    children:{ heading:"Before you start: children and India", links:["oci"] },
+    custom:{ heading:"Before you start: your own item", links:[] },
+    generic:{ heading:"Before you start", links:[] }
   };
   var spec = specs[kind] || specs.generic;
   spec.kind = kind;
-  if(!spec.intro) spec.intro = "Pre-filled from your answers: your prep sheet, a draft you can copy, a calendar reminder, and step tracking. You do the final submit yourself where one is needed.";
+  if(!spec.intro) spec.intro = "One checklist for this card, built from your answers: what to gather, the steps in order, and any wording to adapt. Copy or download it to keep; you do the final submit yourself where one is needed.";
   if(!spec.links) spec.links = [];
   return spec;
 }
@@ -2833,11 +2843,17 @@ function reminderDate(card, spec){
 function buildDraft(card, spec){
   var facts = factsLine();
   var assets = listLabels("assets"), income = listLabels("income");
-  var head = "PREP SHEET — " + card.title + "\nMy circumstances (from the guide): " + facts + ".\n";
+  var head = "BEFORE YOU START — " + card.title + "\n" +
+    "Gather what you need and work through the steps before opening the official site " +
+    "or contacting anyone.\nMy circumstances (from the guide): " + facts + ".\n";
   if(card.needed) head += "Needed from me: " + card.needed + "\n";
   if(spec.date && inputFor(card.key)) head += dateResultText(card, spec) + "\n";
+  var doneSteps = progressFor(card.key);
   var steps = card.steps.length
-    ? "\nSteps:\n" + card.steps.map(function(s, i){ return (i + 1) + ". " + s; }).join("\n") + "\n"
+    ? "\nSteps (" + doneSteps.length + " of " + card.steps.length + " done):\n" +
+      card.steps.map(function(s, i){
+        return (doneSteps.indexOf(i) !== -1 ? "[x] " : "[ ] ") + (i + 1) + ". " + s;
+      }).join("\n") + "\n"
     : "";
   var body = "";
   switch(spec.kind){
@@ -2881,8 +2897,8 @@ function buildDraft(card, spec){
         "self-declaration). I can provide my passport, OCI card and overseas address proof." + signOff();
       break;
     case "panInoperative":
-      body = "\nDraft letter/email — find your Jurisdictional Assessing Officer via “Know Your JAO” " +
-        "on the e-filing portal, then send:\n\nSubject: Request to update residential status to " +
+      body = "\nWording to adapt — letter/email (find your Jurisdictional Assessing Officer via “Know Your JAO” " +
+        "on the e-filing portal, then send):\n\nSubject: Request to update residential status to " +
         "Non-Resident and make PAN operative — PAN [enter when sending]\n\nRespected Sir/Madam,\n\n" +
         "I am writing because my PAN is showing as inoperative. I live in " + homeName() + " and am " +
         "non-resident for Indian tax purposes" + (state.days ? " (I spend " + label("days", state.days).toLowerCase() + " days a year in India)" : "") +
@@ -2909,7 +2925,7 @@ function buildDraft(card, spec){
         ["Bank accounts", "Demat / shares", "Mutual funds", "Insurance policies", "Property / society records", "PPF / EPF / pension"]
           .map(function(x){ return "- " + x + ": nominee [ ], documents kept at [ ]"; }).join("\n") +
         "\n- Wills: exist? [ ] kept where? [ ] executor? [ ]\n\n" +
-        "Draft message to parents (adapt freely):\n\n“I've been sorting my own paperwork here in " +
+        "Wording to adapt — message to parents:\n\n“I've been sorting my own paperwork here in " +
         homeName() + " and it made me realise I don't know where things stand at your end — not the " +
         "amounts, just the practicalities. If anything happened, would I know where the will and " +
         "property papers are, and whether nominations on the bank accounts and investments are up to " +
@@ -2920,7 +2936,7 @@ function buildDraft(card, spec){
       body = "\nTransmission tracker — one line per institution:\n" +
         (assets.length ? assets : ["Bank accounts", "Demat / mutual funds", "Property"])
           .map(function(x){ return "- " + x + ": claim submitted [date], documents sent [ ], reference [ ], status [ ]"; }).join("\n") +
-        "\n\nDraft to each institution:\n\nSubject: Transmission claim — account/folio [number]\n\nDear Sir/Madam,\n\n" +
+        "\n\nWording to adapt — to each institution:\n\nSubject: Transmission claim — account/folio [number]\n\nDear Sir/Madam,\n\n" +
         "I am a legal heir of the late [name], who held the above account/folio. I live in " + homeName() +
         " (" + statusName() + "). Please confirm your transmission checklist for a non-resident heir, " +
         "whether documents can be submitted by post/email from abroad, and whether probate/legal-heir " +
@@ -2961,7 +2977,7 @@ function buildDraft(card, spec){
       body = "\nProperty file audit — gather in one folder:\n- Sale deed / allotment letter and chain of title\n" +
         "- Payment proofs through banking channels (NRE/NRO statements)\n- Society share certificate / mutation records\n" +
         "- Property tax receipts; rent agreement and TDS certificates (Form 131) if let\n" +
-        "- Nomination registered with the society: [name]\n\nDraft to a CA/solicitor before any sale:\n\n" +
+        "- Nomination registered with the society: [name]\n\nWording to adapt — to a CA/solicitor before any sale:\n\n" +
         "“I am " + statusName() + " living in " + homeName() + " and may sell property in India. Please advise " +
         "on: capital-gains computation (including indexation/cost records needed), a section 395 (Form 128) " +
         "lower-TDS certificate so the buyer doesn't deduct on the full price, repatriation of proceeds " +
@@ -2991,7 +3007,7 @@ function buildDraft(card, spec){
       body = "\nSort the money first:\n- Freely repatriable (NRE / FCNR): [amounts]\n" +
         "- Capped (NRO, incl. inheritance proceeds — US$1m per financial year): [amounts]\n" +
         "- Source-of-funds evidence held: [sale deed / inheritance documents / tax receipts]\n\n" +
-        "Draft to bank/CA:\n\n“I live in " + homeName() + " (" + statusName() + ") and wish to repatriate " +
+        "Wording to adapt — to bank/CA:\n\n“I live in " + homeName() + " (" + statusName() + ") and wish to repatriate " +
         "funds from my NRO account. Please confirm the documents you require, including Forms 145/146 " +
         "and the CA certificate, the current limit and timeline, and whether the source-of-funds " +
         "evidence I hold is sufficient.”";
@@ -3006,7 +3022,7 @@ function buildDraft(card, spec){
       body = "\nReturn plan skeleton:\n- Intended return date: [ ] → RNOR window estimated: [ ]\n" +
         "- Overseas assets to sell/keep before return: [list]\n" +
         "- NRE/NRO redesignation and broker/bank status updates: [institutions]\n" +
-        "- Transfer-of-residence customs list: [items]\n\nDraft to each bank/broker on return:\n\n" +
+        "- Transfer-of-residence customs list: [items]\n\nWording to adapt — to each bank/broker on return:\n\n" +
         "“I have returned to India permanently on [date]. Please redesignate my NRE/NRO account(s) " +
         "to resident account(s), update my address and KYC, and confirm any forms required.”";
       break;
@@ -3015,14 +3031,14 @@ function buildDraft(card, spec){
         "Checks to run: OCI/passport validity for each child; guardian appointed on any nomination " +
         "in a minor's name; clubbing of a minor's Indian income with the higher-earning parent; " +
         "re-KYC at 18 for minor folios/accounts; guardians named in your " + homeName() + " will.\n\n" +
-        "Draft enquiry (bank/AMC/school as applicable):\n\n“Hello, I live in " + homeName() + " and am " +
+        "Wording to adapt — enquiry (bank/AMC/school as applicable):\n\n“Hello, I live in " + homeName() + " and am " +
         "asking about [account/folio/admission] for my minor child (" +
         (listLabels("childStatus").join(", ") || "status to confirm") + "). Please confirm what is " +
         "permitted for a minor in our position, the guardian documents required, and what changes " +
         "when they turn 18.”" + signOff();
       break;
     default:
-      body = "\nNotes / draft:\n[Adapt this space — your circumstances above are already filled in. " +
+      body = "\nNotes:\n[Adapt this space — your circumstances above are already filled in. " +
         "Add names and account references only in the copy you send, not here.]";
   }
   return head + steps + body + "\n";
@@ -3069,13 +3085,20 @@ function copyText(text, message){
       function(){ toast("Copy failed — use Download instead"); });
   } else toast("Copy unavailable — use Download instead");
 }
-function starterPackText(cards){
-  var lines = ["ROOTS & RULES — ACTION STARTER PACK", "Circumstances: " + factsLine() + ".", ""];
+/* The one checklist text: shown in the panel, copied, and
+   downloaded — identical every way, so there is never a
+   different "pack" version to wonder about. Several cards
+   simply concatenate their checklists under one heading. */
+function checklistsText(cards){
+  var lines = [];
+  if(cards.length > 1)
+    lines.push("ROOTS & RULES — BEFORE YOU START CHECKLISTS",
+      "One checklist per action, to gather what you need before opening the official " +
+      "site or contacting anyone.", "");
   cards.forEach(function(card){
     var spec = starterSpec(card);
-    var done = progressFor(card.key);
-    lines.push("=".repeat(60), "[" + PRIORITY_LABEL[card.priority].toUpperCase() + "] " + card.title,
-      "Progress: " + done.length + " of " + card.steps.length + " steps done", "");
+    if(cards.length > 1)
+      lines.push("=".repeat(60), "[" + PRIORITY_LABEL[card.priority].toUpperCase() + "]", "");
     lines.push(buildDraft(card, spec));
     spec.links.forEach(function(k){
       lines.push("Official next step: " + OFFICIAL[k].label + " — " + OFFICIAL[k].url);
@@ -3091,7 +3114,7 @@ function buildStarterPanel(card){
   var done = progressFor(card.key);
   var panel = document.createElement("div");
   panel.className = "start-panel";
-  panel.id = "starter-" + card.key;
+  panel.id = "before-you-start-" + card.key;
 
   var h = document.createElement("h4");
   h.tabIndex = -1;
@@ -3102,18 +3125,11 @@ function buildStarterPanel(card){
   intro.textContent = spec.intro;
   panel.appendChild(intro);
 
-  var factsLabel = document.createElement("p");
-  factsLabel.className = "start-label";
-  factsLabel.textContent = "Pre-filled from your answers";
-  panel.appendChild(factsLabel);
-  var facts = document.createElement("div");
-  facts.className = "start-facts";
-  var snap = snapshotItems();
-  (snap.length ? snap : ["No answers yet — the draft still works with placeholders"])
-    .forEach(function(t){
-      var s = document.createElement("span"); s.textContent = t; facts.appendChild(s);
-    });
-  panel.appendChild(facts);
+  var builtFrom = document.createElement("p");
+  builtFrom.className = "start-note";
+  builtFrom.textContent = "Built from your answers — tick the steps here as you do them, " +
+    "then copy or download the same checklist to take with you.";
+  panel.appendChild(builtFrom);
   if(card.needed){
     var need = document.createElement("p");
     need.className = "start-note";
@@ -3125,7 +3141,7 @@ function buildStarterPanel(card){
   if(spec.date){
     var dateLabel = document.createElement("p");
     dateLabel.className = "start-label";
-    dateLabel.textContent = "Deadline calculator";
+    dateLabel.textContent = "Work out your deadline";
     panel.appendChild(dateLabel);
     var row = document.createElement("div");
     row.className = "start-date";
@@ -3142,7 +3158,7 @@ function buildStarterPanel(card){
     input.addEventListener("change", function(){
       setInputFor(card.key, input.value);
       dateNote.textContent = dateResultText(card, spec);
-      if(draftArea) draftArea.value = buildDraft(card, spec);
+      if(draftArea) draftArea.value = checklistsText([card]);
       toast(input.value ? "Deadline worked out — reminder date updated" : "Date cleared");
     });
     row.appendChild(lab); row.appendChild(input); row.appendChild(dateNote);
@@ -3152,7 +3168,7 @@ function buildStarterPanel(card){
   if(card.steps.length){
     var stepsLabel = document.createElement("p");
     stepsLabel.className = "start-label";
-    stepsLabel.textContent = "Steps — " + done.length + " of " + card.steps.length + " done";
+    stepsLabel.textContent = "Checklist steps — tick each one as you do it (" + done.length + " of " + card.steps.length + " done)";
     panel.appendChild(stepsLabel);
     var bar = document.createElement("div");
     bar.className = "start-progress";
@@ -3189,30 +3205,37 @@ function buildStarterPanel(card){
 
   var draftLabel = document.createElement("p");
   draftLabel.className = "start-label";
-  draftLabel.textContent = "Your prep sheet / draft — copy, then fill the [placeholders]";
+  draftLabel.textContent = "Your checklist to take away";
   panel.appendChild(draftLabel);
+  var takeAway = document.createElement("p");
+  takeAway.className = "start-note";
+  takeAway.style.marginTop = "0";
+  takeAway.textContent = "Copy and Download give you this same text — documents to gather, " +
+    "steps with your ticks, any wording to adapt, and the official link. Fill the " +
+    "[placeholders] in your copy, not here.";
+  panel.appendChild(takeAway);
   draftArea = document.createElement("textarea");
   draftArea.className = "draft-box";
   draftArea.readOnly = true;
-  draftArea.value = buildDraft(card, spec);
-  draftArea.setAttribute("aria-label", "Prep sheet and draft for: " + card.title);
+  draftArea.value = checklistsText([card]);
+  draftArea.setAttribute("aria-label", "Before you start checklist for: " + card.title);
   panel.appendChild(draftArea);
 
   var buttons = document.createElement("div");
   buttons.className = "start-buttons";
   var copyBtn = document.createElement("button");
   copyBtn.type = "button"; copyBtn.className = "mini-btn";
-  copyBtn.textContent = "Copy prep sheet / draft";
+  copyBtn.textContent = "Copy checklist";
   copyBtn.addEventListener("click", function(){
-    copyText(draftArea.value, "Prep sheet copied — fill the [placeholders] before sending");
+    copyText(draftArea.value, "Checklist copied — fill the [placeholders] in your copy");
   });
   buttons.appendChild(copyBtn);
   var dlBtn = document.createElement("button");
   dlBtn.type = "button"; dlBtn.className = "mini-btn";
-  dlBtn.textContent = "Download starter pack";
+  dlBtn.textContent = "Download checklist";
   dlBtn.addEventListener("click", function(){
-    downloadText("roots-and-rules-action-" + card.key + ".txt", starterPackText([card]));
-    toast("Starter pack downloaded");
+    downloadText("roots-and-rules-before-you-start-" + card.key + ".txt", draftArea.value);
+    toast("Checklist downloaded");
   });
   buttons.appendChild(dlBtn);
   var calBtn = document.createElement("button");
@@ -3222,7 +3245,7 @@ function buildStarterPanel(card){
     downloadCalendar("roots-and-rules-reminder-" + card.key + ".ics", [{
       title: "Roots & Rules: " + card.title,
       description: (card.needed ? "Needed from you: " + card.needed + "\n" : "") +
-        "Open Roots & Rules and press Start this on the card to continue.",
+        "Open Roots & Rules and press Before you start on the card to continue.",
       start: reminderDate(card, spec)
     }]);
     toast("Calendar reminder downloaded — open it to add it");
@@ -3241,27 +3264,26 @@ function buildStarterPanel(card){
 
   var note = document.createElement("p");
   note.className = "start-note";
-  note.textContent = "This page prepares everything up to the official door — it doesn't log in, " +
+  note.textContent = "The checklist gets you ready up to the official door — this page doesn't log in, " +
     "submit, pay or send anything. Enter ID numbers, passwords and OTPs only on the official site. " +
-    "Step progress lasts for this visit — download your summary before " +
-    "closing the tab to keep a record.";
+    "Ticks last for this visit only, so copy or download the checklist before closing the tab to keep them.";
   panel.appendChild(note);
   return panel;
 }
 function syncFeedToolbar(feed){
   var actionable = feed.cards.filter(hasRelevantStarter);
   document.getElementById("feedToolbar").hidden = !actionable.length && !feed.watch.length;
-  document.getElementById("starterPackBtn").hidden = !actionable.length;
+  document.getElementById("downloadChecklistsBtn").hidden = !actionable.length;
   document.getElementById("watchCalendarBtn").hidden = !feed.watch.length;
   document.getElementById("feedToolbarText").hidden = !actionable.length;
 }
-document.getElementById("starterPackBtn").addEventListener("click", function(){
+document.getElementById("downloadChecklistsBtn").addEventListener("click", function(){
   if(!lastFeed) return;
   var nowCards = lastFeed.cards.filter(function(c){ return c.priority === "now" && hasRelevantStarter(c); });
   var cards = nowCards.length ? nowCards : lastFeed.cards.filter(hasRelevantStarter);
-  if(!cards.length){ toast("Nothing to pack yet — answer a question first"); return; }
-  downloadText("roots-and-rules-action-starter-pack.txt", starterPackText(cards));
-  toast("Starter pack downloaded for " + cards.length + " action(s)");
+  if(!cards.length){ toast("No checklists yet — answer a question first"); return; }
+  downloadText("roots-and-rules-before-you-start-checklists.txt", checklistsText(cards));
+  toast("Downloaded " + cards.length + " checklist(s) in one file");
 });
 document.getElementById("watchCalendarBtn").addEventListener("click", function(){
   if(!lastFeed || !lastFeed.watch.length){ toast("Answer a question first so there's a watchlist"); return; }
