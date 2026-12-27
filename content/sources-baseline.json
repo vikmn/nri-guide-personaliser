@@ -1,0 +1,67 @@
+{
+  "oci-faqs": {
+    "sha256": "2d4582cd75a4f368803a81906253ec8675df4ef84161bd9d604508ccbeec62ff",
+    "chars": 7621,
+    "checked": "2026-12-27"
+  },
+  "e-oci-faqs": {
+    "sha256": "d1a4849e07c54273496843ec05e18f57c3d34751315588df1cca38d8470e14bd",
+    "chars": 7481,
+    "checked": "2026-12-27"
+  },
+  "oci-embassy": {
+    "sha256": "9ddf8096e4b50c8bd9047ab7eb440951dc47bc162deedd259df51c7fb8547671",
+    "chars": 7953,
+    "checked": "2026-12-27"
+  },
+  "cgibirmingham-circulars": {
+    "sha256": "6243184eab6433247714967595fa19a00c6176a1f2f4c3a1205918815160608e",
+    "chars": 8654,
+    "checked": "2026-12-27"
+  },
+  "evisa": {
+    "sha256": "4e14621f0b100f99000aefa2d45e28815117badce16886bb1a3fa1728b05cbd9",
+    "chars": 50650,
+    "checked": "2026-12-27"
+  },
+  "it-forms": {
+    "sha256": "14b0bf28849a36ad11a88b31c3b60d6cf8c3e7e0af4381d59aff06c464c7f975",
+    "chars": 21892,
+    "checked": "2026-12-27"
+  },
+  "it-link-aadhaar": {
+    "sha256": "2ce6959eeb90d442910c0284332b10df1744dd724dcb9842a2becf2c703f73f8",
+    "chars": 9086,
+    "checked": "2026-12-27"
+  },
+  "uidai-docs": {
+    "sha256": "2aa87e000a127116e7b167ea9f3ec9cd469e047d2065cf5540911cdf8a59beea",
+    "chars": 68,
+    "checked": "2026-12-27"
+  },
+  "govuk-ukvi": {
+    "sha256": "c50431072ffdf637548786961f7279f45770d62768b43295e60b3c04b91ea808",
+    "chars": 4273,
+    "checked": "2026-12-27"
+  },
+  "hmrc-fig": {
+    "sha256": "d642731af0bbc77ef9434870320cda020c2d236c711ea47ee20d2f5f48df773a",
+    "chars": 17476,
+    "checked": "2026-12-27"
+  },
+  "hmrc-iht": {
+    "sha256": "41c8fa3a3ecad4409ec83914e9ebc630d176a0af68727123ccbd59fc6bc96d62",
+    "chars": 7216,
+    "checked": "2026-12-27"
+  },
+  "amfi-nomination": {
+    "sha256": "e59aac00df2f1680dfce784de8c8dd27184d2f037f9fe1851b85fa75b1ea47a1",
+    "chars": 8479,
+    "checked": "2026-12-27"
+  },
+  "irs-fbar": {
+    "sha256": "0f48ea7cd948d9b6d0cb8b7a073abce9855ef48b430bdd37c7d9cd0d9e7bd564",
+    "chars": 7888,
+    "checked": "2026-12-27"
+  }
+}
