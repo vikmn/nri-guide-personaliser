@@ -8,29 +8,33 @@ BASE = "https://nri.thepracticeroom.blog"
 CHECKED = "25 December 2026"
 
 CSS = """
-:root{--petrol:#004d60;--deep:#06222b;--amber:#e89d3d;--cream:#fff6e6;--paper:#fffdf7;--ink:#16333d;--muted:#4c6470;--line:#e8dcc3}
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream);line-height:1.65}
+:root{--petrol:#004d60;--deep:#06222b;--amber:#e89d3d;--cream:#fff6e6;--paper:#fffdf7;--ink:#16333d;--muted:#4c6470;--line:#e8dcc3;--bg:var(--cream);--surface:var(--paper);--heading:var(--deep);--accent:var(--petrol);--callout:var(--cream)}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg);line-height:1.65}
 header{background:var(--petrol);color:#fff;padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:bold}
 header .tag{display:block;font-size:.85rem;font-weight:normal;opacity:.85}
-main{max-width:760px;margin:0 auto;padding:28px 20px 48px;background:var(--paper)}
-h1{font-size:2rem;line-height:1.2;margin:.2em 0 .4em;color:var(--deep)}
-h2{font-size:1.3rem;margin:1.6em 0 .4em;color:var(--petrol);border-bottom:2px solid var(--amber);padding-bottom:.2em}
+main{max-width:760px;margin:0 auto;padding:28px 20px 48px;background:var(--surface)}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0 .4em;color:var(--heading)}
+h2{font-size:1.3rem;margin:1.6em 0 .4em;color:var(--accent);border-bottom:2px solid var(--amber);padding-bottom:.2em}
 a{color:var(--petrol)}li{margin:.35em 0}
 .lede{font-size:1.12rem}.crumbs{font-size:.9rem;color:var(--muted)}
-.callout{background:var(--cream);border-left:4px solid var(--amber);padding:14px 18px;margin:20px 0}
+.callout{background:var(--callout);border-left:4px solid var(--amber);padding:14px 18px;margin:20px 0}
 .cta{display:inline-block;background:var(--petrol);color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold;margin:8px 0}
 .small{font-size:.9rem;color:var(--muted)}footer{max-width:760px;margin:0 auto;padding:20px;font-size:.9rem;color:var(--muted)}
-table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--cream)}
-@media (prefers-color-scheme:dark){body{background:var(--deep);color:#e8f0f2}main{background:#07303c}h1{color:#fff}h2{color:var(--amber)}a{color:#9fd8e8}.callout{background:#0a3d4d}th{background:#0a3d4d}th,td{border-color:#14505f}.small,footer,.crumbs{color:#b7cdd4}.cta{background:var(--amber);color:var(--deep)}}
+table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--callout)}
+nav{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;font-size:.95rem}nav a{font-weight:normal}
+.theme-switch{margin-left:auto;display:inline-flex;gap:2px}.theme-switch button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px}
+.theme-switch button[aria-pressed="true"]{background:var(--amber);color:var(--deep);font-weight:bold}
+.search{position:relative;margin-top:12px;max-width:520px}.search label{font-size:.9rem}.search input{width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.search-results{position:absolute;z-index:5;left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px}.search-results a{display:block;padding:8px;color:var(--ink);text-decoration:none}.search-results a:hover{background:var(--callout)}
+.checklist{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--callout)}.checklist label{display:block;margin:.55em 0;cursor:pointer}.checklist input{width:1.1em;height:1.1em;vertical-align:-.15em}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.status{font-size:.9rem;color:var(--muted)}
+@media(max-width:640px){header{padding:12px 14px}main{padding:22px 16px 40px}h1{font-size:1.65rem}.theme-switch{margin-left:0}nav{gap:8px 10px}}
+:root[data-theme="dark"]{--bg:var(--deep);--surface:#07303c;--ink:#e8f0f2;--heading:#fff;--accent:var(--amber);--callout:#0a3d4d;--muted:#b7cdd4;--line:#14505f}
+:root[data-theme="dark"] a{color:#9fd8e8}:root[data-theme="dark"] .cta{background:var(--amber);color:var(--deep)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--deep);--surface:#07303c;--ink:#e8f0f2;--heading:#fff;--accent:var(--amber);--callout:#0a3d4d;--muted:#b7cdd4;--line:#14505f}:root:not([data-theme="light"]) a{color:#9fd8e8}:root:not([data-theme="light"]) .cta{background:var(--amber);color:var(--deep)}}
 """
 
-DISCLAIMER = f"""<div class="callout"><strong>A guide, not advice.</strong> Roots &amp; Rules is a
-plain-language guide drawn from publicly available information. It shows general information that
-may be relevant and what to check — it is not tax, legal or financial advice about your own
-circumstances, and a guide cannot know your full situation. Rules were last checked against
-official sources on {CHECKED}, but they can change between checks, so confirm the official source
-named below before acting. For income and double-tax-treaty questions in particular, consult a
-qualified chartered accountant (CA) or other qualified adviser on your own facts.</div>"""
+DISCLAIMER = """<div class="callout"><strong>A guide, not advice.</strong> General information from publicly available sources — check the official source below before acting, and consult a qualified CA on income or double-tax-treaty questions.</div>"""
 
 # slug, title, description, lede, body_html, sources[(label,url,note)], related[slugs]
 PAGES = []
@@ -63,7 +67,7 @@ restricted while a passport update is processing — carry the OCI card, your cu
 the update acknowledgement.</li>
 <li><strong>Once approved, download the updated e-OCI</strong> from the portal. New and corrected
 records are issued as e-OCI (physical booklet printing was discontinued in July 2026; existing
-booklets remain valid, per the sources checked).</li>
+booklets remain valid).</li>
 <li><strong>Then finish the downstream records.</strong> Updating OCI fixes exactly one record.
 Your old passport number may also sit in your PAN record, bank/broker/fund KYC, residence-status
 records and bookings — each institution updates separately, and a stale number can stall re-KYC
@@ -77,10 +81,6 @@ If your OCI came through the spouse route, check whether your mission asks for e
 marriage is still subsisting with the update. A lost, stolen or damaged passport is a different
 route again: report it to the issuing authority first, then run the same update cascade once the
 replacement arrives.</p>
-<h2>What to gather before you start</h2>
-<ul><li>New passport photo page scan</li><li>A recent passport-style photograph</li>
-<li>The certificate behind any detail change (marriage/divorce certificate, name-change proof,
-birth-record correction), where that applies</li></ul>
 """,
  sources=[("OCI Services — Miscellaneous Services FAQs","https://ociservices.gov.in/onlineOCI/miscFAQs","passport updates, fees, waiver"),
           ("OCI Services — e-OCI FAQs","https://ociservices.gov.in/onlineOCI/eOCICardFAQs",""),
@@ -110,7 +110,7 @@ inoperative. Type your PAN only on the official page itself.</li>
 Non-Resident.</li>
 <li><strong>Address on the PAN record:</strong> PAN correction (Form CR-01 via Protean/UTIITSL),
 giving a foreign address for communication, your passport number (generally mandatory for NRIs)
-and overseas address proof. In the sources checked, e-PAN only was roughly ₹66–72, and a
+and overseas address proof. e-PAN only was roughly ₹66–72, and a
 physical card sent abroad roughly ₹1,011–1,017 — check current fees before applying.</li>
 <li><strong>Then update KYC separately</strong> with each bank, broker and fund house; the PAN
 fix does not flow through to them.</li>
@@ -126,12 +126,9 @@ which rule they say applies to your status.</p>
 <h2>No PAN yet?</h2>
 <p>You may need a PAN for much of financial life in India — property, demat, mutual funds, and
 any inheritance you later sell. Applying in the non-resident category from the start, with your
-foreign address, generally avoids the correction above. In the sources checked, the forms were
+foreign address, generally avoids the correction above. The forms were
 Form 95 (foreign citizens, including OCI holders) or Form 93 (Indian citizens) via
 Protean/UTIITSL — check the current form numbers on the Income Tax Department site.</p>
-<h2>What to gather before you start</h2>
-<ul><li>Passport and overseas address proof</li><li>Your e-filing login (or PAN and date of
-birth to register)</li><li>A list of banks/brokers whose KYC also needs updating</li></ul>
 """,
  sources=[("Income Tax Department — how to use My e-Filing Profile","https://www.incometax.gov.in/iec/foportal/help/how-to-use-my-e-filing-profile","residential status on record"),
           ("Income Tax Department — Verify PAN Status","https://eportal.incometax.gov.in/iec/foservices/#/pre-login/verifyYourPAN","operative / inoperative"),
@@ -176,13 +173,10 @@ to bank/FEMA checks, while NRO money — including inheritance proceeds — is g
 may need Forms 145/146 plus evidence about tax paid or payable. Inherited assets have their own
 documentation trail, so it may be worth building it before you need it, and keeping
 source-of-funds evidence for anything you may move later.</p>
-<h2>What to gather before you start</h2>
-<ul><li>Statements for each account, and where each credit comes from</li>
-<li>TDS certificates and bank interest certificates, if Indian income is involved</li></ul>
 """,
  sources=[("Income Tax Department — income-tax forms","https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms","current form numbers")],
  related=["pan-shows-resident","inheriting-in-india-from-uk","first-oci"],
- extra_sources_note="Also checked against RBI Master Directions (FEMA accounts and repatriation), named in the guide."))
+ extra_sources_note="RBI Master Directions (FEMA accounts and repatriation) also apply."))
 
 PAGES.append(dict(
  slug="inheriting-in-india-from-uk",
@@ -191,8 +185,7 @@ PAGES.append(dict(
  lede="Inheritance in India generally runs on paperwork, not tax: nominations, wills and clean titles decide how smoothly assets transmit to heirs — and the UK side has its own reporting to check.",
  body="""
 <h2>The short version</h2>
-<p>India does not currently have a separate inheritance or estate tax in the sources checked for
-this guide, but other taxes, reporting and paperwork may still apply. Capital gains tax may arise
+<p>India does not currently have a separate inheritance or estate tax, but other taxes, reporting and paperwork may still apply. Capital gains tax may arise
 later if you sell; how the original owner's purchase date and cost are treated needs checking for
 that asset and year. On the UK side, inheritance-tax exposure now generally turns on long-term
 UK residence (10 of the last 20 years) rather than domicile — check how that applies to your
@@ -241,7 +234,7 @@ discuss with a solicitor in both countries.</p>
           ("HMRC — foreign income and gains (FIG) regime helpsheet","https://www.gov.uk/government/publications/foreign-income-and-gains-fig-regime-self-assessment-helpsheet-hs266/hs266-foreign-income-and-gains-fig-regime-2026",""),
           ("Income Tax Department — income-tax forms","https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms","current form numbers")],
  related=["nre-vs-nro","pan-shows-resident","minor-child-oci"],
- extra_sources_note="Succession, probate and transmission procedures are generally state-court / bank / depository matters; repatriation was also checked against RBI Master Directions (FEMA)."))
+ extra_sources_note="Succession, probate and transmission are generally state-court, bank or depository matters; RBI Master Directions (FEMA) cover repatriation."))
 
 PAGES.append(dict(
  slug="first-oci",
@@ -287,13 +280,8 @@ provider — the OCI record needs to end up linked to the passport you will trav
 new status.</li>
 </ol>
 <p>Old PIO card? PIO cards stopped being valid for entry to or exit from India after
-31 December 2025 and conversion has ended, per the sources checked — the route now is a fresh
+31 December 2025 and conversion has ended — the route now is a fresh
 OCI application, with the PIO card as supporting evidence of origin.</p>
-<h2>What to gather before you start</h2>
-<ul><li>Current passport and address proof</li>
-<li>Proof of Indian origin — old Indian passport(s) in the family, or other official origin/birth
-records your mission accepts</li>
-<li>Spouse route: registered marriage certificate and your spouse's passport/OCI card</li></ul>
 """,
  sources=[("Embassy of India — OCI eligibility and services","https://indianembassyusa.gov.in/consular-services/oci",""),
           ("OCI Services portal","https://ociservices.gov.in/onlineOCI/","fresh registration"),
@@ -357,6 +345,70 @@ the nomination.</li>
 
 BY_SLUG = {p["slug"]: p for p in PAGES}
 
+TOPIC = {"oci-update-new-passport":"topic-passport","pan-shows-resident":"topic-pan",
+ "nre-vs-nro":"topic-nre-nro","inheriting-in-india-from-uk":"topic-inheritance",
+ "first-oci":"topic-first-oci","minor-child-oci":"topic-minor-oci"}
+CHECKLISTS = {
+ "oci-update-new-passport":["New passport photo page scan","Recent passport-style photograph","Certificate for any detail change, if that applies","Old passport kept as the proof chain","List of PAN, bank, broker and booking records quoting the old number"],
+ "pan-shows-resident":["Passport and overseas address proof","E-filing login, or PAN and date of birth to register","Check whether the PAN is operative on the official portal","List of banks and brokers whose KYC also needs updating"],
+ "nre-vs-nro":["Statements for each account","Where each credit comes from (foreign earnings or Indian income)","TDS and bank interest certificates, if Indian income is involved","Confirm repatriation paperwork with the bank before transferring"],
+ "inheriting-in-india-from-uk":["Wills and where they are kept","Nominations on accounts, demat, funds, insurance and property records","Parents' property documents and purchase deeds","Your PAN, OCI and KYC in order","Valuation and cost records for anything you may sell"],
+ "first-oci":["Current passport and address proof","Proof of Indian origin for your route","Spouse route: registered marriage certificate and spouse passport/OCI","Check your mission's current document list and fees"],
+ "minor-child-oci":["Child's birth certificate naming both parents","Child's passport and a recent photograph","Both parents' passports and OCI/citizenship proof","Consent paperwork your mission requires","Diary note for the child's passport expiry"],
+}
+RELATED_WHY = {
+ "oci-update-new-passport":{"first-oci":"New to OCI altogether? Start with eligibility.","minor-child-oci":"Updating a child's OCI after their passport renewal.","pan-shows-resident":"Your passport changed — check the PAN record too."},
+ "pan-shows-resident":{"nre-vs-nro":"Once records are right, which account for which money.","inheriting-in-india-from-uk":"A clean PAN helps if you may inherit.","oci-update-new-passport":"New passport as well? Update OCI in the same pass."},
+ "nre-vs-nro":{"pan-shows-resident":"Fix the PAN record before accounts stall.","inheriting-in-india-from-uk":"Moving inherited money out of India.","first-oci":"No OCI yet? Eligibility first."},
+ "inheriting-in-india-from-uk":{"nre-vs-nro":"Which account inherited money sits in.","pan-shows-resident":"Heirs with messy PAN records can stall transmission.","minor-child-oci":"If children may inherit or hold assets."},
+ "first-oci":{"oci-update-new-passport":"After grant: every future passport renewal.","minor-child-oci":"Applying for your child as well.","nre-vs-nro":"Accounts and money once OCI is sorted."},
+ "minor-child-oci":{"first-oci":"Your own first OCI, if you do not have one.","oci-update-new-passport":"The update steps at each child passport renewal.","inheriting-in-india-from-uk":"If your child may inherit Indian assets."},
+}
+SEARCH_ITEMS = [(p["title"], f"{BASE}/guides/{p['slug']}/") for p in PAGES] + [
+ ("My guide — what may apply to you", f"{BASE}/#myGuide"),
+ ("PAN check", f"{BASE}/#panChecker"),
+ ("Can I invest or buy?", f"{BASE}/#eligibilityPanel"),
+ ("Feedback", f"{BASE}/#feedbackPanel"),
+]
+def header_html():
+    items = "".join(f'<a href="{u}" data-search="{html.escape(t.lower())}">{html.escape(t)}</a>' for t,u in SEARCH_ITEMS)
+    return f"""<header><a href="{BASE}/">Roots &amp; Rules<span class="tag">OCI, PAN, tax &amp; inheritance guide for NRIs — a guide, not advice</span></a>
+<nav aria-label="Main"><a href="{BASE}/">Home</a><a href="{BASE}/#myGuide">My guide</a><a href="{BASE}/guides/">Guides</a><a href="{BASE}/#panChecker">PAN check</a><a href="{BASE}/#eligibilityPanel">Can I…?</a><a href="{BASE}/#feedbackPanel">Feedback</a>
+<span class="theme-switch" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="system" aria-pressed="true">System</button><button type="button" data-theme-choice="light" aria-pressed="false">Light</button><button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button></span></nav>
+<div class="search"><label for="guideSearch">Search guides</label><input id="guideSearch" type="search" placeholder="OCI, PAN, inheritance…" autocomplete="off"><div class="search-results" id="searchResults" hidden>{items}</div></div></header>"""
+def footer_js(title=""):
+    return """<script>
+(function(){
+ var root=document.documentElement;
+ document.querySelectorAll("[data-theme-choice]").forEach(function(b){b.addEventListener("click",function(){
+  root.dataset.theme=b.dataset.themeChoice;
+  document.querySelectorAll("[data-theme-choice]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});});});
+ var input=document.getElementById("guideSearch"),box=document.getElementById("searchResults");
+ if(input){input.addEventListener("input",function(){var q=input.value.trim().toLowerCase();var any=false;
+  box.querySelectorAll("a").forEach(function(a){var show=q.length>1&&a.dataset.search.indexOf(q)>-1;a.hidden=!show;if(show)any=true;});
+  box.hidden=!any;});}
+ var boxes=[].slice.call(document.querySelectorAll(".checklist input[type=checkbox]"));
+ var status=document.getElementById("checklistStatus");
+ function ticks(){return boxes.map(function(b){return b.checked?"1":"0";}).join("");}
+ function restore(){var m=location.hash.match(/checklist=([01]+)/);if(!m)return;
+  boxes.forEach(function(b,i){b.checked=m[1][i]==="1";});}
+ restore();
+ function text(){var lines=[document.title,"Before you start",""];
+  boxes.forEach(function(b){lines.push((b.checked?"[x] ":"[ ] ")+b.parentNode.textContent.trim());});
+  lines.push("",location.origin+location.pathname);return lines.join("\\n");}
+ function note(msg){if(status)status.textContent=msg;}
+ function copy(t,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){note(msg);},function(){note("Copy failed — select and copy manually.");});}else note("Copy unavailable in this browser.");}
+ var c=document.getElementById("copyChecklist");if(c)c.addEventListener("click",function(){copy(text(),"Checklist copied.");});
+ var d=document.getElementById("downloadChecklist");if(d)d.addEventListener("click",function(){
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text()],{type:"text/plain"}));
+  a.download="before-you-start.txt";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},500);note("Checklist downloaded.");});
+ var sh=document.getElementById("shareChecklist");if(sh)sh.addEventListener("click",function(){
+  var url=location.origin+location.pathname+"#before-you-start&checklist="+ticks();
+  if(navigator.share){navigator.share({title:document.title,url:url}).catch(function(){});}
+  else copy(url,"Share link copied — it carries only your ticks.");});
+})();
+</script>"""
+
 def page_html(p):
     url = f"{BASE}/guides/{p['slug']}/"
     title = html.escape(p["title"]); desc = html.escape(p["desc"])
@@ -364,13 +416,14 @@ def page_html(p):
         f'<li><a href="{u}" target="_blank" rel="noopener noreferrer">{html.escape(l)}</a>'
         + (f" ({html.escape(n)})" if n else "") + "</li>" for l,u,n in p["sources"])
     extra = f'<p class="small">{html.escape(p["extra_sources_note"])}</p>' if p.get("extra_sources_note") else ""
-    rel = "".join(f'<li><a href="../{s}/">{html.escape(BY_SLUG[s]["title"])}</a></li>' for s in p["related"])
+    rel = "".join(f'<li><a href="../{r}/">{html.escape(BY_SLUG[r]["title"])}</a><br><span class="small">{html.escape(RELATED_WHY[p["slug"]].get(r,""))}</span></li>' for r in p["related"])
+    checks = "".join(f'<label><input type="checkbox"> {html.escape(c)}</label>' for c in CHECKLISTS[p["slug"]])
     ld = json.dumps({"@context":"https://schema.org","@type":"Article","headline":p["title"],
         "description":p["desc"],"inLanguage":"en-GB","dateModified":"2026-12-27",
         "mainEntityOfPage":url,"author":{"@type":"Organization","name":"Roots & Rules"},
         "publisher":{"@type":"Organization","name":"Roots & Rules"}}, ensure_ascii=False)
     return f"""<!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="system">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -391,29 +444,31 @@ def page_html(p):
 <style>{CSS}</style>
 </head>
 <body>
-<header><a href="{BASE}/">Roots &amp; Rules<span class="tag">OCI, PAN, tax &amp; inheritance guide for NRIs — a guide, not advice</span></a></header>
+{header_html()}
 <main>
 <p class="crumbs"><a href="{BASE}/">Home</a> › <a href="../">Guides</a> › {title}</p>
 <h1>{title}</h1>
 <p class="lede">{html.escape(p["lede"])}</p>
 {DISCLAIMER}
 {p["body"]}
+<h2 id="before-you-start">Before you start</h2>
+<div class="checklist">{checks}
+<div class="actions"><button class="btn" type="button" id="copyChecklist">Copy checklist</button><button class="btn" type="button" id="downloadChecklist">Download</button><button class="btn" type="button" id="shareChecklist">Share link</button></div>
+<p class="status" id="checklistStatus" aria-live="polite"></p></div>
 <h2>See what may apply to you</h2>
-<p>This page is general information. The Roots &amp; Rules guide asks a few questions (no names,
-no sign-in, answers stay in your tab) and shows the general information relevant to your answers,
-with a “Before you start” checklist you can copy, download or share as a link.</p>
-<p><a class="cta" href="{BASE}/">Build my guide →</a></p>
+<p>Answer a few questions (no names, no sign-in) and see the general information relevant to you.</p>
+<p><a class="cta" href="{BASE}/#{TOPIC[p['slug']]}">Build my guide →</a></p>
+<p class="small">Spotted an error or something missing? <a href="{BASE}/#feedbackPanel">Give feedback on this guide</a>.</p>
 <h2>Official sources to check</h2>
 <ul>{src_items}</ul>{extra}
-<p class="small">Rules last checked against official sources on {CHECKED}; next monthly check
-due 1 January 2027. Anything that could not be verified is left out or written as a check-first
-prompt naming where to confirm it.</p>
+<p class="small">Rules checked {CHECKED}.</p>
 <h2>Related guides</h2>
 <ul>{rel}</ul>
 </main>
 <footer>Roots &amp; Rules — plain-language guide to OCI, PAN, tax and inheritance in India, drawn
 from publicly available information. General information only — not tax, legal or financial
-advice. <a href="{BASE}/">Open the guide</a> · <a href="../">All guides</a></footer>
+advice. <a href="{BASE}/">Open the guide</a> · <a href="../">All guides</a> · <a href="{BASE}/#feedbackPanel">Feedback</a></footer>
+{footer_js()}
 </body>
 </html>
 """
@@ -423,7 +478,7 @@ def hub_html():
     desc = "Plain-language Roots & Rules guides: OCI update after a new passport, PAN residential status, NRE vs NRO, inheriting in India from the UK, first OCI, and OCI for a minor child. General information, not advice."
     items = "".join(f'<li><a href="{p["slug"]}/">{html.escape(p["title"])}</a><br><span class="small">{html.escape(p["lede"])}</span></li>' for p in PAGES)
     return f"""<!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="system">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -443,20 +498,21 @@ def hub_html():
 <style>{CSS}</style>
 </head>
 <body>
-<header><a href="{BASE}/">Roots &amp; Rules<span class="tag">OCI, PAN, tax &amp; inheritance guide for NRIs — a guide, not advice</span></a></header>
+{header_html()}
 <main>
 <p class="crumbs"><a href="{BASE}/">Home</a> › Guides</p>
 <h1>NRI and OCI rules, in plain language</h1>
 <p class="lede">Short guides to the questions that come up most — each one drawn from publicly
-available information, checked against official sources, and linked into the full guide where you
+available information, linked into the full guide where you
 can see what may apply to your answers.</p>
 {DISCLAIMER}
 <ul>{items}</ul>
-<p><a class="cta" href="{BASE}/">Build my guide →</a></p>
-<p class="small">Rules last checked against official sources on {CHECKED}.</p>
+<p><a class="cta" href="{BASE}/#myGuide">Build my guide →</a></p>
+<p class="small">Rules checked {CHECKED}. <a href="{BASE}/#feedbackPanel">Give feedback</a></p>
 </main>
 <footer>Roots &amp; Rules — general information only, not tax, legal or financial advice.
-<a href="{BASE}/">Open the guide</a></footer>
+<a href="{BASE}/">Open the guide</a> · <a href="{BASE}/#feedbackPanel">Feedback</a></footer>
+{footer_js()}
 </body>
 </html>
 """
