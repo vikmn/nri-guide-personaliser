@@ -4,7 +4,9 @@ First six pages transcribed/condensed from content/cards/*.js (checked 25 Dec 20
 UK return/pension/property/FIG pages and the OCI/NRO-TDS/residency calculators
 checked against GOV.UK/HMRC/Income Tax Department/OCI Services pages on 27 Dec 2026;
 deadline-calendar and portfolio-snapshot tools added 28 Dec 2026 (user inputs only,
-official links for every rule stated). No unverified claims. Run once; output committed as static HTML under guides/."""
+official links for every rule stated); ancestry-records page added 28 Dec 2026,
+checked against CRS/ORGI, National Archives of India, British Library, FIBIS and
+FamilySearch pages (routing only — no record searching). No unverified claims. Run once; output committed as static HTML under guides/."""
 import html, json, pathlib
 ROOT = pathlib.Path.home()/"workspace/nri-app-deploy"
 BASE = "https://nri.thepracticeroom.blog"
@@ -642,6 +644,77 @@ For income and double-taxation questions, consult a qualified CA.</p>
    extra_sources_note="",
    related=["nre-vs-nro","uk-pension-isa-moving-to-india","inheriting-in-india-from-uk"]))
 
+PAGES.append(dict(slug="ancestry-records-india", checked=CHECKED_TOOLS,
+   title="Finding old family records in India: where to look",
+   desc="Old Indian birth, death, baptism and marriage records — civil registration and municipal registrars, church and community registers, state and national archives, and the India Office Records. Routing only; general information, not advice.",
+   lede="There is no single searchable register of old Indian births and deaths. Where a record may sit depends on the era, the place, and the community that kept the register. This page routes you to those places — it does not search records for you, and it never asks for names.",
+   body="""
+<h2>Start with what is certain, and work backwards</h2>
+<p>Begin with the most recent event you can document — a passport, a certificate, a dated
+photograph — and step back one generation at a time. Each record you find supplies the names,
+place and approximate dates for the search before it. Keep your own research log (names stay in
+your log, not on this site): what you searched, what you found, and how sure you are. Expect
+variant spellings and old place names — registers were written by hand, in several languages
+and scripts — and record negative searches so you do not repeat them.</p>
+<h2>Recent records: Civil Registration System and state portals</h2>
+<p>For recent births and deaths, registration is generally through the Civil Registration System
+(CRS), the national system run by the Registrar General of India, or the state/municipal system
+for the place of the event; some states run their own portals, and some municipalities have put
+certificates into DigiLocker. Downloads generally need the registration details, and access
+rules vary — follow the official portal for your state, and beware lookalike sites: official
+portals are on gov.in domains.</p>
+<h2>1947–2014: the registrar for the place of the event</h2>
+<p>Births and deaths are registered where the event happened — under the Registration of Births
+and Deaths Act 1969 (in force from 1970) and the arrangements before it. For these decades the
+record, if it was made and survives, generally sits with the local registrar, municipality or
+panchayat for that place, or in the state system above them. Digitisation varies a lot by state
+and city: some municipalities offer older certificates online, many do not, and manual registers
+may need a written application to the registrar for a search or extract. Identify the town and
+district as they were then — boundaries and names have changed.</p>
+<h2>Before 1947: India Office, church and archive records</h2>
+<p>For the British India period, the best-known route is the India Office Records at the British
+Library in London, including ecclesiastical returns of baptisms, marriages and burials, with
+indexes through the Families in British India Society (FIBIS) and selected FamilySearch
+collections such as India births and baptisms (1786–1947) and deaths and burials (1719–1948).
+Mind the bias: those church returns relate almost entirely to European, Eurasian and Christian
+families, so absence there proves nothing for most Indian families. Princely states, and places
+now in Pakistan, Bangladesh or Burma, kept their own records, and state archives in India and
+the National Archives of India (whose digitised holdings are on its Abhilekh Patal portal) hold
+much that was never sent to London.</p>
+<h2>Faith and community records</h2>
+<p>Church registers — parish and diocese — are often the richest surviving source for Christian
+families, and FamilySearch holds selected India church collections, including Catholic records.
+For most Hindu, Muslim, Sikh, Jain, Buddhist, Parsi, Jewish and other families there is no
+central historical register: what may exist is local — temple, mosque, gurdwara or community
+records, pilgrimage registers kept by priest families at places such as Haridwar (some indexed
+on FamilySearch), and community marriage/death records — alongside civil registration, land,
+school, service and newspaper clues. Survival varies enormously by place, so ask what the local
+archive, municipality and community institutions actually hold before paying for searches.</p>
+<h2>Starting with very little</h2>
+<p>Archives reward a place and an approximate date. Without them, the cheapest progress is
+usually family first: elders' memories (record them, with permission), old passports, letters and
+photographs with writing on the back, and arrival or naturalisation records in the country the
+family moved to, which may name the birthplace. Pin down one place and one decade, then use the
+era routes above.</p>
+<h2>Using a record as proof</h2>
+<p>If a record must prove descent — for an OCI application, inheritance, or a legal heir
+process — an index entry may not be enough. Check what the accepting authority requires (a
+certified copy or extract from the holder of the original register, legalisation, a chain of
+records linking each generation) before ordering copies. An index is a clue, not proof: verify
+against the original entry where you can. For inheritance proof, a qualified lawyer in India
+can confirm what will be accepted.</p>
+""",
+   sources=[("Civil Registration System (Registrar General of India) — birth/death registration portal","https://dc.crsorgi.gov.in/","recent registrations; some states run their own portals"),
+            ("Office of the Registrar General — vital statistics / civil registration","https://censusindia.mha.gov.in/census.website/en/node/180","how CRS registration works"),
+            ("National Archives of India — Abhilekh Patal portal","https://www.abhilekh-patal.in/","digitised archival holdings"),
+            ("National Archives of India — reprographic services","https://nationalarchives.nic.in/en/research-and-references/reprographic-services-and-digital-photography","copies of archival records"),
+            ("British Library — archives and manuscripts catalogue (India Office Records)","https://searcharchives.bl.uk/?per_page=100&q=India+Office+Records&search_field=all_fields&sort=date-desc","catalogue references before a visit or copy order"),
+            ("FIBIS — birth, marriage and death records guide","https://wiki.fibis.org/w/Birth,_marriage_and_death_records","Families in British India Society indexes and routes"),
+            ("FamilySearch — India, Births and Baptisms, 1786–1947","https://www.familysearch.org/en/search/collection/1584960","partial index; verify against the original"),
+            ("FamilySearch — India, Catholic Church Records, 1751–2014","https://www.familysearch.org/en/search/collection/4491581","selected parish/diocese collections")],
+   extra_sources_note="Municipal and state registrar routes vary by place and are named in the text without a single link; check the official gov.in portal for the state or municipality of the event.",
+   related=["first-oci","inheriting-in-india-from-uk","minor-child-oci"]))
+
 # Local-only calculators/deadline helpers. Every rule stated here links to its
 # official source inline; results are arithmetic on the reader's own inputs,
 # stored nowhere, and framed as general information, not advice.
@@ -821,7 +894,8 @@ TOPIC = {"oci-update-new-passport":"topic-passport","pan-shows-resident":"topic-
  "first-oci":"topic-first-oci","minor-child-oci":"topic-minor-oci",
  "returning-to-india-from-uk":"topic-returning","uk-pension-isa-moving-to-india":"topic-returning",
  "keeping-selling-uk-property":"topic-returning","indian-income-uk-fig-relief":"topic-tax",
- "deadline-calendar":"topic-passport","portfolio-allocation-snapshot":"topic-nre-nro"}
+ "deadline-calendar":"topic-passport","portfolio-allocation-snapshot":"topic-nre-nro",
+ "ancestry-records-india":"topic-ancestry"}
 CHECKLISTS = {
  "oci-update-new-passport":["New passport photo page scan","Recent passport-style photograph","Certificate for any detail change, if that applies","Old passport kept as the proof chain","List of PAN, bank, broker and booking records quoting the old number"],
  "pan-shows-resident":["Passport and overseas address proof","E-filing login, or PAN and date of birth to register","Check whether the PAN is operative on the official portal","List of banks and brokers whose KYC also needs updating"],
@@ -857,6 +931,7 @@ CHECKLISTS = {
  "minor-child-oci":["Child's birth certificate naming both parents","Child's passport and a recent photograph","Both parents' passports and OCI/citizenship proof","Consent paperwork your mission requires","Diary note for the child's passport expiry"],
  "deadline-calendar":["Date the new passport was received, if that applies","UK property completion date, if that applies","Your own confirmed deadlines, with labels","Check each worked-out date against its official page","Open the downloaded .ics file to add the events"],
  "portfolio-allocation-snapshot":["Balances for each category, in one currency","Each asset counted in exactly one category","Note any currency conversion you did yourself, and the rate","Remember property is not quickly accessible cash","No target percentage — decide changes only with advice if needed"],
+ "ancestry-records-india":["Most recent documented family event, and the documents behind it","Place of the event, with old spellings and district as they were then","Approximate dates and the era each search falls in","Faith/community institution or parish/diocese, if known","Your own research log — names and negative searches stay in it, not here","If proof is needed: the accepting authority's document list, checked first"],
 }
 RELATED_WHY = {
  "oci-update-new-passport":{"first-oci":"New to OCI altogether? Start with eligibility.","minor-child-oci":"Updating a child's OCI after their passport renewal.","pan-shows-resident":"Your passport changed — check the PAN record too."},
@@ -871,6 +946,7 @@ RELATED_WHY = {
  "minor-child-oci":{"first-oci":"Your own first OCI, if you do not have one.","oci-update-new-passport":"The update steps at each child passport renewal.","inheriting-in-india-from-uk":"If your child may inherit Indian assets."},
  "deadline-calendar":{"oci-update-new-passport":"The 3-month OCI update window behind the first date.","keeping-selling-uk-property":"The 60-day UK property report behind the second.","returning-to-india-from-uk":"Planning a return has its own order of dates."},
  "portfolio-allocation-snapshot":{"nre-vs-nro":"Which account each balance sits in, and why the pots differ.","uk-pension-isa-moving-to-india":"Pension and ISA rules if you move to India.","inheriting-in-india-from-uk":"Inherited assets change the picture — transmission first."},
+ "ancestry-records-india":{"first-oci":"Proving descent for a first OCI application.","inheriting-in-india-from-uk":"Records may be needed to prove heirship — transmission first.","minor-child-oci":"Birth certificates and parentage proof for a child's OCI."},
 }
 SEARCH_ITEMS = [(p["title"], f"{BASE}/guides/{p['slug']}/") for p in PAGES] + [
  ("Calculator: OCI passport-update deadline (3-month free window)", f"{BASE}/guides/oci-update-new-passport/"),
@@ -1182,7 +1258,7 @@ and see the general information that may apply to you.</p>
 
 def hub_html():
     url = f"{BASE}/guides/"
-    desc = "Plain-language Roots & Rules guides: OCI update after a new passport, PAN residential status, NRE vs NRO, inheriting in India from the UK, first OCI, OCI for a minor child, returning to India from the UK, UK pensions and ISAs, keeping or selling UK property, Indian income under the UK FIG regime, a deadline calendar tool and a portfolio allocation snapshot tool. General information, not advice."
+    desc = "Plain-language Roots & Rules guides: OCI update after a new passport, PAN residential status, NRE vs NRO, inheriting in India from the UK, first OCI, OCI for a minor child, returning to India from the UK, UK pensions and ISAs, keeping or selling UK property, Indian income under the UK FIG regime, ancestry and old family records, a deadline calendar tool and a portfolio allocation snapshot tool. General information, not advice."
     items = "".join(f'<li><a href="{p["slug"]}/">{html.escape(p["title"])}</a><br><span class="small">{html.escape(p["lede"])}</span></li>' for p in PAGES)
     return f"""<!doctype html>
 <html lang="en-GB" data-theme="system">

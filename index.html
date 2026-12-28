@@ -940,10 +940,10 @@ body.toast-show .jump{display:none!important}
     </button>
     <a class="path guides-path" href="https://nri.thepracticeroom.blog/guides/">
       <span class="path-main"><b>Browse the guides</b>
-      <small>Twelve short, shareable pages: OCI after a new passport, a PAN that shows
+      <small>Thirteen short, shareable pages: OCI after a new passport, a PAN that shows
       you as resident, NRE vs NRO, inheriting from the UK, first OCI, OCI for a child,
       returning to India, UK pension and ISA, UK property, Indian income/FIG relief,
-      plus deadline-calendar and portfolio-snapshot tools.</small></span>
+      ancestry and old family records, plus deadline-calendar and portfolio-snapshot tools.</small></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
   </div>
@@ -1237,6 +1237,9 @@ body.toast-show .jump{display:none!important}
         <li><a href="https://www.gov.uk/report-and-pay-your-capital-gains-tax" target="_blank" rel="noopener noreferrer">GOV.UK — report and pay Capital Gains Tax</a> (60-day property report)</li>
         <li><a href="https://www.gov.uk/tax-foreign-income" target="_blank" rel="noopener noreferrer">GOV.UK — tax on foreign income</a></li>
         <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar" target="_blank" rel="noopener noreferrer">IRS — FBAR (FinCEN Form 114)</a></li>
+        <li><a href="https://dc.crsorgi.gov.in/" target="_blank" rel="noopener noreferrer">Civil Registration System (Registrar General of India)</a> (recent birth/death registration)</li>
+        <li><a href="https://www.abhilekh-patal.in/" target="_blank" rel="noopener noreferrer">National Archives of India — Abhilekh Patal</a> (digitised archival holdings)</li>
+        <li><a href="https://wiki.fibis.org/w/Birth,_marriage_and_death_records" target="_blank" rel="noopener noreferrer">FIBIS — birth, marriage and death records</a> (British India indexes; repository, not government)</li>
       </ul>
       <p style="margin:8px 0 4px">Also checked against RBI Master Directions (FEMA accounts and
       repatriation), SEBI and Election Commission of India material, and Protean/UTIITSL PAN
@@ -1398,7 +1401,7 @@ var SECTIONS = [
   { title: "You and where you live", note: "Residence drives almost every rule that follows." },
   { title: "Status documents", note: "OCI, PAN and Aadhaar are three separate records — and beyond them sit the NRI records (KYC, FATCA/CRS, nominations, treaty paperwork) that also drift out of date on their own." },
   { title: "Money and assets in India", note: "Pick everything that applies." },
-  { title: "Inheritance and family", note: "Including children — minors have their own set of rules in both countries." },
+  { title: "Inheritance and family", note: "Including children — minors have their own set of rules in both countries — and tracing old family records." },
   { title: "What you want from the guide", note: "This sets the tone and cadence of your guide." }
 ];
 
@@ -1488,9 +1491,33 @@ var QUESTIONS = [
   { id:"childPlans", section:3, type:"multi", depends:["children","one","more"],
     q:"Anything planned that involves the children and India?",
     options:[["inherit","They may inherit Indian assets"],["accounts","Accounts or investments in their name"],["study","Study or long stays in India"],["guardian","Guardianship / who'd care for them"],["none","Nothing specific yet"]] },
+  { id:"ancestryGoal", section:3, type:"single",
+    q:"Are you tracing old family records or ancestry in India?",
+    hint:"Optional. If yes, a few routing questions follow — era, place, faith/community records and what you already know — so the guide can point you to where records may sit. No names are asked, and this site does not search records for you.",
+    options:[["familyTree","Yes — building a family tree / family history"],["descent","Yes — proving descent (OCI, inheritance, legal heir)"],["certificate","Yes — I need a copy of a birth / death certificate"],["place","Yes — finding an ancestral place, grave or record"],["no","No"]] },
+  { id:"ancestryEra", section:3, type:"single", depends:["ancestryGoal","familyTree","descent","certificate","place"],
+    q:"Which era is the record you are looking for from?",
+    hint:"Era decides where records sit: church and India Office returns before 1947, local registrars and municipalities after, national/state portals for recent events.",
+    options:[["before1947","Before 1947 (British India)"],["1947to1969","1947–1969"],["1970to2014","1970–2014"],["2015plus","2015 or later"],["mixed","Mixed eras / not sure yet"]] },
+  { id:"ancestryPlace", section:3, type:"single", depends:["ancestryGoal","familyTree","descent","certificate","place"],
+    q:"How well do you know the place?",
+    hint:"Births and deaths were registered where the event happened, so the place matters more than anything else. No need to type it here — just how pinned down it is.",
+    options:[["town","I know the town / village"],["district","I know the district or state only"],["region","Only a broad region"],["unknown","Not known yet / possibly outside present-day India"]] },
+  { id:"ancestryFaith", section:3, type:"single", depends:["ancestryGoal","familyTree","descent","certificate","place"],
+    q:"Which faith or community kept the family's records, if any?",
+    hint:"Optional, and only to route you: church registers survive centrally for many Christian families, while most other faith records are local. This answer stays in this tab and is left out of shareable checklist links.",
+    options:[["christian","Christian (parish / church records)"],["hindu","Hindu"],["muslim","Muslim"],["sikh","Sikh"],["other","Jain, Buddhist, Parsi, Jewish or another community"],["unsure","Mixed, not sure, or prefer not to say"]] },
+  { id:"ancestryKnown", section:3, type:"multi", depends:["ancestryGoal","familyTree","descent","certificate","place"],
+    q:"What do you already have to start from?",
+    hint:"Categories only — do not enter names or dates here; keep those in your own research notes.",
+    options:[["documents","Family documents (certificates, passports, wills)"],
+             ["lettersPhotos","Letters, photographs, or elders' memories"],
+             ["placeNames","Place names, including old spellings"],
+             ["occupation","Service, employer, school or occupation clues"],
+             ["little","Very little — family stories only"]] },
   { id:"goals", section:4, type:"multi",
     q:"What do you most want the guide to do?",
-    options:[["compliant","Keep me compliant"],["getoci","Get my first OCI"],["inherit","Prepare for inheritance"],["invest","Invest in India"],["repatriate","Move money out of India"],["return","Plan a return to India"],["buy","Buy property in India"],["uptodate","Just keep me up to date"]] },
+    options:[["compliant","Keep me compliant"],["getoci","Get my first OCI"],["inherit","Prepare for inheritance"],["invest","Invest in India"],["repatriate","Move money out of India"],["return","Plan a return to India"],["buy","Buy property in India"],["ancestry","Trace family / ancestry records"],["uptodate","Just keep me up to date"]] },
   { id:"cadence", section:4, type:"single",
     q:"How often do you want to review rule changes?",
     hint:"This sets the rhythm of your watchlist below — a checklist to run through (or ask Muse to run) at that interval.",
@@ -1520,6 +1547,8 @@ var state = {};   // id -> value (single) or array (multi); in-memory only
 var CONTENT_LAST_CHECKED = "2026-12-25";
 var CONTENT_NEXT_CHECK = "2027-01-01";
 var CONTENT_CHANGELOG = [
+  { date:"28 December 2026",
+    note:"Ancestry and old family records added: optional questions (goal, era, place, faith/community records, what you already know — no names asked, and the faith/community answer is left out of shareable checklist links) route to cards and a new guide page covering the Civil Registration System and state/municipal registrars, church and community registers, state and national archives, and the India Office Records at the British Library with FIBIS and FamilySearch indexes. Routing only — this site does not search records for you, coverage is patchy by era, place and community, and an index entry is a clue, not proof. Checked against official/repository pages on 28 December 2026. General information only." },
   { date:"28 December 2026",
     note:"Two tools added: a deadline calendar that turns dates you enter (new passport received, UK property sale completed, your own deadlines) into a downloadable .ics file with reminders, each worked-out date linking its official source; and a portfolio allocation snapshot that shows balances you enter in one currency as percentages of your entered total — no target allocation, no recommendation and no tax claim. Both appear as cards in My guide when your answers make them relevant, are listed under Calculators and tools on the guides hub, and are findable by searching \u201ccalendar\u201d or \u201cportfolio\u201d. Inputs stay in the tab; nothing is sent or stored. General information only, not advice." },
   { date:"27 December 2026",
@@ -1727,7 +1756,7 @@ function choose(q, value){
          details" + "Lost passport", "A mix" + one child status)
          clear each other instead of building a guide from both. */
       var exclusive = { filing:["both","unsure"], documents:["unsure"],
-        passportChange:["unsure"], childStatus:["mixed"] }[q.id] || [];
+        passportChange:["unsure"], childStatus:["mixed"], ancestryKnown:["little"] }[q.id] || [];
       if(value === "none" || value === "neither" || exclusive.indexOf(value) !== -1)
         arr = [value];
       else {
@@ -2474,6 +2503,112 @@ function buildFeed(){
   }
 
 
+  /* Ancestry / family records: routing only. This site never searches
+     records, never asks for names, and sends the reader to the official
+     or repository page that holds (or points to) the record. Coverage
+     is patchy by era, place and community — every card says so. */
+  var ancestryWanted = anyOf("ancestryGoal",["familyTree","descent","certificate","place"]) ||
+    has("goals","ancestry");
+  if(ancestryWanted){
+    card("next","Ancestry","Ancestry records: where old Indian family records may be found",
+      "There is no single searchable register of old Indian births and deaths. Where a record may sit depends mainly on the era, the place, and the community that kept the register — civil registration, a municipality, a faith register, a state or national archive, or the India Office Records in London. This guide routes you to those places; it does not search records for you, and it never asks for names. Coverage is patchy and an index entry is a clue, not proof — check the original record where you can. General information only.",
+      ["Start with the most recent person you know about and work backwards, one generation at a time",
+       "Use the era and place answers below to pick the first repository — the guide page links each one",
+       "Keep your own research log (names stay in your log, not here): source, date, place, and how sure you are",
+       "Try variant spellings and old place names — records were written by hand, in several languages and scripts"],
+      "What you already know, kept in your own notes: approximate dates, places (with old spellings), and any family documents",
+      { href:"https://nri.thepracticeroom.blog/guides/ancestry-records-india/",
+        label:"Open the ancestry records guide" });
+  }
+  if(ancestryWanted && has("ancestryEra","before1947")){
+    card("next","Ancestry","Before 1947: India Office, church and archive records",
+      "For the British India period, the best-known route is the India Office Records at the British Library in London — including ecclesiastical returns of baptisms, marriages and burials — with indexes and transcriptions through the Families in British India Society (FIBIS) and selected collections on FamilySearch (for example India births and baptisms, 1786–1947, and deaths and burials, 1719–1948). Be aware of the bias: those church returns relate almost entirely to European, Eurasian and Christian families, so absence there proves nothing for most Indian families. Princely states, and places now in Pakistan, Bangladesh or Burma, kept their own records, and state archives in India hold much that was never sent to London. General information only.",
+      ["Check the FIBIS database and wiki first for indexes and for which records exist for your place",
+       "Check FamilySearch's India collections — partial indexes, so verify against the original record",
+       "Use the British Library archives catalogue for India Office Records references before planning a visit or copy order",
+       "For Indian families outside the church returns, ask the relevant state archive what survives for the district and period"],
+      "Approximate dates, the place (with its presidency / princely state, if known), and any service, school or employer clue",
+      { href:"https://nri.thepracticeroom.blog/guides/ancestry-records-india/",
+        label:"Ancestry guide: pre-1947 routes and official links" });
+  }
+  if(ancestryWanted && anyOf("ancestryEra",["1947to1969","1970to2014"])){
+    card("next","Ancestry","1947–2014: the registrar and municipality for the place of the event",
+      "Births and deaths in India are registered where the event happened, under the Registration of Births and Deaths Act 1969 (in force from 1970) and the arrangements before it — so for these decades the record, if it was made and survives, generally sits with the local registrar, municipality or panchayat for that place, or in the state system above them. Digitisation varies a lot by state and city: some municipalities have put older certificates online or into DigiLocker, many have not, and older manual registers may need a written application to the registrar. The national Civil Registration System portal is the front door for states that use it, but it mainly holds newer registrations. General information only — check the state or municipal page for your place.",
+      ["Identify the exact town or village and district as they were then — boundaries and names have changed",
+       "Check whether that state or municipality offers old certificates online (state portal, municipal site, or DigiLocker)",
+       "If not, apply to the local registrar for a search/extract, with approximate date and place and your relationship",
+       "In parallel, check faith and community registers for the place — they often cover years civil registration missed"],
+      "Place of the event, approximate date, parents' names as you know them (in your own application, not here), and proof of relationship if asked",
+      { href:"https://nri.thepracticeroom.blog/guides/ancestry-records-india/",
+        label:"Ancestry guide: registrar and municipal routes" });
+  }
+  if(ancestryWanted && has("ancestryEra","2015plus")){
+    card("next","Ancestry","Recent records: Civil Registration System and state portals",
+      "For recent births and deaths, registration is generally through the Civil Registration System (CRS) — the national portal run by the Registrar General of India — or the state/municipal system for the place of the event, and certificates may be downloadable or available in DigiLocker where the issuing authority has put them there. You generally need the registration details (or enough event details for the registrar to search), and access rules vary. General information only — follow the official portal for your state.",
+      ["Start at the official CRS portal, or the state/municipal portal for the place of the event if that state runs its own",
+       "Have the event date, place and registration number if you have it — downloads generally ask for these",
+       "If the certificate was issued by a municipality that is on DigiLocker, check there too",
+       "Beware lookalike sites: official portals are on gov.in domains"],
+      "Event date and place, registration number if known, and your relationship to the person",
+      { href:"https://nri.thepracticeroom.blog/guides/ancestry-records-india/",
+        label:"Ancestry guide: CRS and state portal links" });
+  }
+  if(ancestryWanted && has("ancestryEra","mixed")){
+    card("next","Ancestry","Era not pinned down yet: work backwards from what is certain",
+      "Most family searches cross eras, and each era has a different home for its records. The reliable method is to start with the most recent event you can document — a passport, a certificate, a dated photograph — and step back one generation at a time, letting each record supply the names, place and approximate dates for the search before it. Jumping straight to the oldest ancestor usually fails because the place and spelling are not yet pinned down. General information only.",
+      ["List what is certain, with dates, in your own notes — most recent first",
+       "For each step back, note the era it falls in and use that era's route in the guide",
+       "Expect the place name, district and spelling to change as you go back",
+       "Record negative searches too, so you do not repeat them"],
+      "Your most recent documented family event, and the documents behind it",
+      { href:"https://nri.thepracticeroom.blog/guides/ancestry-records-india/",
+        label:"Ancestry guide: era-by-era routes" });
+  }
+  if(ancestryWanted && has("ancestryFaith","christian")){
+    card("next","Ancestry","Christian family records: parish, diocese and church returns",
+      "Church registers are often the richest surviving source: baptisms, marriages and burials were recorded by parishes and dioceses, copies of many British India returns went to London (now the India Office Records), and FamilySearch holds selected India church collections, including Catholic records. Start with the parish or diocese for the place if you know it; indexes (FIBIS, FamilySearch) can point to the register, but check the original entry where possible — transcriptions contain errors. Access to recent registers may be restricted for privacy. General information only.",
+      ["Identify the denomination and likely parish/diocese for the place and period",
+       "Search FIBIS and FamilySearch indexes for a pointer, then view or order the original entry",
+       "Ask the diocese/parish archive what registers survive and how copies are requested",
+       "Note godparents and witnesses — they are often relatives and open the next step"],
+      "Place, approximate dates, denomination if known, and any baptism/marriage certificate already in the family",
+      { href:"https://nri.thepracticeroom.blog/guides/ancestry-records-india/",
+        label:"Ancestry guide: church record routes" });
+  }
+  if(ancestryWanted && anyOf("ancestryFaith",["hindu","muslim","sikh","other"])){
+    card("next","Ancestry","Faith and community records: local, not central",
+      "For most Hindu, Muslim, Sikh, Jain, Buddhist, Parsi, Jewish and other families there is no central historical register to search. What may exist is local: temple, mosque, gurdwara or community records; pilgrimage registers kept by priest families at places such as Haridwar (some indexed on FamilySearch); marriage and death records kept by community bodies; and, alongside them, civil registration, land and property records, school and service records, and newspaper notices. Survival varies enormously by place, so the honest first step is asking what the local archive, municipality and community institutions actually hold. General information only.",
+      ["Ask family elders which place, institution or priest/community record-keeper the family used",
+       "Check whether pilgrimage or community registers for that place have been indexed (FamilySearch lists some)",
+       "Run the civil route in parallel: local registrar/municipality for the place of the event",
+       "Use land, school, service and newspaper clues to pin the place and dates before paying for searches"],
+      "Ancestral place, community/institution names as the family remembers them, and approximate dates",
+      { href:"https://nri.thepracticeroom.blog/guides/ancestry-records-india/",
+        label:"Ancestry guide: community record routes" });
+  }
+  if(ancestryWanted && anyOf("ancestryGoal",["descent","certificate"])){
+    card("next","Ancestry","Using a record as proof: index, copy, or certified copy?",
+      "If the record must prove descent — for an OCI application, inheritance, or a legal heir process — an index entry or a screenshot may not be enough. Check first what the accepting authority (the Indian mission, a court, a bank) actually requires: a certified copy or extract from the registrar/archive that holds the register, legalisation/apostille, or supporting documents linking each generation. Ordering the wrong form wastes months, so confirm the requirement before paying for copies or searches. This is general information, not legal advice — for inheritance proof, a qualified lawyer in India can confirm what will be accepted.",
+      ["Ask the accepting authority for its document list before ordering anything",
+       "Order certified copies/extracts from the holder of the original register, not just an index printout",
+       "Build the chain: each generation linked by a record naming the parents",
+       "Keep originals safe and send copies unless originals are expressly required"],
+      "The authority's document list, and the chain of records you already hold",
+      { href:"https://nri.thepracticeroom.blog/guides/ancestry-records-india/",
+        label:"Ancestry guide: proof and certified copies" });
+  }
+  if(ancestryWanted && (has("ancestryKnown","little") ||
+     anyOf("ancestryPlace",["region","unknown"]))){
+    card("next","Ancestry","Starting with very little: clues before archives",
+      "Archives reward a place and an approximate date; without them, searches are guesswork. The cheapest progress usually comes first from family: elders' memories (record them, with permission), old passports and travel documents, letters and photographs with writing on the back, school/service papers, and the names of villages, districts and institutions as the family says them. Migration records in the country the family moved to may name the birthplace and next of kin. Pin down one place and one decade, then use the era routes. General information only.",
+      ["Interview the oldest relatives you can, and write down places exactly as pronounced",
+       "Gather family documents and photograph backs — dates, studios and postmarks are clues",
+       "Check arrival/passenger and naturalisation records in the destination country for birthplace clues",
+       "Pick the single most certain place + decade and start the archive route there"],
+      "Family stories, documents and photographs you already hold — names stay in your own notes",
+      { href:"https://nri.thepracticeroom.blog/guides/ancestry-records-india/",
+        label:"Ancestry guide: starting points" });
+  }
   /* Calculators: the same local-only tools that sit on the guide
      pages, surfaced as cards here when the answers make them
      relevant — otherwise they are only findable by browsing guides. */
@@ -2571,6 +2706,7 @@ function topicOf(card){
   if(cat === "PAN" || cat === "Aadhaar") return cat;
   if(cat === "Documents") return "Documents & records";
   if(cat === "Property") return "Property";
+  if(cat === "Ancestry") return "Ancestry & family records";
   if(cat === "Inheritance" || cat === "Wills") return "Inheritance & wills";
   if(["Banking","Investments","EPF / PPF","Repatriation"].indexOf(cat) !== -1) return "Money & accounts";
   return "Tax & status";
@@ -2640,6 +2776,7 @@ function whyFor(card){
     "Property":["assets","goals","status"],
     "Inheritance & wills":["inheritance","inheritanceDetails","goals","children","childPlans"],
     "Money & accounts":["status","residence","assets","income","goals"],
+    "Ancestry & family records":["ancestryGoal","ancestryEra","ancestryPlace","ancestryKnown","goals"],
     "Tax & status":["residence","days","income","filing","goals"]
   };
   var parts = (idsByTopic[card.topic] || []).map(answerText).filter(Boolean);
@@ -3431,6 +3568,9 @@ function decodeSharePayload(text){
 function checklistShareUrl(card){
   var answers = {};
   QUESTIONS.forEach(function(q){
+    /* The ancestry faith/community answer is routing-only and
+       sensitive, so it never travels in a shareable link. */
+    if(q.id === "ancestryFaith") return;
     var v = state[q.id];
     if(v === undefined || v === null || v === "" ||
        (Array.isArray(v) && !v.length)) return;
@@ -3491,7 +3631,8 @@ function openSharedChecklist(id){
   var t = defaultTweaks();
   var topics = ["OCI", "Passport updates", "PAN", "Aadhaar",
     "Documents & records", "Children", "Property",
-    "Inheritance & wills", "Money & accounts", "Tax & status"];
+    "Inheritance & wills", "Ancestry & family records",
+    "Money & accounts", "Tax & status"];
   if(Array.isArray(payload.h))
     t.hiddenTopics = payload.h.filter(function(x){
       return topics.indexOf(x) !== -1;
@@ -4813,6 +4954,11 @@ var TOPICS = [
     keywords:"children child minor kids son daughter guardian guardianship clubbing junior isa study school baby newborn university fees",
     cats:null, catPrefix:"Children", question:"children",
     hint:"Tell us about children under 18 and the rules for minors will appear in your guide" },
+  { id:"ancestry", label:"Ancestry & old family records",
+    desc:"Birth, death, baptism and marriage records: civil registration, municipalities, church and community registers, archives, India Office Records",
+    keywords:"ancestry ancestor ancestors genealogy family history tree roots birth death certificate old records baptism burial marriage register registrar municipality crs church parish diocese fibis familysearch british library india office haridwar pilgrimage grave cemetery descent proof origin",
+    cats:["Ancestry"], question:"ancestryGoal",
+    hint:"Tell us what you are tracing and the era, place and faith/community routes will appear in your guide" },
   { id:"returning", label:"Returning to India",
     desc:"RNOR window, converting accounts, UK pension/ISA and UK property, timing the move",
     keywords:"return returning move back rnor relocate settle india permanently pension isa state pension qrops property sell rent landlord",
@@ -4825,8 +4971,8 @@ var SECTIONS_INDEX = [
     keywords:"my guide build start questions answer personalised personalized questionnaire cards summary copy download share shareable link checklist watchlist needed do now plan next example",
     target:"myGuide" },
   { label:"Browse the guides", kind:"Guides",
-    desc:"Twelve short, shareable pages: OCI after a new passport, a PAN that shows you as resident, NRE vs NRO, inheriting from the UK, first OCI, OCI for a child, returning to India, UK pension and ISA, UK property, Indian income/FIG relief, a deadline calendar tool and a portfolio allocation snapshot tool",
-    keywords:"guides guide pages articles browse read share shareable oci passport pan resident nre nro inheritance inheriting first oci minor child returning pension isa property fig deadline calendar portfolio allocation",
+    desc:"Thirteen short, shareable pages: OCI after a new passport, a PAN that shows you as resident, NRE vs NRO, inheriting from the UK, first OCI, OCI for a child, returning to India, UK pension and ISA, UK property, Indian income/FIG relief, ancestry and old family records, a deadline calendar tool and a portfolio allocation snapshot tool",
+    keywords:"guides guide pages articles browse read share shareable oci passport pan resident nre nro inheritance inheriting first oci minor child returning pension isa property fig ancestry genealogy records deadline calendar portfolio allocation",
     url:"https://nri.thepracticeroom.blog/guides/" },
   { label:"Calculator: OCI passport-update deadline", kind:"Tool",
     desc:"Enter the date the new passport was received and see the 3-month free-update window and US$25 late fee position",
@@ -5068,7 +5214,8 @@ var TOPIC_ALIASES = { "topic-first-oci":"firstOci", "topic-firstoci":"firstOci",
   "topic-documents":"documents", "topic-tax":"tax", "topic-money":"money",
   "topic-nre-nro":"money", "topic-property":"property",
   "topic-inheritance":"inheritance", "topic-children":"children",
-  "topic-minor-oci":"children", "topic-returning":"returning" };
+  "topic-minor-oci":"children", "topic-returning":"returning",
+  "topic-ancestry":"ancestry" };
 var TARGET_ALIASES = { home:"top", guide:"myGuide", myguide:"myGuide",
   questions:"questionsPanel", pan:"panChecker", more:"appDetails",
   updates:"appDetails", install:"appDetails", feedback:"feedbackPanel" };

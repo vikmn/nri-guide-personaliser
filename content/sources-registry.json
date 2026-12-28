@@ -307,6 +307,84 @@
         "182 days",
         "729"
       ]
+    },
+    {
+      "id": "crs-portal",
+      "title": "Civil Registration System (ORGI) — birth/death portal",
+      "url": "https://dc.crsorgi.gov.in/",
+      "cards": [
+        "content/cards/ancestry.js"
+      ],
+      "watch": "recent birth/death registration and certificate download",
+      "keywords": [
+        "registration",
+        "certificate",
+        "download"
+      ]
+    },
+    {
+      "id": "orgi-vital-statistics",
+      "title": "Registrar General — vital statistics / civil registration",
+      "url": "https://censusindia.mha.gov.in/census.website/en/node/180",
+      "cards": [
+        "content/cards/ancestry.js"
+      ],
+      "watch": "how civil registration works",
+      "keywords": [
+        "Civil Registration",
+        "Registrar"
+      ]
+    },
+    {
+      "id": "abhilekh-patal",
+      "title": "National Archives of India — Abhilekh Patal",
+      "url": "https://www.abhilekh-patal.in/",
+      "cards": [
+        "content/cards/ancestry.js"
+      ],
+      "watch": "digitised archival holdings",
+      "keywords": [
+        "digitised",
+        "archives"
+      ]
+    },
+    {
+      "id": "british-library-ior",
+      "title": "British Library — India Office Records catalogue",
+      "url": "https://searcharchives.bl.uk/?per_page=100&q=India+Office+Records&search_field=all_fields&sort=date-desc",
+      "cards": [
+        "content/cards/ancestry.js"
+      ],
+      "watch": "India Office Records references",
+      "keywords": [
+        "India Office"
+      ]
+    },
+    {
+      "id": "fibis-bmd",
+      "title": "FIBIS — birth, marriage and death records",
+      "url": "https://wiki.fibis.org/w/Birth,_marriage_and_death_records",
+      "cards": [
+        "content/cards/ancestry.js"
+      ],
+      "watch": "British India BMD indexes and routes",
+      "keywords": [
+        "ecclesiastical",
+        "baptisms"
+      ]
+    },
+    {
+      "id": "familysearch-india-births",
+      "title": "FamilySearch — India births and baptisms 1786-1947",
+      "url": "https://www.familysearch.org/en/search/collection/1584960",
+      "cards": [
+        "content/cards/ancestry.js"
+      ],
+      "watch": "partial index coverage",
+      "keywords": [
+        "1786",
+        "baptisms"
+      ]
     }
   ]
 }

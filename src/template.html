@@ -1421,7 +1421,7 @@ function choose(q, value){
          details" + "Lost passport", "A mix" + one child status)
          clear each other instead of building a guide from both. */
       var exclusive = { filing:["both","unsure"], documents:["unsure"],
-        passportChange:["unsure"], childStatus:["mixed"] }[q.id] || [];
+        passportChange:["unsure"], childStatus:["mixed"], ancestryKnown:["little"] }[q.id] || [];
       if(value === "none" || value === "neither" || exclusive.indexOf(value) !== -1)
         arr = [value];
       else {
@@ -1474,7 +1474,7 @@ var COUNTRY = { uk:"the UK", us:"the US", ca:"Canada", gulf:"the Gulf", eu:"the 
   var res = state.residence, home = COUNTRY[res] || "your country of residence";
   var hasKids = has("children","one") || has("children","more");
 
-@@content/cards/residence-tax.js@@@@content/cards/oci.js@@@@content/cards/passport.js@@@@content/cards/pan-aadhaar.js@@@@content/cards/documents.js@@@@content/cards/assets-income.js@@@@content/cards/inheritance.js@@@@content/cards/children.js@@@@content/cards/calculators.js@@@@content/cards/watchlist.js@@  return { cards:cards, watch:watch, needs:needs, eligibility:buildEligibility() };
+@@content/cards/residence-tax.js@@@@content/cards/oci.js@@@@content/cards/passport.js@@@@content/cards/pan-aadhaar.js@@@@content/cards/documents.js@@@@content/cards/assets-income.js@@@@content/cards/inheritance.js@@@@content/cards/children.js@@@@content/cards/ancestry.js@@@@content/cards/calculators.js@@@@content/cards/watchlist.js@@  return { cards:cards, watch:watch, needs:needs, eligibility:buildEligibility() };
 }
 
 /* ---------- Tweaking the feed ----------
@@ -1504,6 +1504,7 @@ function topicOf(card){
   if(cat === "PAN" || cat === "Aadhaar") return cat;
   if(cat === "Documents") return "Documents & records";
   if(cat === "Property") return "Property";
+  if(cat === "Ancestry") return "Ancestry & family records";
   if(cat === "Inheritance" || cat === "Wills") return "Inheritance & wills";
   if(["Banking","Investments","EPF / PPF","Repatriation"].indexOf(cat) !== -1) return "Money & accounts";
   return "Tax & status";
@@ -1572,6 +1573,7 @@ function whyFor(card){
     "Property":["assets","goals","status"],
     "Inheritance & wills":["inheritance","goals","children","childPlans"],
     "Money & accounts":["status","residence","assets","income","goals"],
+    "Ancestry & family records":["ancestryGoal","ancestryEra","ancestryPlace","ancestryKnown","goals"],
     "Tax & status":["residence","days","income","filing","goals"]
   };
   var parts = (idsByTopic[card.topic] || []).map(answerText).filter(Boolean);
@@ -2355,6 +2357,9 @@ function decodeSharePayload(text){
 function checklistShareUrl(card){
   var answers = {};
   QUESTIONS.forEach(function(q){
+    /* The ancestry faith/community answer is routing-only and
+       sensitive, so it never travels in a shareable link. */
+    if(q.id === "ancestryFaith") return;
     var v = state[q.id];
     if(v === undefined || v === null || v === "" ||
        (Array.isArray(v) && !v.length)) return;
@@ -2415,7 +2420,8 @@ function openSharedChecklist(id){
   var t = defaultTweaks();
   var topics = ["OCI", "Passport updates", "PAN", "Aadhaar",
     "Documents & records", "Children", "Property",
-    "Inheritance & wills", "Money & accounts", "Tax & status"];
+    "Inheritance & wills", "Ancestry & family records",
+    "Money & accounts", "Tax & status"];
   if(Array.isArray(payload.h))
     t.hiddenTopics = payload.h.filter(function(x){
       return topics.indexOf(x) !== -1;
