@@ -1,6 +1,8 @@
 var CONTENT_LAST_CHECKED = "2026-12-25";
 var CONTENT_NEXT_CHECK = "2027-01-01";
 var CONTENT_CHANGELOG = [
+  { date:"28 December 2026",
+    note:"Two tools added: a deadline calendar that turns dates you enter (new passport received, UK property sale completed, your own deadlines) into a downloadable .ics file with reminders, each worked-out date linking its official source; and a portfolio allocation snapshot that shows balances you enter in one currency as percentages of your entered total — no target allocation, no recommendation and no tax claim. Both appear as cards in My guide when your answers make them relevant, are listed under Calculators and tools on the guides hub, and are findable by searching \u201ccalendar\u201d or \u201cportfolio\u201d. Inputs stay in the tab; nothing is sent or stored. General information only, not advice." },
   { date:"27 December 2026",
     note:"Calculators in My guide: the OCI passport-update deadline, NRO interest TDS estimate and residency day-count tools from the guide pages now also appear as cards in My guide when your answers make them relevant, are findable by searching \u201ccalculator\u201d, and are listed on the guides hub. Inputs stay in the tab; each tool links the official source behind its rule. Persona re-test (first OCI, OCI near 50 with a new passport, Gulf property/rent, US investor, parent of a minor without OCI, planning a return, search-only, PAN checker with no PAN) also fixed a child-OCI card that implied a renewal had happened. General information only, not advice." },
   { date:"27 December 2026",

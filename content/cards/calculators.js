@@ -33,3 +33,29 @@
         label:"Open the residency day-count checker" });
   }
 
+  if(anyOf("passport",["recent","late","expiring"]) ||
+     (has("childStatus","oci") && has("passportChange","child")) ||
+     res === "returning" || has("goals","return")){
+    card(anyOf("passport",["recent","late"]) ? "now" : "next","Deadlines",
+      "Tool: deadline calendar — download .ics reminders for your dates",
+      "Turn dates you already know into calendar reminders: the OCI passport-update window (generally free within 3 months of receipt of the new passport), the 60-day HMRC report after a UK property sale completes, and your own deadlines with your own labels. Each worked-out date links its official source on the tool page; custom deadlines carry no rule claim, so confirm those yourself. Dates stay in this tab and the .ics file is built in your browser. This is a guide, not advice.",
+      ["Open the tool and enter only the dates that apply to you",
+       "Check the preview list against the official pages linked there",
+       "Download the .ics file and open it to add the events and reminders"],
+      "The dates that apply to you (passport received, sale completion, your own deadlines)",
+      { href:"https://nri.thepracticeroom.blog/guides/deadline-calendar/",
+        label:"Open the deadline calendar tool" });
+  }
+  if(anyOf("assets",["nre","nro","property","invest","epf","business"]) ||
+     anyOf("goals",["invest","repatriate"]) ||
+     anyOf("income",["rent","interest","dividends","pension"])){
+    card("next","Investments",
+      "Tool: portfolio allocation snapshot — percentages of your own figures",
+      "See where your money sits: enter balances in one currency and each category is shown as a percentage of the total you entered, as bars you can copy or download. There is no official or ideal percentage for any category, and the snapshot makes no recommendation and no tax claim — property, for example, may be a large share while not being quickly accessible cash. The tool page links the official pages for the category rules. Figures stay in this tab. This is a guide, not financial or tax advice.",
+      ["Open the tool and pick the one currency every figure will be in",
+       "Enter each asset once, in exactly one category; leave the rest blank",
+       "Copy or download the snapshot if you want to keep or compare it later"],
+      "Balances by category, all in one currency",
+      { href:"https://nri.thepracticeroom.blog/guides/portfolio-allocation-snapshot/",
+        label:"Open the portfolio snapshot tool" });
+  }

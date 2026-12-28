@@ -2,12 +2,15 @@
 """Generate static SEO/guide pages for Roots & Rules from existing card content.
 First six pages transcribed/condensed from content/cards/*.js (checked 25 Dec 2026);
 UK return/pension/property/FIG pages and the OCI/NRO-TDS/residency calculators
-checked against GOV.UK/HMRC/Income Tax Department/OCI Services pages on 27 Dec 2026. No unverified claims. Run once; output committed as static HTML under guides/."""
+checked against GOV.UK/HMRC/Income Tax Department/OCI Services pages on 27 Dec 2026;
+deadline-calendar and portfolio-snapshot tools added 28 Dec 2026 (user inputs only,
+official links for every rule stated). No unverified claims. Run once; output committed as static HTML under guides/."""
 import html, json, pathlib
 ROOT = pathlib.Path.home()/"workspace/nri-app-deploy"
 BASE = "https://nri.thepracticeroom.blog"
 CHECKED = "25 December 2026"
 CHECKED_NEW = "27 December 2026"
+CHECKED_TOOLS = "28 December 2026"
 
 CSS = """
 /* Same colours, fonts and chrome as the main site (index.html): warm paper
@@ -141,6 +144,12 @@ th{background:var(--marigold-soft)}
   border:1px solid var(--line);font-size:16px}
 .calc-result:empty{display:none}
 .calc .small{margin-top:10px}
+.calc input[type="text"]{max-width:480px}
+.alloc-row{display:grid;grid-template-columns:minmax(120px,1fr) 2fr auto;gap:10px;align-items:center;margin:8px 0}
+.alloc-track{height:16px;border-radius:99px;background:var(--chip);overflow:hidden}
+.alloc-bar{height:100%;border-radius:99px;background:var(--amber);min-width:2px}
+.alloc-pct{font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.alloc-row{grid-template-columns:1fr auto}.alloc-track{grid-column:1/-1;order:3}}
 /* Footer: same panel surface as the main site; the checked date lives here only. */
 footer{max-width:820px;margin:16px auto 0;background:var(--panel);border:1px solid var(--line);
   border-radius:18px;box-shadow:var(--shadow);padding:20px 28px;color:var(--muted);font-size:14px}
@@ -561,6 +570,77 @@ PAGES.append(dict(slug="indian-income-uk-fig-relief", checked=CHECKED_NEW,
             ("GOV.UK — UK tax residence guidance","https://www.gov.uk/government/collections/uk-tax-residence-guidance","")],
    extra_sources_note="",
    related=["nre-vs-nro","inheriting-in-india-from-uk","returning-to-india-from-uk"]))
+PAGES.append(dict(slug="deadline-calendar", checked=CHECKED_TOOLS,
+   title="Deadline calendar: turn your dates into .ics reminders",
+   desc="Enter dates you already know — a new passport received, a UK property sale completed, or your own deadline — and download a calendar (.ics) file with reminders. Derived dates link their official source. General information, not advice.",
+   lede="Deadlines are easy to miss when they are worked out from another date. Enter the dates you know, check the list, and download a calendar file your phone or computer can import — nothing is sent or stored.",
+   body="""
+<h2>What this tool does — and does not do</h2>
+<p>It does arithmetic on dates you enter and builds a standard calendar (.ics) file in your
+browser. It does not know your circumstances, file anything for you, or decide whether a
+deadline applies to you. Each worked-out date below names the official page behind the rule;
+your own custom deadlines are exactly that — yours, with no rule claimed for them.</p>
+<h2>The worked-out dates</h2>
+<ul>
+<li><strong>OCI passport update:</strong> the official OCI Miscellaneous Services FAQs say
+passport updation is free if applied for within <strong>3 months of receipt of the new
+passport</strong>, with a US$25 fee after that — so the tool adds 3 calendar months to the date
+you received it. A late-penalty waiver for applications received by 31 December 2026 has been
+announced in consulate circulars; check whether it covers you.
+<a href="https://ociservices.gov.in/onlineOCI/miscFAQs" target="_blank" rel="noopener noreferrer">Official source: OCI Miscellaneous Services FAQs</a>.</li>
+<li><strong>UK property sale:</strong> GOV.UK says non-residents generally must report a sale of
+UK property or land to HMRC even if no tax is due, and report and pay any capital gains tax
+within <strong>60 days of completion</strong> — so the tool adds 60 days to your completion
+date. Check the current HMRC guidance for your sale.
+<a href="https://www.gov.uk/report-and-pay-your-capital-gains-tax" target="_blank" rel="noopener noreferrer">Official source: GOV.UK — report and pay Capital Gains Tax</a>.</li>
+</ul>
+<p>Anything else — a passport expiry, a filing date you have confirmed, a school or consulate
+appointment — goes in as a custom deadline with your own label. If a date matters, confirm it
+on the official page for that task before relying on the reminder.</p>
+""",
+   sources=[("OCI Services — Miscellaneous Services FAQs","https://ociservices.gov.in/onlineOCI/miscFAQs","3-month free passport update, US$25 after"),
+            ("Consulate General of India, Birmingham — recent circulars","https://www.cgibirmingham.gov.in/page/recent-circulars/","late-penalty waiver to 31 December 2026"),
+            ("GOV.UK — report and pay Capital Gains Tax","https://www.gov.uk/report-and-pay-your-capital-gains-tax","60-day report for UK property sales")],
+   extra_sources_note="",
+   related=["oci-update-new-passport","keeping-selling-uk-property","returning-to-india-from-uk"]))
+PAGES.append(dict(slug="portfolio-allocation-snapshot", checked=CHECKED_TOOLS,
+   title="Portfolio allocation snapshot: percentages of your own figures",
+   desc="Enter balances in one currency and see what share each category is of the total you entered. Percentages only — no target allocation, no recommendation, no tax claim. Figures stay in your tab.",
+   lede="A simple picture of where your money sits today, from figures you type in. There is no official or ideal percentage for any category here — the tool only divides each figure by your total.",
+   body="""
+<h2>What this snapshot is — and is not</h2>
+<p>It is arithmetic: each amount you enter as a percentage of the total you entered, shown as
+bars you can copy or download. It is <strong>not</strong> a recommendation, a target allocation,
+a valuation, or a tax calculation, and it does not judge whether any share is too high or too
+low. Only you — or a regulated adviser who knows your circumstances — can decide what, if
+anything, to change.</p>
+<h2>Before you type</h2>
+<ul>
+<li><strong>One currency only.</strong> The tool does not convert currencies, because an
+exchange rate would be another figure to get wrong. If your money sits in two currencies, run
+the snapshot once per currency, or convert the figures yourself first and note the rate you
+used in your own records.</li>
+<li><strong>Each asset once.</strong> Put every account or holding in exactly one category, so
+nothing is counted twice. Leave a category blank if you do not hold it.</li>
+<li><strong>Property is not cash.</strong> A property share can look large while being hard to
+access quickly; the snapshot does not measure how available any money is.</li>
+</ul>
+<h2>Official pages for the categories</h2>
+<p>The categories are labels for your figures, not tax treatments. For the rules that may apply
+to them, check the official pages: NRE interest is generally described as exempt for eligible
+holders while NRO interest may be taxable
+(<a href="https://wm.incometaxindia.gov.in/w/is-income-earned-in-nre-and-nro-accounts-taxable-in-the-hands-of-nris-" target="_blank" rel="noopener noreferrer">Income Tax Department</a>);
+an ISA can generally be kept after moving abroad but not paid into while non-resident
+(<a href="https://www.gov.uk/individual-savings-accounts/if-you-move-abroad" target="_blank" rel="noopener noreferrer">GOV.UK</a>);
+and pension tax when living abroad depends on the treaty position
+(<a href="https://www.gov.uk/tax-on-pension/tax-when-you-live-abroad" target="_blank" rel="noopener noreferrer">GOV.UK</a>).
+For income and double-taxation questions, consult a qualified CA.</p>
+""",
+   sources=[("Income Tax Department — is income earned in NRE and NRO accounts taxable?","https://wm.incometaxindia.gov.in/w/is-income-earned-in-nre-and-nro-accounts-taxable-in-the-hands-of-nris-","category labels only; not a tax calculation"),
+            ("GOV.UK — ISAs if you move abroad","https://www.gov.uk/individual-savings-accounts/if-you-move-abroad",""),
+            ("GOV.UK — tax when you get a pension and live abroad","https://www.gov.uk/tax-on-pension/tax-when-you-live-abroad","")],
+   extra_sources_note="",
+   related=["nre-vs-nro","uk-pension-isa-moving-to-india","inheriting-in-india-from-uk"]))
 
 # Local-only calculators/deadline helpers. Every rule stated here links to its
 # official source inline; results are arithmetic on the reader's own inputs,
@@ -644,11 +724,94 @@ tab; nothing is sent or stored. This is a guide, not tax advice.</p>
 </div>
 """
 
+DEADLINE_TOOL = """
+<h2>Build your deadline calendar</h2>
+<div class="calc" data-calc="deadlines">
+<h3>Deadline calendar (.ics) tool</h3>
+<p>Fill in only the dates that apply to you. The preview lists every reminder that will go into
+the file; download it and open it to add the events to your calendar. Dates stay in this tab;
+nothing is sent or stored. This is a guide, not advice.</p>
+<label for="dlPassportDate">Date you received the new passport (OCI update: +3 months)</label>
+<input type="date" id="dlPassportDate" data-dl-passport>
+<label for="dlSaleDate">UK property sale completion date (HMRC report: +60 days)</label>
+<input type="date" id="dlSaleDate" data-dl-sale>
+<label for="dlCustom1Label">Your own deadline — label</label>
+<input type="text" id="dlCustom1Label" data-dl-custom1-label maxlength="80" placeholder="e.g. Passport expires">
+<label for="dlCustom1Date">Your own deadline — date</label>
+<input type="date" id="dlCustom1Date" data-dl-custom1-date>
+<label for="dlCustom2Label">Another of your own deadlines — label</label>
+<input type="text" id="dlCustom2Label" data-dl-custom2-label maxlength="80" placeholder="e.g. Filing date I confirmed">
+<label for="dlCustom2Date">Another of your own deadlines — date</label>
+<input type="date" id="dlCustom2Date" data-dl-custom2-date>
+<label for="dlRemind">Remind me</label>
+<select id="dlRemind" data-dl-remind>
+<option value="both">7 days before and 1 day before</option>
+<option value="7">7 days before</option>
+<option value="1">1 day before</option>
+<option value="none">No reminder — just the date</option>
+</select>
+<div class="calc-result" data-dl-result aria-live="polite"></div>
+<div class="actions"><button class="btn" type="button" data-dl-download disabled>Download calendar (.ics)</button></div>
+<p class="status" data-dl-status aria-live="polite"></p>
+<p class="small">Official sources: <a href="https://ociservices.gov.in/onlineOCI/miscFAQs" target="_blank" rel="noopener noreferrer">OCI Miscellaneous Services FAQs</a> (3-month free window) ·
+<a href="https://www.gov.uk/report-and-pay-your-capital-gains-tax" target="_blank" rel="noopener noreferrer">GOV.UK — report and pay Capital Gains Tax</a> (60 days).
+Custom deadlines carry no rule claim — confirm those dates yourself.</p>
+</div>
+"""
+
+PORTFOLIO_TOOL = """
+<h2>See your allocation snapshot</h2>
+<div class="calc" data-calc="portfolio">
+<h3>Portfolio allocation snapshot tool</h3>
+<p>Enter balances in <strong>one currency</strong> — this tool does not convert currencies.
+Each category is shown as a percentage of the total you entered. There is no target or ideal
+percentage, and nothing here is a recommendation or a tax calculation. Figures stay in this
+tab; nothing is sent or stored.</p>
+<label for="pfCurrency">Currency of every figure below</label>
+<select id="pfCurrency" data-pf-currency>
+<option value="₹">₹ Indian rupees (INR)</option>
+<option value="£">£ Pounds (GBP)</option>
+<option value="$">$ US dollars (USD)</option>
+<option value="€">€ Euros (EUR)</option>
+<option value="AED ">AED UAE dirhams</option>
+<option value="">Other / no symbol</option>
+</select>
+<label for="pfNre">NRE accounts</label>
+<input type="number" id="pfNre" data-pf-amount data-pf-label="NRE accounts" min="0" step="any" inputmode="decimal" placeholder="e.g. 500000">
+<label for="pfNro">NRO accounts</label>
+<input type="number" id="pfNro" data-pf-amount data-pf-label="NRO accounts" min="0" step="any" inputmode="decimal">
+<label for="pfInvest">Mutual funds, shares or demat (India)</label>
+<input type="number" id="pfInvest" data-pf-amount data-pf-label="Mutual funds, shares or demat (India)" min="0" step="any" inputmode="decimal">
+<label for="pfEpf">EPF / PPF / NPS</label>
+<input type="number" id="pfEpf" data-pf-amount data-pf-label="EPF / PPF / NPS" min="0" step="any" inputmode="decimal">
+<label for="pfProperty">Property or land in India</label>
+<input type="number" id="pfProperty" data-pf-amount data-pf-label="Property or land in India" min="0" step="any" inputmode="decimal">
+<label for="pfPension">UK pension</label>
+<input type="number" id="pfPension" data-pf-amount data-pf-label="UK pension" min="0" step="any" inputmode="decimal">
+<label for="pfIsa">ISA</label>
+<input type="number" id="pfIsa" data-pf-amount data-pf-label="ISA" min="0" step="any" inputmode="decimal">
+<label for="pfCash">Cash or other savings</label>
+<input type="number" id="pfCash" data-pf-amount data-pf-label="Cash or other savings" min="0" step="any" inputmode="decimal">
+<label for="pfOther">Other assets</label>
+<input type="number" id="pfOther" data-pf-amount data-pf-label="Other assets" min="0" step="any" inputmode="decimal">
+<div class="calc-result" data-pf-result aria-live="polite"></div>
+<div class="actions"><button class="btn" type="button" data-pf-copy disabled>Copy snapshot</button><button class="btn" type="button" data-pf-download disabled>Download snapshot</button></div>
+<p class="status" data-pf-status aria-live="polite"></p>
+<p class="small">Percentages of your entered total only — no official or ideal percentage exists
+for these categories. Category rules: <a href="https://wm.incometaxindia.gov.in/w/is-income-earned-in-nre-and-nro-accounts-taxable-in-the-hands-of-nris-" target="_blank" rel="noopener noreferrer">Income Tax Department on NRE/NRO</a> ·
+<a href="https://www.gov.uk/individual-savings-accounts/if-you-move-abroad" target="_blank" rel="noopener noreferrer">GOV.UK on ISAs abroad</a> ·
+<a href="https://www.gov.uk/tax-on-pension/tax-when-you-live-abroad" target="_blank" rel="noopener noreferrer">GOV.UK on pension tax abroad</a>.
+This is a guide, not financial or tax advice.</p>
+</div>
+"""
+
 CALCULATORS = {
  "oci-update-new-passport": OCI_CALC,
  "minor-child-oci": OCI_CALC,
  "nre-vs-nro": NRO_CALC,
  "returning-to-india-from-uk": RESIDENCY_CALC,
+ "deadline-calendar": DEADLINE_TOOL,
+ "portfolio-allocation-snapshot": PORTFOLIO_TOOL,
 }
 
 BY_SLUG = {p["slug"]: p for p in PAGES}
@@ -657,7 +820,8 @@ TOPIC = {"oci-update-new-passport":"topic-passport","pan-shows-resident":"topic-
  "nre-vs-nro":"topic-nre-nro","inheriting-in-india-from-uk":"topic-inheritance",
  "first-oci":"topic-first-oci","minor-child-oci":"topic-minor-oci",
  "returning-to-india-from-uk":"topic-returning","uk-pension-isa-moving-to-india":"topic-returning",
- "keeping-selling-uk-property":"topic-returning","indian-income-uk-fig-relief":"topic-tax"}
+ "keeping-selling-uk-property":"topic-returning","indian-income-uk-fig-relief":"topic-tax",
+ "deadline-calendar":"topic-passport","portfolio-allocation-snapshot":"topic-nre-nro"}
 CHECKLISTS = {
  "oci-update-new-passport":["New passport photo page scan","Recent passport-style photograph","Certificate for any detail change, if that applies","Old passport kept as the proof chain","List of PAN, bank, broker and booking records quoting the old number"],
  "pan-shows-resident":["Passport and overseas address proof","E-filing login, or PAN and date of birth to register","Check whether the PAN is operative on the official portal","List of banks and brokers whose KYC also needs updating"],
@@ -691,6 +855,8 @@ CHECKLISTS = {
    "Effect of a FIG claim on allowances and foreign losses, checked before claiming",
    "Foreign tax credit or treaty-exclusive treatment for each income item"],
  "minor-child-oci":["Child's birth certificate naming both parents","Child's passport and a recent photograph","Both parents' passports and OCI/citizenship proof","Consent paperwork your mission requires","Diary note for the child's passport expiry"],
+ "deadline-calendar":["Date the new passport was received, if that applies","UK property completion date, if that applies","Your own confirmed deadlines, with labels","Check each worked-out date against its official page","Open the downloaded .ics file to add the events"],
+ "portfolio-allocation-snapshot":["Balances for each category, in one currency","Each asset counted in exactly one category","Note any currency conversion you did yourself, and the rate","Remember property is not quickly accessible cash","No target percentage — decide changes only with advice if needed"],
 }
 RELATED_WHY = {
  "oci-update-new-passport":{"first-oci":"New to OCI altogether? Start with eligibility.","minor-child-oci":"Updating a child's OCI after their passport renewal.","pan-shows-resident":"Your passport changed — check the PAN record too."},
@@ -703,11 +869,15 @@ RELATED_WHY = {
  "keeping-selling-uk-property":{"returning-to-india-from-uk":"The wider return: HMRC, RNOR and converting accounts.","uk-pension-isa-moving-to-india":"Pensions and ISAs have their own move-abroad rules.","indian-income-uk-fig-relief":"UK resident with Indian income? Reporting and FIG relief explained."},
  "indian-income-uk-fig-relief":{"nre-vs-nro":"Which account the Indian income sits in changes its Indian tax treatment.","inheriting-in-india-from-uk":"Inheriting in India while UK resident brings its own reporting questions.","returning-to-india-from-uk":"Planning the move back: HMRC, split year and RNOR in order."},
  "minor-child-oci":{"first-oci":"Your own first OCI, if you do not have one.","oci-update-new-passport":"The update steps at each child passport renewal.","inheriting-in-india-from-uk":"If your child may inherit Indian assets."},
+ "deadline-calendar":{"oci-update-new-passport":"The 3-month OCI update window behind the first date.","keeping-selling-uk-property":"The 60-day UK property report behind the second.","returning-to-india-from-uk":"Planning a return has its own order of dates."},
+ "portfolio-allocation-snapshot":{"nre-vs-nro":"Which account each balance sits in, and why the pots differ.","uk-pension-isa-moving-to-india":"Pension and ISA rules if you move to India.","inheriting-in-india-from-uk":"Inherited assets change the picture — transmission first."},
 }
 SEARCH_ITEMS = [(p["title"], f"{BASE}/guides/{p['slug']}/") for p in PAGES] + [
  ("Calculator: OCI passport-update deadline (3-month free window)", f"{BASE}/guides/oci-update-new-passport/"),
  ("Calculator: NRO interest TDS estimate", f"{BASE}/guides/nre-vs-nro/"),
  ("Calculator: residency day-count checker", f"{BASE}/guides/returning-to-india-from-uk/"),
+ ("Tool: deadline calendar — .ics reminders for your dates", f"{BASE}/guides/deadline-calendar/"),
+ ("Tool: portfolio allocation snapshot — percentages of your figures", f"{BASE}/guides/portfolio-allocation-snapshot/"),
  ("My guide — what may apply to you", f"{BASE}/#myGuide"),
  ("PAN check", f"{BASE}/#panChecker"),
  ("Can I invest or buy?", f"{BASE}/#eligibilityPanel"),
@@ -845,6 +1015,99 @@ def footer_js(title=""):
     " Deemed-residence, RNOR and treaty rules are not covered here — check the official page"+
     " above and consult a qualified CA before acting.";}
   [year,four,cat].forEach(function(el){el.addEventListener("input",run);el.addEventListener("change",run);});});
+ /* Deadline calendar: .ics built in the tab from the reader's dates only. */
+ document.querySelectorAll("[data-calc='deadlines']").forEach(function(box){
+  var passport=box.querySelector("[data-dl-passport]"),sale=box.querySelector("[data-dl-sale]"),
+      c1l=box.querySelector("[data-dl-custom1-label]"),c1d=box.querySelector("[data-dl-custom1-date]"),
+      c2l=box.querySelector("[data-dl-custom2-label]"),c2d=box.querySelector("[data-dl-custom2-date]"),
+      remind=box.querySelector("[data-dl-remind]"),out=box.querySelector("[data-dl-result]"),
+      btn=box.querySelector("[data-dl-download]"),status=box.querySelector("[data-dl-status]");
+  function parse(v){if(!v)return null;var p=v.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+  function addMonths(d,n){var r=new Date(d.getFullYear(),d.getMonth()+n,d.getDate());
+   if(r.getDate()!==d.getDate())r=new Date(r.getFullYear(),r.getMonth(),0);return r;}
+  function events(){var ev=[],p=parse(passport.value),s=parse(sale.value);
+   if(p)ev.push({date:addMonths(p,3),title:"OCI passport update — 3-month free window ends",
+     desc:"Passport updation is generally free within 3 months of receipt of the new passport; a US$25 fee may apply after that (check any waiver). Official source: https://ociservices.gov.in/onlineOCI/miscFAQs — Roots & Rules guide, not advice."});
+   if(s){var due=new Date(s);due.setDate(due.getDate()+60);
+     ev.push({date:due,title:"UK property sale — 60-day HMRC report due",
+       desc:"Non-residents generally report a UK property sale to HMRC and pay any capital gains tax within 60 days of completion. Official source: https://www.gov.uk/report-and-pay-your-capital-gains-tax — Roots & Rules guide, not advice."});}
+   [[c1l,c1d],[c2l,c2d]].forEach(function(pair){var d=parse(pair[1].value),label=pair[0].value.trim();
+     if(d)ev.push({date:d,title:label||"My deadline",
+       desc:"Your own deadline, entered in the Roots & Rules deadline calendar. No rule is claimed for this date — confirm it yourself."});});
+   ev.sort(function(a,b){return a.date-b.date;});return ev;}
+  function esc(t){return t.replace(/\\\\/g,"\\\\\\\\").replace(/;/g,"\\\\;").replace(/,/g,"\\\\,").replace(/\\\\n/g,"\\\\n");}
+  function fold(line){var parts=[];while(line.length>73){parts.push(line.slice(0,73));line=" "+line.slice(73);}
+   parts.push(line);return parts.join("\\r\\n");}
+  function ymd(d){function pad(n){return (n<10?"0":"")+n;}
+   return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());}
+  function ics(ev){var now=new Date(),stamp=now.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+   var alarms=remind.value==="both"?[7,1]:remind.value==="none"?[]:[+remind.value];
+   var lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Roots & Rules//Deadline calendar//EN","CALSCALE:GREGORIAN"];
+   ev.forEach(function(e,i){var end=new Date(e.date);end.setDate(end.getDate()+1);
+     lines.push("BEGIN:VEVENT","UID:roots-deadline-"+ymd(e.date)+"-"+i+"@nri.thepracticeroom.blog",
+       "DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+ymd(e.date),"DTEND;VALUE=DATE:"+ymd(end),
+       fold("SUMMARY:"+esc(e.title)),fold("DESCRIPTION:"+esc(e.desc)));
+     alarms.forEach(function(days){lines.push("BEGIN:VALARM","ACTION:DISPLAY",
+       "TRIGGER:-P"+days+"D",fold("DESCRIPTION:"+esc(e.title)),"END:VALARM");});
+     lines.push("END:VEVENT");});
+   lines.push("END:VCALENDAR");return lines.join("\\r\\n")+"\\r\\n";}
+  function run(){var ev=events();btn.disabled=!ev.length;
+   if(!ev.length){out.textContent="";return;}
+   out.innerHTML="<strong>"+ev.length+" reminder"+(ev.length===1?"":"s")+" ready:</strong><ul>"+
+     ev.map(function(e){return "<li>"+fmtDate(e.date)+" — "+
+       e.title.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</li>";}).join("")+"</ul>";}
+  [passport,sale,c1l,c1d,c2l,c2d,remind].forEach(function(el){
+   el.addEventListener("input",run);el.addEventListener("change",run);});
+  btn.addEventListener("click",function(){var ev=events();if(!ev.length)return;
+   var a=document.createElement("a");
+   a.href=URL.createObjectURL(new Blob([ics(ev)],{type:"text/calendar"}));
+   a.download="roots-and-rules-deadlines.ics";a.click();
+   setTimeout(function(){URL.revokeObjectURL(a.href);},500);
+   status.textContent="Calendar file downloaded — open it to add the events.";});
+  run();});
+ /* Portfolio snapshot: percentages of the reader's entered total only. */
+ document.querySelectorAll("[data-calc='portfolio']").forEach(function(box){
+  var currency=box.querySelector("[data-pf-currency]"),
+      amounts=[].slice.call(box.querySelectorAll("[data-pf-amount]")),
+      out=box.querySelector("[data-pf-result]"),copyBtn=box.querySelector("[data-pf-copy]"),
+      dlBtn=box.querySelector("[data-pf-download]"),status=box.querySelector("[data-pf-status]");
+  function rows(){var list=amounts.map(function(el){return {label:el.dataset.pfLabel,
+      value:parseFloat(el.value)};}).filter(function(r){return r.value>0;});
+   var total=list.reduce(function(s,r){return s+r.value;},0);
+   list.forEach(function(r){r.pct=total?r.value/total*100:0;});
+   list.sort(function(a,b){return b.value-a.value;});return {list:list,total:total};}
+  function money(n){return currency.value+n.toLocaleString("en-GB",{maximumFractionDigits:0});}
+  function snapshotText(){var r=rows();if(!r.total)return "";
+   var lines=["Portfolio allocation snapshot — "+fmtDate(new Date()),
+     "Percentages of the total entered ("+money(r.total)+"), one currency, no conversion.",
+     "No target allocation, recommendation or tax claim. Roots & Rules guide, not advice.",""];
+   r.list.forEach(function(row){lines.push(row.label+": "+money(row.value)+
+     " ("+row.pct.toFixed(1)+"%)");});
+   return lines.join("\\n");}
+  function run(){var r=rows();copyBtn.disabled=dlBtn.disabled=!r.total;
+   if(!r.total){out.textContent="";return;}
+   out.innerHTML="<strong>Total entered: "+money(r.total)+"</strong> across "+
+     r.list.length+" categor"+(r.list.length===1?"y":"ies")+
+     ". Largest share: "+r.list[0].label+" at "+r.list[0].pct.toFixed(1)+"%."+
+     r.list.map(function(row){return '<div class="alloc-row"><span>'+row.label+
+       '</span><span class="alloc-track"><span class="alloc-bar" style="display:block;width:'+
+       row.pct.toFixed(1)+'%"></span></span><span class="alloc-pct">'+
+       row.pct.toFixed(1)+"%</span></div>";}).join("")+
+     '<p class="small">Shares of your entered total only — no official or ideal percentage, '+
+     "and property may not be quickly accessible cash.</p>";}
+  amounts.concat([currency]).forEach(function(el){
+   el.addEventListener("input",run);el.addEventListener("change",run);});
+  copyBtn.addEventListener("click",function(){var t=snapshotText();if(!t)return;
+   if(navigator.clipboard&&navigator.clipboard.writeText){
+     navigator.clipboard.writeText(t).then(function(){status.textContent="Snapshot copied.";},
+       function(){status.textContent="Copy failed — use Download instead.";});
+   }else status.textContent="Copy unavailable in this browser — use Download instead.";});
+  dlBtn.addEventListener("click",function(){var a=document.createElement("a");
+   a.href=URL.createObjectURL(new Blob([snapshotText()],{type:"text/plain"}));
+   a.download="portfolio-allocation-snapshot.txt";a.click();
+   setTimeout(function(){URL.revokeObjectURL(a.href);},500);
+   status.textContent="Snapshot downloaded.";});
+  run();});
 })();
 </script>"""
 
@@ -858,7 +1121,7 @@ def page_html(p):
     rel = "".join(f'<li><a href="../{r}/">{html.escape(BY_SLUG[r]["title"])}</a><br><span class="small">{html.escape(RELATED_WHY[p["slug"]].get(r,""))}</span></li>' for r in p["related"])
     checks = "".join(f'<label><input type="checkbox"> {html.escape(c)}</label>' for c in CHECKLISTS[p["slug"]])
     ld = json.dumps({"@context":"https://schema.org","@type":"Article","headline":p["title"],
-        "description":p["desc"],"inLanguage":"en-GB","dateModified":"2026-12-27",
+        "description":p["desc"],"inLanguage":"en-GB","dateModified":"2026-12-28",
         "mainEntityOfPage":url,"author":{"@type":"Organization","name":"Roots & Rules"},
         "publisher":{"@type":"Organization","name":"Roots & Rules"}}, ensure_ascii=False)
     return f"""<!doctype html>
@@ -919,7 +1182,7 @@ and see the general information that may apply to you.</p>
 
 def hub_html():
     url = f"{BASE}/guides/"
-    desc = "Plain-language Roots & Rules guides: OCI update after a new passport, PAN residential status, NRE vs NRO, inheriting in India from the UK, first OCI, OCI for a minor child, returning to India from the UK, UK pensions and ISAs, keeping or selling UK property, and Indian income under the UK FIG regime. General information, not advice."
+    desc = "Plain-language Roots & Rules guides: OCI update after a new passport, PAN residential status, NRE vs NRO, inheriting in India from the UK, first OCI, OCI for a minor child, returning to India from the UK, UK pensions and ISAs, keeping or selling UK property, Indian income under the UK FIG regime, a deadline calendar tool and a portfolio allocation snapshot tool. General information, not advice."
     items = "".join(f'<li><a href="{p["slug"]}/">{html.escape(p["title"])}</a><br><span class="small">{html.escape(p["lede"])}</span></li>' for p in PAGES)
     return f"""<!doctype html>
 <html lang="en-GB" data-theme="system">
@@ -953,19 +1216,21 @@ Pick the guide that matches your question — or build your own guide below and 
 to the parts that may apply to you. No names, no sign-in.</p>
 {DISCLAIMER}
 <ul>{items}</ul>
-<h2>Calculators</h2>
-<p>Local-only tools on the guide pages — figures stay in your tab, nothing is sent or stored,
-and each one links the official source behind its rule. They also appear as cards in
+<h2>Calculators and tools</h2>
+<p>Local-only tools on the guide pages — figures and dates stay in your tab, nothing is sent or
+stored, and each one links the official source behind its rule. They also appear as cards in
 <a href="{BASE}/#myGuide">My guide</a> when your answers make them relevant.</p>
 <ul>
 <li><a href="oci-update-new-passport/">OCI passport-update deadline calculator</a><br><span class="small">Date the new passport was received → the 3-month free-update window and US$25 late fee position.</span></li>
 <li><a href="nre-vs-nro/">NRO interest TDS estimate calculator</a><br><span class="small">Interest × 30% plus surcharge/cess, with the treaty-rate caveat.</span></li>
 <li><a href="returning-to-india-from-uk/">Residency day-count checker</a><br><span class="small">Days this year and the preceding four against the 182/60/120-day basic tests.</span></li>
+<li><a href="deadline-calendar/">Deadline calendar (.ics) tool</a><br><span class="small">Your dates → a calendar file with reminders: OCI 3-month window, UK property 60-day report, and your own deadlines.</span></li>
+<li><a href="portfolio-allocation-snapshot/">Portfolio allocation snapshot tool</a><br><span class="small">Balances in one currency → percentages of your entered total. No target, no recommendation, no tax claim.</span></li>
 </ul>
 <p><a class="cta" href="{BASE}/#myGuide">Build my guide →</a></p>
 <p class="small">Spotted an error or something missing? <a href="{BASE}/#feedbackPanel">Give feedback</a></p>
 </main>
-{footer_html("./", CHECKED_NEW)}
+{footer_html("./", CHECKED_TOOLS)}
 </div>
 {tabbar_html()}
 {footer_js()}
@@ -983,7 +1248,7 @@ print("wrote hub")
 urls = [(f"{BASE}/","1.0"),(f"{BASE}/guides/","0.8")] + [(f"{BASE}/guides/{p['slug']}/","0.8") for p in PAGES]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u,pr in urls:
-    sm.append(f"  <url><loc>{u}</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>{pr}</priority></url>")
+    sm.append(f"  <url><loc>{u}</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>{pr}</priority></url>")
 sm.append("</urlset>")
 (ROOT/"sitemap.xml").write_text("\n".join(sm)+"\n", encoding="utf-8")
 print("wrote sitemap", len(urls), "urls")

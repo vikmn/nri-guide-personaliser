@@ -3960,6 +3960,7 @@ function findResultsFor(query){
     var score = findScore(query, s.label, s.keywords, s.desc);
     if(score) out.push({ score:score, label:s.label, desc:s.desc, kind:s.kind,
       go:function(){
+        if(s.url){ window.location.assign(s.url); return; }
         /* Adjust panel is hidden until a guide exists. */
         if(s.target === "tweakPanel" &&
            document.getElementById("tweakPanel").hidden){

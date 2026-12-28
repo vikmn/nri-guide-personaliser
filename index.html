@@ -940,9 +940,10 @@ body.toast-show .jump{display:none!important}
     </button>
     <a class="path guides-path" href="https://nri.thepracticeroom.blog/guides/">
       <span class="path-main"><b>Browse the guides</b>
-      <small>Ten short, shareable pages: OCI after a new passport, a PAN that shows
+      <small>Twelve short, shareable pages: OCI after a new passport, a PAN that shows
       you as resident, NRE vs NRO, inheriting from the UK, first OCI, OCI for a child,
-      returning to India, UK pension and ISA, UK property, and Indian income/FIG relief.</small></span>
+      returning to India, UK pension and ISA, UK property, Indian income/FIG relief,
+      plus deadline-calendar and portfolio-snapshot tools.</small></span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
   </div>
@@ -1519,6 +1520,8 @@ var state = {};   // id -> value (single) or array (multi); in-memory only
 var CONTENT_LAST_CHECKED = "2026-12-25";
 var CONTENT_NEXT_CHECK = "2027-01-01";
 var CONTENT_CHANGELOG = [
+  { date:"28 December 2026",
+    note:"Two tools added: a deadline calendar that turns dates you enter (new passport received, UK property sale completed, your own deadlines) into a downloadable .ics file with reminders, each worked-out date linking its official source; and a portfolio allocation snapshot that shows balances you enter in one currency as percentages of your entered total — no target allocation, no recommendation and no tax claim. Both appear as cards in My guide when your answers make them relevant, are listed under Calculators and tools on the guides hub, and are findable by searching \u201ccalendar\u201d or \u201cportfolio\u201d. Inputs stay in the tab; nothing is sent or stored. General information only, not advice." },
   { date:"27 December 2026",
     note:"Calculators in My guide: the OCI passport-update deadline, NRO interest TDS estimate and residency day-count tools from the guide pages now also appear as cards in My guide when your answers make them relevant, are findable by searching \u201ccalculator\u201d, and are listed on the guides hub. Inputs stay in the tab; each tool links the official source behind its rule. Persona re-test (first OCI, OCI near 50 with a new passport, Gulf property/rent, US investor, parent of a minor without OCI, planning a return, search-only, PAN checker with no PAN) also fixed a child-OCI card that implied a renewal had happened. General information only, not advice." },
   { date:"27 December 2026",
@@ -2504,6 +2507,32 @@ function buildFeed(){
       "India entry/exit dates for this year and the preceding four",
       { href:"https://nri.thepracticeroom.blog/guides/returning-to-india-from-uk/",
         label:"Open the residency day-count checker" });
+  }
+  if(anyOf("passport",["recent","late","expiring"]) ||
+     (has("childStatus","oci") && has("passportChange","child")) ||
+     res === "returning" || has("goals","return")){
+    card(anyOf("passport",["recent","late"]) ? "now" : "next","Deadlines",
+      "Tool: deadline calendar — download .ics reminders for your dates",
+      "Turn dates you already know into calendar reminders: the OCI passport-update window (generally free within 3 months of receipt of the new passport), the 60-day HMRC report after a UK property sale completes, and your own deadlines with your own labels. Each worked-out date links its official source on the tool page; custom deadlines carry no rule claim, so confirm those yourself. Dates stay in this tab and the .ics file is built in your browser. This is a guide, not advice.",
+      ["Open the tool and enter only the dates that apply to you",
+       "Check the preview list against the official pages linked there",
+       "Download the .ics file and open it to add the events and reminders"],
+      "The dates that apply to you (passport received, sale completion, your own deadlines)",
+      { href:"https://nri.thepracticeroom.blog/guides/deadline-calendar/",
+        label:"Open the deadline calendar tool" });
+  }
+  if(anyOf("assets",["nre","nro","property","invest","epf","business"]) ||
+     anyOf("goals",["invest","repatriate"]) ||
+     anyOf("income",["rent","interest","dividends","pension"])){
+    card("next","Investments",
+      "Tool: portfolio allocation snapshot — percentages of your own figures",
+      "See where your money sits: enter balances in one currency and each category is shown as a percentage of the total you entered, as bars you can copy or download. There is no official or ideal percentage for any category, and the snapshot makes no recommendation and no tax claim — property, for example, may be a large share while not being quickly accessible cash. The tool page links the official pages for the category rules. Figures stay in this tab. This is a guide, not financial or tax advice.",
+      ["Open the tool and pick the one currency every figure will be in",
+       "Enter each asset once, in exactly one category; leave the rest blank",
+       "Copy or download the snapshot if you want to keep or compare it later"],
+      "Balances by category, all in one currency",
+      { href:"https://nri.thepracticeroom.blog/guides/portfolio-allocation-snapshot/",
+        label:"Open the portfolio snapshot tool" });
   }
 
   /* Watchlist defaults */
@@ -4741,7 +4770,7 @@ var TOPICS = [
     hint:"Choose “I want my first OCI” and your application guide will appear" },
   { id:"passport", label:"New / updated passport scenarios",
     desc:"Renewed, replaced, lost, name or nationality changed, travel booked on the old one, expiring — and the OCI/PAN/KYC cascade",
-    keywords:"calculator deadline passport renewed renewal replaced new number update cascade lost stolen damaged name change spelling nationality second passport dual expired expiring expiry travel booked visa evisa eta transfer ukvi residence permit child passport particulars miscellaneous",
+    keywords:"calculator deadline calendar ics reminder passport renewed renewal replaced new number update cascade lost stolen damaged name change spelling nationality second passport dual expired expiring expiry travel booked visa evisa eta transfer ukvi residence permit child passport particulars miscellaneous",
     cats:["Passport","OCI","Children · OCI"], matchTitle:"passport", question:"passport",
     hint:"Tell us whether your passport was renewed/replaced and which scenario applies — the matching route will appear in your guide" },
   { id:"oci", label:"OCI expiry, renewal & passport updates",
@@ -4766,7 +4795,7 @@ var TOPICS = [
     hint:"Start with where you live — tax residence drives the rest" },
   { id:"money", label:"Money, accounts & investing",
     desc:"NRE/NRO, mutual funds, shares, PPF/EPF, moving money out",
-    keywords:"calculator tds money account nre nro invest mutual fund shares demat pis ppf epf nps repatriate repatriation transfer bank deposit kyc loan mortgage pension retire retirement capital gains 15ca 15cb form 145 146 joint",
+    keywords:"calculator portfolio allocation snapshot percentage tds money account nre nro invest mutual fund shares demat pis ppf epf nps repatriate repatriation transfer bank deposit kyc loan mortgage pension retire retirement capital gains 15ca 15cb form 145 146 joint",
     cats:["Banking","Investments","EPF / PPF","Repatriation"], question:"assets",
     hint:"Pick what you hold in India and the money guidance will appear in your guide" },
   { id:"property", label:"Property in India",
@@ -4796,8 +4825,8 @@ var SECTIONS_INDEX = [
     keywords:"my guide build start questions answer personalised personalized questionnaire cards summary copy download share shareable link checklist watchlist needed do now plan next example",
     target:"myGuide" },
   { label:"Browse the guides", kind:"Guides",
-    desc:"Ten short, shareable pages: OCI after a new passport, a PAN that shows you as resident, NRE vs NRO, inheriting from the UK, first OCI, OCI for a child, returning to India, UK pension and ISA, UK property, and Indian income/FIG relief",
-    keywords:"guides guide pages articles browse read share shareable oci passport pan resident nre nro inheritance inheriting first oci minor child returning pension isa property fig",
+    desc:"Twelve short, shareable pages: OCI after a new passport, a PAN that shows you as resident, NRE vs NRO, inheriting from the UK, first OCI, OCI for a child, returning to India, UK pension and ISA, UK property, Indian income/FIG relief, a deadline calendar tool and a portfolio allocation snapshot tool",
+    keywords:"guides guide pages articles browse read share shareable oci passport pan resident nre nro inheritance inheriting first oci minor child returning pension isa property fig deadline calendar portfolio allocation",
     url:"https://nri.thepracticeroom.blog/guides/" },
   { label:"Calculator: OCI passport-update deadline", kind:"Tool",
     desc:"Enter the date the new passport was received and see the 3-month free-update window and US$25 late fee position",
@@ -4811,6 +4840,14 @@ var SECTIONS_INDEX = [
     desc:"Days in India this year and the preceding four, against the 182/60/120-day basic residence tests",
     keywords:"calculator residency residence day count days 182 60 120 365 nri rnor tax status",
     url:"https://nri.thepracticeroom.blog/guides/returning-to-india-from-uk/" },
+  { label:"Tool: deadline calendar (.ics)", kind:"Tool",
+    desc:"Enter dates you know — new passport received, UK property sale completed, your own deadlines — and download calendar reminders",
+    keywords:"tool deadline calendar ics reminder reminders dates passport oci 3 months property sale 60 days download",
+    url:"https://nri.thepracticeroom.blog/guides/deadline-calendar/" },
+  { label:"Tool: portfolio allocation snapshot", kind:"Tool",
+    desc:"Balances in one currency as percentages of your entered total — no target, no recommendation, no tax claim",
+    keywords:"tool portfolio allocation snapshot percentage percentages chart assets balances nre nro property pension isa share",
+    url:"https://nri.thepracticeroom.blog/guides/portfolio-allocation-snapshot/" },
   { label:"Check a PAN number", kind:"Tool",
     desc:"Decode a PAN here, plus official links to verify status and fix records",
     keywords:"pan check decode verify holder type fourth character official inoperative",
