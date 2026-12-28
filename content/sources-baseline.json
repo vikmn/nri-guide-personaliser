@@ -15,9 +15,9 @@
     "checked": "2026-12-27"
   },
   "cgibirmingham-circulars": {
-    "sha256": "6243184eab6433247714967595fa19a00c6176a1f2f4c3a1205918815160608e",
+    "sha256": "4330354f3fccf2c3207d082cf8cc89f002d70dd381165733fb4d194338718a5b",
     "chars": 8654,
-    "checked": "2026-12-27"
+    "checked": "2026-12-28"
   },
   "evisa": {
     "sha256": "4e14621f0b100f99000aefa2d45e28815117badce16886bb1a3fa1728b05cbd9",
@@ -63,5 +63,65 @@
     "sha256": "0f48ea7cd948d9b6d0cb8b7a073abce9855ef48b430bdd37c7d9cd0d9e7bd564",
     "chars": 7888,
     "checked": "2026-12-27"
+  },
+  "govuk-leaving-uk": {
+    "sha256": "863eb367424c443e5abd5d0eff1779206236e4eb461117bcd07fb49dc6b2f23a",
+    "chars": 6003,
+    "checked": "2026-12-28"
+  },
+  "govuk-state-pension-abroad": {
+    "sha256": "483f5124d5339cd17ac747f2f4068d3ec8fcafdf69cf74397478c22cb47fa8de",
+    "chars": 5232,
+    "checked": "2026-12-28"
+  },
+  "govuk-pension-tax-abroad": {
+    "sha256": "96ae230ed8c55ca7bdafbd0d492ff1f1471b22abbf112cc39bb0d45e09eb2673",
+    "chars": 3284,
+    "checked": "2026-12-28"
+  },
+  "govuk-isa-move-abroad": {
+    "sha256": "0454602047a3f848a2bf7e05ae13f48518792d4e8e607c02fa0f1c642b6a82f4",
+    "chars": 1880,
+    "checked": "2026-12-28"
+  },
+  "govuk-qrops-transfers": {
+    "sha256": "85af775fa74fd8467bacc981f0c36fc337a2d75be33e31512a9ad0ec18133f71",
+    "chars": 11754,
+    "checked": "2026-12-28"
+  },
+  "govuk-rent-abroad": {
+    "sha256": "a0040fc8161bd6d68961d173070d20c810dc217b1cd1c7a4fc87fcec665d5cb8",
+    "chars": 4150,
+    "checked": "2026-12-28"
+  },
+  "govuk-cgt-report": {
+    "sha256": "8924da446cff19aed06764b92728bc69edc46656356805e9e78ad29968f7bf0a",
+    "chars": 2040,
+    "checked": "2026-12-28"
+  },
+  "govuk-foreign-income": {
+    "sha256": "d0d963a420fef2149e0b766a3b6267f5025b26451811589ee1a33a2f6f674706",
+    "chars": 2592,
+    "checked": "2026-12-28"
+  },
+  "it-nonresident-provisions": {
+    "sha256": "54c2bdd072a69d458fa12ccdd4e848f0a8fbb6b188825348510df54e447aa07a",
+    "chars": 29773,
+    "checked": "2026-12-28"
+  },
+  "abhilekh-patal": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "chars": 0,
+    "checked": "2026-12-28"
+  },
+  "british-library-ior": {
+    "sha256": "a3dfa40aed8ecffb711599356b638a9a0a805f4b754bcbfe97a418a2927d5560",
+    "chars": 29687,
+    "checked": "2026-12-28"
+  },
+  "fibis-bmd": {
+    "sha256": "df8c4fd655299ba7d748e0233ff53646960d44a179d97219700cd1ff5ecc2c78",
+    "chars": 11067,
+    "checked": "2026-12-28"
   }
 }
