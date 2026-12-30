@@ -188,7 +188,7 @@ PAGES = []
 
 PAGES.append(dict(
  slug="oci-update-new-passport", checked=CHECKED_NEW,
- title="OCI update after a new passport: what to do, and by when",
+ title="OCI update with new passport: steps, deadline and fee",
  desc="Got a new passport? How OCI Passport Particulars Updation generally works, the 3-month free window, the late-penalty waiver to 31 December 2026, and when personal-particulars update applies instead. General information, not advice.",
  lede="A new passport generally means updating your OCI record online — OCI itself does not expire, but the record points at a passport number, and that number has changed.",
  body="""
@@ -245,12 +245,12 @@ replacement arrives.</p>
 
 PAGES.append(dict(
  slug="pan-shows-resident",
- title="PAN record shows you as resident in India? How non-residents generally fix it",
+ title="Resident meaning in PAN card: what it shows and how NRIs fix it",
  desc="Your PAN card shows no residential status — the record behind it does. The two separate fixes (e-filing profile and PAN correction), checking operative status, and the non-resident Aadhaar-linking exemption. General information, not tax advice.",
  lede="If you live overseas but your PAN record still looks resident, there are generally two separate fixes — and neither one cascades to your bank or broker KYC.",
  body="""
 <h2>The short version</h2>
-<p>The PAN card itself shows no residential status or address; the record behind it does. Status
+<p>If you are searching for the resident meaning in a PAN card: the card itself shows no residential status or address; the record behind it does. Status
 and address are generally corrected through different routes, and bank, broker and fund-house
 KYC records are separate again — each institution holds its own copy.</p>
 <h2>First, check what the record actually says</h2>
@@ -396,7 +396,7 @@ discuss with a solicitor in both countries.</p>
 
 PAGES.append(dict(
  slug="first-oci",
- title="Getting your first OCI: eligibility first, then documents",
+ title="How to apply for OCI card: eligibility, documents and steps",
  desc="Who may be eligible for OCI (former citizen, descent, minor child, spouse), the exclusion to check early, applying online, and what OCI does and does not give you. General information, not advice.",
  lede="Eligibility first, documents second: gathering proof of Indian origin is generally the part that takes longest, so it is worth starting there rather than with the form.",
  body="""
@@ -449,7 +449,7 @@ OCI application, with the PIO card as supporting evidence of origin.</p>
 
 PAGES.append(dict(
  slug="minor-child-oci", checked=CHECKED_NEW,
- title="OCI for a minor child: eligibility, documents and passport renewals",
+ title="OCI for minor child: new passport update, renewal and validity",
  desc="When a minor child may be eligible for OCI, e-Visa vs OCI for occasional trips, updating a child's OCI at every passport renewal, and the minor-assets traps to check. General information, not advice.",
  lede="A minor child of an Indian citizen, or of a person eligible for OCI, may be eligible in their own right — and once they have OCI, every passport renewal generally means an OCI update too.",
  body="""
