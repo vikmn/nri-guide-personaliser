@@ -462,20 +462,28 @@ long-stay plans.</p>
 <ul>
 <li>The child's birth certificate naming both parents, and the child's passport</li>
 <li>Both parents' passports and OCI/citizenship proof</li>
-<li>Consent paperwork — check whose consent your mission requires, and its current document
-list, before applying</li>
+<li>Parents' marriage certificate, and consent signed by both parents (court custody order if
+separated or divorced) — check your mission's current formats</li>
+<li>Child's surrender certificate, if the child held an Indian passport</li>
 </ul>
-<p>Applying generally follows the same outline as a first OCI: online registration at
-ociservices.gov.in, then your local consulate/service-provider route to submit, show originals
-and give biometrics where required. Fees and processing times vary by country.</p>
+<h2>Applying for a child, in short</h2>
+<ol>
+<li>Register at <a href="https://ociservices.gov.in/onlineOCI/" target="_blank" rel="noopener noreferrer">ociservices.gov.in</a> — child's name exactly as in their passport.</li>
+<li>Online Registration → New OCI registration → Minor applicant → Apply Online. Complete Part A and Part B.</li>
+<li>Upload a square photograph (JPEG, 200–900px, max 200 KB), a signature strip (JPEG, 1:3, e.g. 600×200, max 200 KB; thumb impression if the child cannot sign) and the documents above. <a href="https://ociservices.gov.in/Photo-Spec-FINAL.pdf" target="_blank" rel="noopener noreferrer">Official photo/signature sizes (PDF)</a>. Note the reference number.</li>
+<li>Print and sign — a parent or legal guardian signs for the child, and missions generally want both parents' consent/signatures on the form and copies. Then follow your local consulate/service-provider route with originals and copies, to pay the fee. Biometrics are generally exempt below age 12 (and above 70); check your mission. Fees and processing times vary by country.</li>
+<li>Track the application, then download the child's e-OCI once granted.</li>
+</ol>
 <h2>Every passport renewal means an OCI update</h2>
 <p>Each new passport number generally must be updated on the child's OCI record online —
 whatever their age. There is no physical re-issue cycle at 20 any more; after 20, biometrics may
 be taken at update or on first entry/departure after it.</p>
 <ol>
-<li>At each child passport renewal: OCI Passport Particulars Updation within 3 months (free in
-that window; the US$25 late penalty is currently waived until 31 December 2026), with the new
-passport photo page and a recent photo.</li>
+<li>At each child passport renewal, update within 3 months (free in that window; the US$25 late
+penalty is currently waived until 31 December 2026): log in, Online Registration → OCI
+Miscellaneous Services → Apply Online, enter the old passport number, OCI number and date of
+birth, upload the new passport photo page, square photograph and signature strip, submit and
+save the acknowledgement. Normally faceless and paperless.</li>
 <li>Name or other particulars changed on the child's new passport: Personal Particulars
 Updation with the supporting certificate instead.</li>
 <li>Travel while the update processes is generally allowed — carry the child's OCI card, current
@@ -499,6 +507,7 @@ the nomination.</li>
 """,
  sources=[("Embassy of India — OCI eligibility and services","https://indianembassyusa.gov.in/consular-services/oci",""),
           ("OCI Services — Miscellaneous Services FAQs","https://ociservices.gov.in/onlineOCI/miscFAQs","passport updates, fees, waiver"),
+          ("OCI Services — Guidelines for Photo & Signature (PDF)","https://ociservices.gov.in/Photo-Spec-FINAL.pdf","photo/signature sizes"),
           ("OCI Services — e-OCI FAQs","https://ociservices.gov.in/onlineOCI/eOCICardFAQs","")],
  related=["first-oci","oci-update-new-passport","inheriting-in-india-from-uk"]))
 
@@ -938,7 +947,7 @@ CHECKLISTS = {
    "FIG eligibility and HS266 claim boxes/deadline for each of the first four years",
    "Effect of a FIG claim on allowances and foreign losses, checked before claiming",
    "Foreign tax credit or treaty-exclusive treatment for each income item"],
- "minor-child-oci":["Child's birth certificate naming both parents","Child's passport and a recent photograph","Both parents' passports and OCI/citizenship proof","Consent paperwork your mission requires","Diary note for the child's passport expiry"],
+ "minor-child-oci":["Child's birth certificate naming both parents","Child's passport","Square photograph JPEG 200–900px, max 200 KB","Signature strip JPEG 1:3 (e.g. 600×200), max 200 KB — or thumb impression","Both parents' passports and OCI/citizenship proof","Consent paperwork your mission requires","Diary note for the child's passport expiry"],
  "deadline-calendar":["Date the new passport was received, if that applies","UK property completion date, if that applies","Your own confirmed deadlines, with labels","Check each worked-out date against its official page","Open the downloaded .ics file to add the events"],
  "portfolio-allocation-snapshot":["Balances for each category, in one currency","Each asset counted in exactly one category","Note any currency conversion you did yourself, and the rate","Remember property is not quickly accessible cash","No target percentage — decide changes only with advice if needed"],
  "ancestry-records-india":["Most recent documented family event, and the documents behind it","Place of the event, with old spellings and district as they were then","Approximate dates and the era each search falls in","Faith/community institution or parish/diocese, if known","Your own research log — names and negative searches stay in it, not here","If proof is needed: the accepting authority's document list, checked first"],
