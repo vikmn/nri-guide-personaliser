@@ -13,6 +13,7 @@ BASE = "https://nri.thepracticeroom.blog"
 CHECKED = "25 December 2026"
 CHECKED_NEW = "27 December 2026"
 CHECKED_TOOLS = "28 December 2026"
+CHECKED_OCI = "30 December 2026"
 
 CSS = """
 /* Same colours, fonts and chrome as the main site (index.html): warm paper
@@ -187,7 +188,7 @@ DISCLAIMER = """<div class="callout"><p><strong>A guide, not advice.</strong> Th
 PAGES = []
 
 PAGES.append(dict(
- slug="oci-update-new-passport", checked=CHECKED_NEW,
+ slug="oci-update-new-passport", checked=CHECKED_OCI,
  title="OCI update with new passport: steps, deadline and fee",
  desc="Got a new passport? How OCI Passport Particulars Updation generally works, the 3-month free window, the late-penalty waiver to 31 December 2026, and when personal-particulars update applies instead. General information, not advice.",
  lede="A new passport generally means updating your OCI record online — OCI itself does not expire, but the record points at a passport number, and that number has changed.",
@@ -402,7 +403,7 @@ discuss with a solicitor in both countries.</p>
  extra_sources_note="Succession, probate and transmission are generally state-court, bank or depository matters; RBI Master Directions (FEMA) cover repatriation."))
 
 PAGES.append(dict(
- slug="first-oci",
+ slug="first-oci", checked=CHECKED_OCI,
  title="How to apply for OCI card: eligibility, documents and steps",
  desc="Who may be eligible for OCI (former citizen, descent, minor child, spouse), the exclusion to check early, applying online, and what OCI does and does not give you. General information, not advice.",
  lede="Eligibility first, documents second: gathering proof of Indian origin is generally the part that takes longest, so it is worth starting there rather than with the form.",
@@ -455,7 +456,7 @@ OCI application, with the PIO card as supporting evidence of origin.</p>
  related=["oci-update-new-passport","minor-child-oci","nre-vs-nro"]))
 
 PAGES.append(dict(
- slug="minor-child-oci", checked=CHECKED_NEW,
+ slug="minor-child-oci", checked=CHECKED_OCI,
  title="OCI for minor child: new passport update, renewal and validity",
  desc="When a minor child may be eligible for OCI, e-Visa vs OCI for occasional trips, updating a child's OCI at every passport renewal, and the minor-assets traps to check. General information, not advice.",
  lede="A minor child of an Indian citizen, or of a person eligible for OCI, may be eligible in their own right — and once they have OCI, every passport renewal generally means an OCI update too.",
