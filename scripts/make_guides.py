@@ -220,6 +220,14 @@ Your old passport number may also sit in your PAN record, bank/broker/fund KYC, 
 records and bookings — each institution updates separately, and a stale number can stall re-KYC
 or check-in. Keep the cancelled old passport as the proof chain linking old and new numbers.</li>
 </ol>
+<h2>On the portal, in short</h2>
+<ol>
+<li>Register or log in at <a href="https://ociservices.gov.in/onlineOCI/" target="_blank" rel="noopener noreferrer">ociservices.gov.in</a>.</li>
+<li>Online Registration → OCI Miscellaneous Services → Apply Online.</li>
+<li>Enter the old (currently linked) passport number, OCI number and date of birth.</li>
+<li>Upload the new passport photo page, a square photograph (JPEG, 200–900px, max 200 KB, face inside the square) and a signature strip (JPEG, 1:3, e.g. 600×200, max 200 KB, inside the box; thumb impression for a minor who cannot sign). <a href="https://ociservices.gov.in/Photo-Spec-FINAL.pdf" target="_blank" rel="noopener noreferrer">Official photo/signature sizes (PDF)</a>.</li>
+<li>Submit and save the acknowledgement. Normally faceless and paperless — no Mission visit, email confirmation follows.</li>
+</ol>
 <h2>When it is not just a number update</h2>
 <p>If your name, spelling, date or place of birth, gender, nationality, or parent/spouse details
 changed on the new passport, that is generally <strong>Personal Particulars Updation</strong>
@@ -230,6 +238,7 @@ route again: report it to the issuing authority first, then run the same update 
 replacement arrives.</p>
 """,
  sources=[("OCI Services — Miscellaneous Services FAQs","https://ociservices.gov.in/onlineOCI/miscFAQs","passport updates, fees, waiver"),
+          ("OCI Services — Guidelines for Photo & Signature (PDF)","https://ociservices.gov.in/Photo-Spec-FINAL.pdf","photo/signature sizes"),
           ("OCI Services — e-OCI FAQs","https://ociservices.gov.in/onlineOCI/eOCICardFAQs",""),
           ("Consulate General of India, Birmingham — recent circulars","https://www.cgibirmingham.gov.in/page/recent-circulars/","e-OCI, fee waiver")],
  related=["first-oci","minor-child-oci","pan-shows-resident"]))
@@ -412,14 +421,14 @@ so expect extra checks and confirm your mission's current document list.</li>
 </ul>
 <p><strong>One exclusion to check early:</strong> a parent, grandparent or great-grandparent who
 was a citizen of Pakistan, Bangladesh or another notified country generally rules OCI out.</p>
-<h2>Applying, in outline</h2>
+<h2>Applying, in short</h2>
 <ol>
-<li>Apply online at ociservices.gov.in (fresh OCI registration): personal and passport details,
-photo and signature to the stated sizes, and uploads of supporting documents.</li>
-<li>Then follow your local route — Indian consulate, its service provider (such as VFS), or FRRO
-in India — to submit, show originals and give biometrics where required. Fees and processing
-times vary by country, so check your mission's page and avoid booking travel around an assumed
-issue date.</li>
+<li>Check eligibility and gather proof of Indian origin first.</li>
+<li>Register at <a href="https://ociservices.gov.in/onlineOCI/" target="_blank" rel="noopener noreferrer">ociservices.gov.in</a> — name exactly as in your passport.</li>
+<li>Online Registration → New OCI registration → your applicant type (Indian origin, minor, or foreign spouse) → Apply Online. Complete Part A (you and your passport) and Part B (family, origin, address, declarations).</li>
+<li>Upload a square photograph (JPEG, 200–900px, max 200 KB), a signature strip (JPEG, 1:3, e.g. 600×200, max 200 KB; thumb impression for a minor who cannot sign) and your supporting documents. <a href="https://ociservices.gov.in/Photo-Spec-FINAL.pdf" target="_blank" rel="noopener noreferrer">Official photo/signature sizes (PDF)</a>. Note the reference number.</li>
+<li>Print and sign the form, then follow your local route — Indian consulate, its service provider (such as VFS), or FRRO in India — with originals and copies, to pay the fee and give biometrics where required. Fees, appointments and processing times vary by country, so check your mission's page and avoid booking travel around an assumed issue date.</li>
+<li>Track the application, then download your e-OCI once granted.</li>
 <li>While you wait, use an e-Visa for any India trip — applying for OCI does not itself give you
 entry.</li>
 <li>If your passport is renewed while the application is pending, tell the mission/service
@@ -434,6 +443,7 @@ OCI application, with the PIO card as supporting evidence of origin.</p>
 """,
  sources=[("Embassy of India — OCI eligibility and services","https://indianembassyusa.gov.in/consular-services/oci",""),
           ("OCI Services portal","https://ociservices.gov.in/onlineOCI/","fresh registration"),
+          ("OCI Services — Guidelines for Photo & Signature (PDF)","https://ociservices.gov.in/Photo-Spec-FINAL.pdf","photo/signature sizes"),
           ("Consulate General of India, Birmingham — recent circulars","https://www.cgibirmingham.gov.in/page/recent-circulars/","PIO cards, e-OCI")],
  related=["oci-update-new-passport","minor-child-oci","nre-vs-nro"]))
 
@@ -897,7 +907,7 @@ TOPIC = {"oci-update-new-passport":"topic-passport","pan-shows-resident":"topic-
  "deadline-calendar":"topic-passport","portfolio-allocation-snapshot":"topic-nre-nro",
  "ancestry-records-india":"topic-ancestry"}
 CHECKLISTS = {
- "oci-update-new-passport":["New passport photo page scan","Recent passport-style photograph","Certificate for any detail change, if that applies","Old passport kept as the proof chain","List of PAN, bank, broker and booking records quoting the old number"],
+ "oci-update-new-passport":["OCI card and old (currently linked) passport number","New passport photo page scan","Square photograph JPEG 200–900px, max 200 KB, face inside the square","Signature JPEG strip 1:3 (e.g. 600×200), max 200 KB, inside the box — or thumb impression for a minor who cannot sign","Certificate for any detail change, if that applies","Old passport kept as the proof chain","List of PAN, bank, broker and booking records quoting the old number"],
  "pan-shows-resident":["Passport and overseas address proof","E-filing login, or PAN and date of birth to register","Check whether the PAN is operative on the official portal","List of banks and brokers whose KYC also needs updating"],
  "nre-vs-nro":["Statements for each account","Where each credit comes from (foreign earnings or Indian income)","TDS and bank interest certificates, if Indian income is involved","Confirm repatriation paperwork with the bank before transferring"],
  "inheriting-in-india-from-uk":["Wills and where they are kept","Nominations on accounts, demat, funds, insurance and property records","Parents' property documents and purchase deeds","Your PAN, OCI and KYC in order","Valuation and cost records for anything you may sell"],
