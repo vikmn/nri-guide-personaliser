@@ -228,6 +228,13 @@ or check-in. Keep the cancelled old passport as the proof chain linking old and 
 <li>Upload the new passport photo page, a square photograph (JPEG, 200–900px, max 200 KB, face inside the square) and a signature strip (JPEG, 1:3, e.g. 600×200, max 200 KB, inside the box; thumb impression for a minor who cannot sign). <a href="https://ociservices.gov.in/Photo-Spec-FINAL.pdf" target="_blank" rel="noopener noreferrer">Official photo/signature sizes (PDF)</a>.</li>
 <li>Submit and save the acknowledgement. Normally faceless and paperless — no Mission visit, email confirmation follows.</li>
 </ol>
+<h2>Common questions</h2>
+<h3>Do I need to update OCI with a new passport?</h3>
+<p>Generally yes — each time a new passport is issued, at any age. OCI itself is lifelong, but the record points at your passport number.</p>
+<h3>How long do I have, and what does it cost?</h3>
+<p>Free within 3 months of receiving the new passport. After that a US$25 fee normally applies; it is currently waived for applications received by 31 December 2026. Check the official portal for the current position.</p>
+<h3>Can I travel while the update is processing?</h3>
+<p>Travel to and from India is officially not restricted during processing — carry your OCI card, current passport and acknowledgement.</p>
 <h2>When it is not just a number update</h2>
 <p>If your name, spelling, date or place of birth, gender, nationality, or parent/spouse details
 changed on the new passport, that is generally <strong>Personal Particulars Updation</strong>
@@ -491,6 +498,13 @@ passport and acknowledgement.</li>
 <li>School, airline and residence-status records for the child may quote the old number too —
 update those in the same pass, and diarise each child's passport expiry separately.</li>
 </ol>
+<h2>Common questions</h2>
+<h3>Is OCI renewal needed for a minor?</h3>
+<p>There is no renewal cycle. What is needed is an online update each time the child gets a new passport, within 3 months.</p>
+<h3>What is OCI validity for minors?</h3>
+<p>OCI is a lifelong visa, including for minors. Travel needs the OCI card plus a currently valid passport, with the record updated to the current passport number.</p>
+<h3>Who signs a minor's OCI application?</h3>
+<p>A parent or legal guardian signs for the child; missions generally want both parents' consent. A child who cannot sign uses a left-hand thumb impression.</p>
 <h2>Minor-assets traps worth checking</h2>
 <ul>
 <li>A minor's income may be clubbed with a parent's for Indian tax, depending on the rules and
