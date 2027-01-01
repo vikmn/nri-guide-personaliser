@@ -1,0 +1,17 @@
+name: PR check
+# Gives the 'Protect main' ruleset a status check to require, so the
+# 'branch must be up to date' (rebased PR) rule is actually enforced.
+# After this first runs on a PR, select the 'site-check' check in
+# Settings -> Rules -> Protect main -> Require status checks.
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  site-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check sitemap, guides and checked date agree
+        run: python3 scripts/pr_check.py
