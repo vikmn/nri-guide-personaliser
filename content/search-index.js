@@ -67,7 +67,7 @@ var TOPICS = [
 ];
 var SECTIONS_INDEX = [
   { label:"My guide — build it, or see your built guide", kind:"Section",
-    desc:"Answer a few questions and your guide builds there: do now, plan next, keep an eye on, plus copy/download and shareable checklist links",
+    desc:"Answer a few questions and your guide builds there: worth checking first, plan ahead, keep an eye on — a general ordering, not advice, plus copy/download and shareable checklist links",
     keywords:"my guide build start questions answer personalised personalized questionnaire cards summary copy download share shareable link checklist watchlist needed do now plan next example",
     target:"myGuide" },
   { label:"Calculator: OCI passport-update deadline", kind:"Tool",
