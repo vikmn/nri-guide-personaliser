@@ -10,6 +10,7 @@ Usage:
   python3 build.py           # write index.html
   python3 build.py --check   # build in memory, verify, write nothing
 """
+import datetime
 import hashlib
 import pathlib
 import re
@@ -48,6 +49,16 @@ def build() -> str:
         return path.read_text(encoding="utf-8")
 
     html = PLACEHOLDER.sub(sub, template)
+    # Single entry: checked/next dates live only in content/changelog.js;
+    # fill the (empty) spans in the template from there.
+    changelog = (ROOT / "content/changelog.js").read_text(encoding="utf-8")
+    for var, attr in [("CONTENT_LAST_CHECKED", "data-last-checked"),
+                      ("CONTENT_NEXT_CHECK", "data-next-check")]:
+        m = re.search(var + r' = "(\d{4})-(\d{2})-(\d{2})"', changelog)
+        if not m:
+            raise SystemExit(f"{var} not found in content/changelog.js")
+        label = datetime.date(*map(int, m.groups())).strftime("%-d %B %Y")
+        html = html.replace(f"<span {attr}></span>", f"<span {attr}>{label}</span>")
     if missing:
         raise SystemExit(f"Missing content files: {', '.join(sorted(set(missing)))}")
     if "@@content/" in html:
