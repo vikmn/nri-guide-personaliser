@@ -7,13 +7,16 @@ deadline-calendar and portfolio-snapshot tools added 28 Dec 2026 (user inputs on
 official links for every rule stated); ancestry-records page added 28 Dec 2026,
 checked against CRS/ORGI, National Archives of India, British Library, FIBIS and
 FamilySearch pages (routing only — no record searching). No unverified claims. Run once; output committed as static HTML under guides/."""
-import html, json, pathlib
+import html, json, pathlib, re
+from datetime import date
 ROOT = pathlib.Path.home()/"workspace/nri-app-deploy"
 BASE = "https://nri.thepracticeroom.blog"
-CHECKED = "25 December 2026"
-CHECKED_NEW = "27 December 2026"
-CHECKED_TOOLS = "28 December 2026"
-CHECKED_OCI = "30 December 2026"
+# Single entry: the checked date lives only in content/changelog.js
+# (CONTENT_LAST_CHECKED); every guide page and the hub use it. No per-guide dates.
+_m = re.search(r'CONTENT_LAST_CHECKED = "(\d{4})-(\d{2})-(\d{2})"',
+               (ROOT/"content/changelog.js").read_text(encoding="utf-8"))
+CHECKED_ISO = "-".join(_m.groups())
+CHECKED = date(*map(int, _m.groups())).strftime("%-d %B %Y")
 
 CSS = """
 /* Same colours, fonts and chrome as the main site (index.html): warm paper
@@ -182,15 +185,29 @@ footer .rules-checked{font-size:12.5px;margin:10px 0 0}
 """
 
 
-DISCLAIMER = """<div class="callout"><p><strong>A guide, not advice.</strong> This page explains the general rules in plain words, from publicly available information. Before you act, check the official page linked below. For tax on income, or tax in two countries, talk to a qualified CA (chartered accountant).</p></div>"""
+DISCLAIMER_TAIL = {
+ "oci-update-new-passport": "Before you act, check the official OCI page linked below and your mission or consulate's current circulars — fees, photo rules and local practice can change.",
+ "first-oci": "Before you apply, check the official OCI eligibility page linked below and your mission or consulate's current requirements — routes and documents can change.",
+ "minor-child-oci": "Before you apply, check the official OCI page linked below and your mission or consulate's current requirements for children — consent and document rules can change.",
+ "ancestry-records-india": "Records vary by era, place and community, and an index entry is a clue, not proof — check the repository's own catalogue, and take legal advice before relying on a record for citizenship, inheritance or other legal purposes.",
+ "deadline-calendar": "This tool only does arithmetic on dates you enter; check each derived deadline against the official source linked for it before relying on it.",
+ "portfolio-allocation-snapshot": "This tool only shows percentages of figures you enter; it does not recommend an allocation, and tax questions need a qualified CA (chartered accountant) or other adviser.",
+}
+DISCLAIMER_DEFAULT_TAIL = "Before you act, check the official page linked below. For tax on income, or tax in two countries, talk to a qualified CA (chartered accountant)."
+def disclaimer_for(slug=None):
+    tail = DISCLAIMER_TAIL.get(slug, DISCLAIMER_DEFAULT_TAIL)
+    return ('<div class="callout"><p><strong>A guide, not advice.</strong> '
+            'This page explains the general rules in plain words, from publicly '
+            f'available information. {tail}</p></div>')
+DISCLAIMER = disclaimer_for()
 
 # slug, title, description, lede, body_html, sources[(label,url,note)], related[slugs]
 PAGES = []
 
 PAGES.append(dict(
- slug="oci-update-new-passport", checked=CHECKED_OCI,
+ slug="oci-update-new-passport",
  title="OCI update with new passport: steps, deadline and fee",
- desc="Got a new passport? How OCI Passport Particulars Updation generally works, the 3-month free window, the late-penalty waiver to 31 December 2026, and when personal-particulars update applies instead. General information, not advice.",
+ desc="Got a new passport? How OCI Passport Particulars Updation generally works, the 3-month free window, the US$25 late fee after that, and when personal-particulars update applies instead. General information, not advice.",
  lede="A new passport generally means updating your OCI record online — OCI itself does not expire, but the record points at a passport number, and that number has changed.",
  body="""
 <h2>The short version</h2>
@@ -207,9 +224,8 @@ over 50. The old age-based re-issue rules (once after 20, once after 50) have be
 with; the one age-linked step left may be biometrics after 20, at update or on first
 entry/departure after it.</li>
 <li><strong>If the free window has passed:</strong> a US$25 late penalty normally applies, but it
-is currently waived for applications received by <strong>31 December 2026</strong> — so a backlog
-may be worth clearing before that date. Check the current position on the official portal and
-your consulate's circulars.</li>
+generally applies — a one-time waiver covered applications received by 31 December 2026, and no extension was found when checked on 1 January 2027. Check the current position on the official portal and
+your consulate's circulars before paying.</li>
 <li><strong>Keep the acknowledgement.</strong> Travel to and from India is officially not
 restricted while a passport update is processing — carry the OCI card, your current passport and
 the update acknowledgement.</li>
@@ -233,7 +249,7 @@ or check-in. Keep the cancelled old passport as the proof chain linking old and 
 <h3>Do I need to update OCI with a new passport?</h3>
 <p>Generally yes — each time a new passport is issued, at any age. OCI itself is lifelong, but the record points at your passport number.</p>
 <h3>How long do I have, and what does it cost?</h3>
-<p>Free within 3 months of receiving the new passport. After that a US$25 fee normally applies; it is currently waived for applications received by 31 December 2026. Check the official portal for the current position.</p>
+<p>Free within 3 months of receiving the new passport. After that a US$25 fee normally applies. A one-time waiver covered applications received by 31 December 2026; no extension was found when checked on 1 January 2027, so expect the fee on a late update and check the official portal before paying.</p>
 <h3>Can I travel while the update is processing?</h3>
 <p>Travel to and from India is officially not restricted during processing — carry your OCI card, current passport and acknowledgement.</p>
 <h2>When it is not just a number update</h2>
@@ -245,10 +261,10 @@ marriage is still subsisting with the update. A lost, stolen or damaged passport
 route again: report it to the issuing authority first, then run the same update cascade once the
 replacement arrives.</p>
 """,
- sources=[("OCI Services — Miscellaneous Services FAQs","https://ociservices.gov.in/onlineOCI/miscFAQs","passport updates, fees, waiver"),
+ sources=[("OCI Services — Miscellaneous Services FAQs","https://ociservices.gov.in/onlineOCI/miscFAQs","passport updates and fees"),
           ("OCI Services — Guidelines for Photo & Signature (PDF)","https://ociservices.gov.in/Photo-Spec-FINAL.pdf","photo/signature sizes"),
           ("OCI Services — e-OCI FAQs","https://ociservices.gov.in/onlineOCI/eOCICardFAQs",""),
-          ("Consulate General of India, Birmingham — recent circulars","https://www.cgibirmingham.gov.in/page/recent-circulars/","e-OCI, fee waiver")],
+          ("Consulate General of India, Birmingham — recent circulars","https://www.cgibirmingham.gov.in/page/recent-circulars/","e-OCI")],
  related=["first-oci","minor-child-oci","pan-shows-resident"]))
 
 PAGES.append(dict(
@@ -270,20 +286,20 @@ inoperative. Type your PAN only on the official page itself.</li>
 </ul>
 <h2>The two fixes</h2>
 <ol>
-<li><strong>Residential status:</strong> e-filing portal → My Profile → set Residential Status to
-Non-Resident.</li>
+<li><strong>Residential status:</strong> generally, e-filing portal → My Profile → Residential Status,
+where it can generally be changed to Non-Resident if that matches your position.</li>
 <li><strong>Address on the PAN record:</strong> PAN correction (Form CR-01 via Protean/UTIITSL),
 giving a foreign address for communication, your passport number (generally mandatory for NRIs)
 and overseas address proof. e-PAN only was roughly ₹66–72, and a
 physical card sent abroad roughly ₹1,011–1,017 — check current fees before applying.</li>
-<li><strong>Then update KYC separately</strong> with each bank, broker and fund house; the PAN
-fix does not flow through to them.</li>
+<li><strong>KYC generally needs updating separately</strong> with each bank, broker and fund house;
+the PAN fix does not generally flow through to them.</li>
 </ol>
 <h2>If the PAN is inoperative</h2>
 <p>PANs often go inoperative over Aadhaar linking — but non-residents are generally exempt from
 that requirement if they meet the non-resident conditions. The usual fix may be evidencing
-non-residence rather than linking: set the residential status to Non-Resident on the e-filing
-portal, and if it stays inoperative, write to your Jurisdictional Assessing Officer with a PAN
+non-residence rather than linking: generally, updating the residential status to Non-Resident on
+the e-filing portal, and if it stays inoperative, writing to your Jurisdictional Assessing Officer with a PAN
 copy and proof of non-residence (passport, visa or foreign address proof). Check the current
 official guidance for your status before acting — and if a bank or broker asks you to link, ask
 which rule they say applies to your status.</p>
@@ -301,7 +317,7 @@ Protean/UTIITSL — check the current form numbers on the Income Tax Department 
  related=["nre-vs-nro","inheriting-in-india-from-uk","oci-update-new-passport"]))
 
 PAGES.append(dict(
- slug="nre-vs-nro", checked=CHECKED_NEW,
+ slug="nre-vs-nro",
  title="NRE vs NRO accounts: which pot for which money",
  desc="NRE for foreign earnings, NRO for Indian-source income — repatriation, interest and TDS in general terms, Forms 145/146, and why mixing the two pots creates problems. General information, not tax advice.",
  lede="The general split is simple: foreign earnings to NRE, Indian-source income to NRO. Most of the trouble comes from mixing the two.",
@@ -340,9 +356,11 @@ source-of-funds evidence for anything you may move later.</p>
 """,
  sources=[("Income Tax Department — is income earned in NRE and NRO accounts taxable?","https://wm.incometaxindia.gov.in/w/is-income-earned-in-nre-and-nro-accounts-taxable-in-the-hands-of-nris-","NRE exemption, NRO taxable"),
           ("Income Tax Department — TDS rate on NRI interest income from deposits","https://wm.incometaxindia.gov.in/w/what-is-the-applicable-tds-rate-for-nris-on-interest-income-earned-from-fixed-deposits-made-in-indian-banks-","30% under section 195, surcharge/cess, DTAA"),
-          ("Income Tax Department — income-tax forms","https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms","current form numbers")],
+          ("Income Tax Department — income-tax forms","https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms","current form numbers"),
+          ("Reserve Bank of India — Master Direction: Deposits and Accounts (FEMA)","https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=10198&","NRE/NRO account rules"),
+          ("Reserve Bank of India — Master Direction: Remittance of Assets (FEMA)","https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=10197&","repatriation of NRO balances and inherited assets")],
  related=["pan-shows-resident","inheriting-in-india-from-uk","returning-to-india-from-uk"],
- extra_sources_note="RBI Master Directions (FEMA accounts and repatriation) also apply."))
+ extra_sources_note="Check first with your bank: account and repatriation handling generally depends on the bank and the source of the money."))
 
 PAGES.append(dict(
  slug="inheriting-in-india-from-uk",
@@ -398,12 +416,13 @@ discuss with a solicitor in both countries.</p>
 """,
  sources=[("HMRC — inheritance tax long-term residence","https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm47020",""),
           ("HMRC — foreign income and gains (FIG) regime helpsheet","https://www.gov.uk/government/publications/foreign-income-and-gains-fig-regime-self-assessment-helpsheet-hs266/hs266-foreign-income-and-gains-fig-regime-2026",""),
-          ("Income Tax Department — income-tax forms","https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms","current form numbers")],
+          ("Income Tax Department — income-tax forms","https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms","current form numbers"),
+          ("Reserve Bank of India — Master Direction: Remittance of Assets (FEMA)","https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=10197&","repatriating inherited assets / NRO balances")],
  related=["nre-vs-nro","pan-shows-resident","indian-income-uk-fig-relief"],
- extra_sources_note="Succession, probate and transmission are generally state-court, bank or depository matters; RBI Master Directions (FEMA) cover repatriation."))
+ extra_sources_note="Succession, probate and transmission are generally state-court, bank or depository matters; check first with the institution holding each asset."))
 
 PAGES.append(dict(
- slug="first-oci", checked=CHECKED_OCI,
+ slug="first-oci",
  title="How to apply for OCI card: eligibility, documents and steps",
  desc="Who may be eligible for OCI (former citizen, descent, minor child, spouse), the exclusion to check early, applying online, and what OCI does and does not give you. General information, not advice.",
  lede="Eligibility first, documents second: gathering proof of Indian origin is generally the part that takes longest, so it is worth starting there rather than with the form.",
@@ -445,6 +464,7 @@ provider — the OCI record needs to end up linked to the passport you will trav
 3 months of every future passport renewal, and then sort PAN, bank and broker records in your
 new status.</li>
 </ol>
+<p><strong>Applying in the US?</strong> From 1 January 2027, first-time OCI applicants in the US generally must enrol biometrics and verify original documents in person (existing OCI holders are not affected), per the Embassy of India notice. Elsewhere, check your mission's current process. <a href="https://indianembassyusa.gov.in/pdf/news/Website_Notice_OCI_Biometrics_InPerson_Verification.pdf" target="_blank" rel="noopener noreferrer">Official Embassy of India notice (PDF)</a>.</p>
 <p>Old PIO card? PIO cards stopped being valid for entry to or exit from India after
 31 December 2025 and conversion has ended — the route now is a fresh
 OCI application, with the PIO card as supporting evidence of origin.</p>
@@ -452,11 +472,12 @@ OCI application, with the PIO card as supporting evidence of origin.</p>
  sources=[("Embassy of India — OCI eligibility and services","https://indianembassyusa.gov.in/consular-services/oci",""),
           ("OCI Services portal","https://ociservices.gov.in/onlineOCI/","fresh registration"),
           ("OCI Services — Guidelines for Photo & Signature (PDF)","https://ociservices.gov.in/Photo-Spec-FINAL.pdf","photo/signature sizes"),
-          ("Consulate General of India, Birmingham — recent circulars","https://www.cgibirmingham.gov.in/page/recent-circulars/","PIO cards, e-OCI")],
+          ("Consulate General of India, Birmingham — recent circulars","https://www.cgibirmingham.gov.in/page/recent-circulars/","PIO cards, e-OCI"),
+          ("Embassy of India, Washington DC — fresh OCI biometrics notice, 1 January 2027 (PDF)","https://indianembassyusa.gov.in/pdf/news/Website_Notice_OCI_Biometrics_InPerson_Verification.pdf","US first-time applicants")],
  related=["oci-update-new-passport","minor-child-oci","nre-vs-nro"]))
 
 PAGES.append(dict(
- slug="minor-child-oci", checked=CHECKED_OCI,
+ slug="minor-child-oci",
  title="OCI for minor child: new passport update, renewal and validity",
  desc="When a minor child may be eligible for OCI, e-Visa vs OCI for occasional trips, updating a child's OCI at every passport renewal, and the minor-assets traps to check. General information, not advice.",
  lede="A minor child of an Indian citizen, or of a person eligible for OCI, may be eligible in their own right — and once they have OCI, every passport renewal generally means an OCI update too.",
@@ -488,7 +509,7 @@ whatever their age. There is no physical re-issue cycle at 20 any more; after 20
 be taken at update or on first entry/departure after it.</p>
 <ol>
 <li>At each child passport renewal, update within 3 months (free in that window; the US$25 late
-penalty is currently waived until 31 December 2026): log in, Online Registration → OCI
+penalty generally applies after that window — the one-time waiver ended 31 December 2026, with no extension found on 1 January 2027): log in, Online Registration → OCI
 Miscellaneous Services → Apply Online, enter the old passport number, OCI number and date of
 birth, upload the new passport photo page, square photograph and signature strip, submit and
 save the acknowledgement. Normally faceless and paperless.</li>
@@ -521,12 +542,12 @@ the nomination.</li>
 </ul>
 """,
  sources=[("Embassy of India — OCI eligibility and services","https://indianembassyusa.gov.in/consular-services/oci",""),
-          ("OCI Services — Miscellaneous Services FAQs","https://ociservices.gov.in/onlineOCI/miscFAQs","passport updates, fees, waiver"),
+          ("OCI Services — Miscellaneous Services FAQs","https://ociservices.gov.in/onlineOCI/miscFAQs","passport updates and fees"),
           ("OCI Services — Guidelines for Photo & Signature (PDF)","https://ociservices.gov.in/Photo-Spec-FINAL.pdf","photo/signature sizes"),
           ("OCI Services — e-OCI FAQs","https://ociservices.gov.in/onlineOCI/eOCICardFAQs","")],
  related=["first-oci","oci-update-new-passport","inheriting-in-india-from-uk"]))
 
-PAGES.append(dict(slug="returning-to-india-from-uk", checked=CHECKED_NEW,
+PAGES.append(dict(slug="returning-to-india-from-uk",
    title="Returning to India from the UK: the order to do things in",
    desc="Moving back to India from the UK — telling HMRC, split-year treatment, RNOR, converting NRE/NRO accounts and customs — in plain language. General information, not advice.",
    lede="A return touches two tax systems at once: the UK generally wants to know you have left, and India generally starts taxing you by its own residence tests. The order matters — check each step against your dates before you move money or sell anything.",
@@ -538,17 +559,19 @@ PAGES.append(dict(slug="returning-to-india-from-uk", checked=CHECKED_NEW,
 <h2>Arriving in India: residence and the RNOR window</h2>
 <p>Indian tax residence is generally decided year by year by day counts. On a return after years abroad you may qualify for a period as Resident but Not Ordinarily Resident (RNOR), during which some foreign income may stay outside Indian tax depending on your residence history — check whether an RNOR window may apply to you before timing the move, or asset sales, around it.</p>
 <h2>Accounts: NRE and NRO generally need redesignating</h2>
-<p>When you return to India for good, NRE and NRO accounts generally need to be redesignated as resident accounts (or, in some cases, moved to a Resident Foreign Currency account) — the exact timing and options depend on your status, so confirm with your bank rather than assuming the accounts can stay as they are. Tell brokers and fund houses about the status change too; KYC records do not update themselves.</p>
+<p>When you return to India for good, NRE and NRO accounts generally need to be redesignated as resident accounts (or, in some cases, moved to a Resident Foreign Currency account) — the exact timing and options depend on your status, so confirm with your bank rather than assuming the accounts can stay as they are. Brokers and fund houses generally need telling about the status change too; KYC records do not generally update themselves.</p>
 <h2>Belongings, health cover and the small print</h2>
-<p>Household effects brought in on a transfer of residence may get customs concessions, but the allowances and conditions change — check the current Baggage Rules on the CBIC site before shipping anything. There is generally no reciprocal health agreement between the UK and India, so arrange your own cover for the move. Keep travel dates, boarding passes and the HMRC correspondence: both countries may ask you to prove when you actually moved.</p>
+<p>Household effects brought in on a transfer of residence may get customs concessions, but the allowances and conditions change — check the current Baggage Rules on the CBIC site before shipping anything. There is generally no reciprocal health agreement between the UK and India, so health cover for the move generally needs arranging yourself. Keeping travel dates, boarding passes and the HMRC correspondence may help: both countries may ask you to prove when you actually moved.</p>
 """,
    sources=[("GOV.UK — tax when you leave the UK to live abroad","https://www.gov.uk/tax-right-retire-abroad-return-to-uk",""),
             ("GOV.UK — get your income tax right if you're leaving the UK (P85)","https://www.gov.uk/guidance/get-your-income-tax-right-if-youre-leaving-the-uk-p85",""),
             ("GOV.UK — living in India","https://www.gov.uk/guidance/living-in-india",""),
-            ("Income Tax Department — provisions useful for non-residents (residence and RNOR)","https://wm.incometaxindia.gov.in/w/provisions-of-income-tax-law-and-fema-useful-for-non-residents","")],
-   extra_sources_note="Also checked against RBI Master Directions on returning-resident accounts and CBIC baggage/transfer-of-residence material, named above without a single stable link.",
+            ("Income Tax Department — provisions useful for non-residents (residence and RNOR)","https://wm.incometaxindia.gov.in/w/provisions-of-income-tax-law-and-fema-useful-for-non-residents",""),
+            ("Reserve Bank of India — Master Direction: Deposits and Accounts (FEMA)","https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=10198&","returning-resident account redesignation"),
+            ("CBIC — baggage and transfer-of-residence FAQs (official PDF)","https://www.cbic.gov.in/resources/htdocs-cbec/frequently_asked_questions_faqs.pdf?utm_source=https","check the current baggage rules before shipping")],
+   extra_sources_note="Check first: confirm account redesignation with your bank, and the current CBIC baggage rules before shipping anything — allowances and conditions change.",
    related=["uk-pension-isa-moving-to-india","keeping-selling-uk-property","nre-vs-nro"]))
-PAGES.append(dict(slug="uk-pension-isa-moving-to-india", checked=CHECKED_NEW,
+PAGES.append(dict(slug="uk-pension-isa-moving-to-india",
    title="UK pension and ISA when you move to India",
    desc="What generally happens to a UK State Pension, workplace or personal pension, and an ISA when you move to India — payments abroad, yearly increases, paying in, and pension transfers. General information, not advice.",
    lede="None of these accounts has to be closed just because you move — but paying in, yearly increases and tax treatment can all change. Check each one with the provider and HMRC/DWP guidance before you decide anything.",
@@ -568,7 +591,7 @@ PAGES.append(dict(slug="uk-pension-isa-moving-to-india", checked=CHECKED_NEW,
             ("GOV.UK — overseas pensions: pension transfers (QROPS and the overseas transfer charge)","https://www.gov.uk/guidance/overseas-pensions-pension-transfers","")],
    extra_sources_note="",
    related=["returning-to-india-from-uk","keeping-selling-uk-property","indian-income-uk-fig-relief"]))
-PAGES.append(dict(slug="keeping-selling-uk-property", checked=CHECKED_NEW,
+PAGES.append(dict(slug="keeping-selling-uk-property",
    title="Keeping or selling a UK property from India",
    desc="Renting out or selling a UK home while living in India — the Non-resident Landlord Scheme, Self Assessment, and the 60-day capital gains report. General information, not advice.",
    lede="UK property stays inside the UK tax system wherever you live. Renting it out and selling it each have their own reporting route — check both before you sign a tenancy or accept an offer.",
@@ -586,7 +609,7 @@ PAGES.append(dict(slug="keeping-selling-uk-property", checked=CHECKED_NEW,
             ("HMRC helpsheet HS307 — non-resident capital gains on UK land and property","https://www.gov.uk/government/publications/non-resident-capital-gains-for-land-and-property-in-the-uk-self-assessment-helpsheet-hs307/hs307-non-resident-capital-gains-on-direct-and-indirect-disposals-of-interest-in-uk-land-and-property-2026","")],
    extra_sources_note="",
    related=["returning-to-india-from-uk","uk-pension-isa-moving-to-india","indian-income-uk-fig-relief"]))
-PAGES.append(dict(slug="indian-income-uk-fig-relief", checked=CHECKED_NEW,
+PAGES.append(dict(slug="indian-income-uk-fig-relief",
    title="Indian income while UK resident: reporting and FIG relief",
    desc="Rent, interest, dividends and gains from India while you live in the UK — Self Assessment foreign pages, foreign tax credit, and the 4-year foreign income and gains (FIG) regime. General information, not advice.",
    lede="If you are UK resident, Indian income generally belongs on your UK tax return as well as in India — unless the foreign income and gains (FIG) regime covers it. Which route applies depends on your arrival history, so check before you file, not after.",
@@ -606,7 +629,7 @@ PAGES.append(dict(slug="indian-income-uk-fig-relief", checked=CHECKED_NEW,
             ("GOV.UK — UK tax residence guidance","https://www.gov.uk/government/collections/uk-tax-residence-guidance","")],
    extra_sources_note="",
    related=["nre-vs-nro","inheriting-in-india-from-uk","returning-to-india-from-uk"]))
-PAGES.append(dict(slug="deadline-calendar", checked=CHECKED_TOOLS,
+PAGES.append(dict(slug="deadline-calendar",
    title="Deadline calendar: turn your dates into .ics reminders",
    desc="Enter dates you already know — a new passport received, a UK property sale completed, or your own deadline — and download a calendar (.ics) file with reminders. Derived dates link their official source. General information, not advice.",
    lede="Deadlines are easy to miss when they are worked out from another date. Enter the dates you know, check the list, and download a calendar file your phone or computer can import — nothing is sent or stored.",
@@ -621,8 +644,7 @@ your own custom deadlines are exactly that — yours, with no rule claimed for t
 <li><strong>OCI passport update:</strong> the official OCI Miscellaneous Services FAQs say
 passport updation is free if applied for within <strong>3 months of receipt of the new
 passport</strong>, with a US$25 fee after that — so the tool adds 3 calendar months to the date
-you received it. A late-penalty waiver for applications received by 31 December 2026 has been
-announced in consulate circulars; check whether it covers you.
+you received it. A one-time late-penalty waiver covered applications received by 31 December 2026; no extension was found when checked on 1 January 2027, so expect the US$25 fee on a late update.
 <a href="https://ociservices.gov.in/onlineOCI/miscFAQs" target="_blank" rel="noopener noreferrer">Official source: OCI Miscellaneous Services FAQs</a>.</li>
 <li><strong>UK property sale:</strong> GOV.UK says non-residents generally must report a sale of
 UK property or land to HMRC even if no tax is due, and report and pay any capital gains tax
@@ -635,11 +657,11 @@ appointment — goes in as a custom deadline with your own label. If a date matt
 on the official page for that task before relying on the reminder.</p>
 """,
    sources=[("OCI Services — Miscellaneous Services FAQs","https://ociservices.gov.in/onlineOCI/miscFAQs","3-month free passport update, US$25 after"),
-            ("Consulate General of India, Birmingham — recent circulars","https://www.cgibirmingham.gov.in/page/recent-circulars/","late-penalty waiver to 31 December 2026"),
+            ("Consulate General of India, Birmingham — recent circulars","https://www.cgibirmingham.gov.in/page/recent-circulars/","late fee"),
             ("GOV.UK — report and pay Capital Gains Tax","https://www.gov.uk/report-and-pay-your-capital-gains-tax","60-day report for UK property sales")],
    extra_sources_note="",
    related=["oci-update-new-passport","keeping-selling-uk-property","returning-to-india-from-uk"]))
-PAGES.append(dict(slug="portfolio-allocation-snapshot", checked=CHECKED_TOOLS,
+PAGES.append(dict(slug="portfolio-allocation-snapshot",
    title="Portfolio allocation snapshot: percentages of your own figures",
    desc="Enter balances in one currency and see what share each category is of the total you entered. Percentages only — no target allocation, no recommendation, no tax claim. Figures stay in your tab.",
    lede="A simple picture of where your money sits today, from figures you type in. There is no official or ideal percentage for any category here — the tool only divides each figure by your total.",
@@ -678,7 +700,7 @@ For income and double-taxation questions, consult a qualified CA.</p>
    extra_sources_note="",
    related=["nre-vs-nro","uk-pension-isa-moving-to-india","inheriting-in-india-from-uk"]))
 
-PAGES.append(dict(slug="ancestry-records-india", checked=CHECKED_TOOLS,
+PAGES.append(dict(slug="ancestry-records-india",
    title="Finding old family records in India: where to look",
    desc="Old Indian birth, death, baptism and marriage records — civil registration and municipal registrars, church and community registers, state and national archives, and the India Office Records. Routing only; general information, not advice.",
    lede="There is no single searchable register of old Indian births and deaths. Where a record may sit depends on the era, the place, and the community that kept the register. This page routes you to those places — it does not search records for you, and it never asks for names.",
@@ -765,9 +787,7 @@ so this calculator adds 3 calendar months.)
 <label for="ociPassportDate">Date you received the new passport</label>
 <input type="date" id="ociPassportDate" data-oci-date>
 <div class="calc-result" data-oci-result aria-live="polite"></div>
-<p class="small">A late-penalty waiver for applications received by 31 December 2026 has been
-announced in consulate circulars — check whether it covers you before assuming the US$25 does
-or does not apply: <a href="https://www.cgibirmingham.gov.in/page/recent-circulars/" target="_blank" rel="noopener noreferrer">Consulate General of India, Birmingham — recent circulars</a>.
+<p class="small">A one-time late-penalty waiver covered applications received by 31 December 2026; no extension was found when checked on 1 January 2027, so expect the US$25 fee on a late update — check current circulars before paying: <a href="https://www.cgibirmingham.gov.in/page/recent-circulars/" target="_blank" rel="noopener noreferrer">Consulate General of India, Birmingham — recent circulars</a>.
 Your date stays in this tab; nothing is sent or stored. This is a guide, not advice.</p>
 </div>
 """
@@ -1041,7 +1061,7 @@ def tabbar_html():
     More</a>
 </nav>"""
 
-def footer_html(guides_href, checked=CHECKED):
+def footer_html(guides_href):
     """Footer panel matching the main site; the checked date appears here only."""
     return f"""<footer>
 <p><strong>Roots &amp; Rules</strong> — a plain-language guide to OCI, PAN, tax and inheritance
@@ -1049,7 +1069,7 @@ in India, from publicly available information. General information only: not tax
 financial advice, and not advice on your own situation.</p>
 <p><a href="{BASE}/">Home</a> · <a href="{guides_href}">All guides</a> ·
 <a href="{BASE}/#myGuide">My guide</a> · <a href="{BASE}/#feedbackPanel">Feedback</a></p>
-<p class="rules-checked">Rules checked {checked}.</p>
+<p class="rules-checked">Rules checked {CHECKED}.</p>
 </footer>"""
 
 def footer_js(title=""):
@@ -1098,7 +1118,7 @@ def footer_js(title=""):
      :days===0?"That is today.":("That date passed "+(-days)+" day"+(days===-1?"":"s")+" ago.");
    out.innerHTML="<strong>3-month date: "+fmtDate(due)+".</strong> "+when+
     " Applying within 3 months of receipt is generally free; after that a US$25 fee may apply"+
-    " (check the waiver note below).";}
+    " (see the fee note below).";}
   input.addEventListener("input",run);input.addEventListener("change",run);});
  document.querySelectorAll("[data-calc='nro']").forEach(function(box){
   var interest=box.querySelector("[data-nro-interest]"),rate=box.querySelector("[data-nro-rate]"),
@@ -1137,7 +1157,7 @@ def footer_js(title=""):
    if(r.getDate()!==d.getDate())r=new Date(r.getFullYear(),r.getMonth(),0);return r;}
   function events(){var ev=[],p=parse(passport.value),s=parse(sale.value);
    if(p)ev.push({date:addMonths(p,3),title:"OCI passport update — 3-month free window ends",
-     desc:"Passport updation is generally free within 3 months of receipt of the new passport; a US$25 fee may apply after that (check any waiver). Official source: https://ociservices.gov.in/onlineOCI/miscFAQs — Roots & Rules guide, not advice."});
+     desc:"Passport updation is generally free within 3 months of receipt of the new passport; a US$25 fee may apply after that; the one-time waiver ended 31 December 2026. Official source: https://ociservices.gov.in/onlineOCI/miscFAQs — Roots & Rules guide, not advice."});
    if(s){var due=new Date(s);due.setDate(due.getDate()+60);
      ev.push({date:due,title:"UK property sale — 60-day HMRC report due",
        desc:"Non-residents generally report a UK property sale to HMRC and pay any capital gains tax within 60 days of completion. Official source: https://www.gov.uk/report-and-pay-your-capital-gains-tax — Roots & Rules guide, not advice."});}
@@ -1231,7 +1251,7 @@ def page_html(p):
     rel = "".join(f'<li><a href="../{r}/">{html.escape(BY_SLUG[r]["title"])}</a><br><span class="small">{html.escape(RELATED_WHY[p["slug"]].get(r,""))}</span></li>' for r in p["related"])
     checks = "".join(f'<label><input type="checkbox"> {html.escape(c)}</label>' for c in CHECKLISTS[p["slug"]])
     ld = json.dumps({"@context":"https://schema.org","@type":"Article","headline":p["title"],
-        "description":p["desc"],"inLanguage":"en-GB","dateModified":"2026-12-28",
+        "description":p["desc"],"inLanguage":"en-GB","dateModified":CHECKED_ISO,
         "mainEntityOfPage":url,"author":{"@type":"Organization","name":"Roots & Rules"},
         "publisher":{"@type":"Organization","name":"Roots & Rules"}}, ensure_ascii=False)
     return f"""<!doctype html>
@@ -1263,7 +1283,7 @@ def page_html(p):
 <p class="crumbs"><a href="{BASE}/">Home</a> › <a href="../">Guides</a> › {title}</p>
 <h1>{title}</h1>
 <p class="lede">{html.escape(p["lede"])}</p>
-{DISCLAIMER}
+{disclaimer_for(p['slug'])}
 {p["body"]}
 {CALCULATORS.get(p["slug"], "")}
 <h2 id="before-you-start">Before you start</h2>
@@ -1282,7 +1302,7 @@ and see the general information that may apply to you.</p>
 <h2>Related guides</h2>
 <ul>{rel}</ul>
 </main>
-{footer_html("../", p.get("checked", CHECKED))}
+{footer_html("../")}
 </div>
 {tabbar_html()}
 {footer_js()}
@@ -1340,7 +1360,7 @@ stored, and each one links the official source behind its rule. They also appear
 <p><a class="cta" href="{BASE}/#myGuide">Build my guide →</a></p>
 <p class="small">Spotted an error or something missing? <a href="{BASE}/#feedbackPanel">Give feedback</a></p>
 </main>
-{footer_html("./", CHECKED_TOOLS)}
+{footer_html("./")}
 </div>
 {tabbar_html()}
 {footer_js()}
@@ -1358,7 +1378,7 @@ print("wrote hub")
 urls = [(f"{BASE}/","1.0"),(f"{BASE}/guides/","0.8")] + [(f"{BASE}/guides/{p['slug']}/","0.8") for p in PAGES]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u,pr in urls:
-    sm.append(f"  <url><loc>{u}</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>{pr}</priority></url>")
+    sm.append(f"  <url><loc>{u}</loc><lastmod>{CHECKED_ISO}</lastmod><changefreq>monthly</changefreq><priority>{pr}</priority></url>")
 sm.append("</urlset>")
 (ROOT/"sitemap.xml").write_text("\n".join(sm)+"\n", encoding="utf-8")
 print("wrote sitemap", len(urls), "urls")
