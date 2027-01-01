@@ -1215,10 +1215,10 @@ body.toast-show .jump{display:none!important}
       factual claim below is checked against an official source; anything that could not be
       verified has been removed, or rewritten as a check-first prompt naming where to confirm it.</p>
       <ul>
-        <li><a href="https://ociservices.gov.in/onlineOCI/miscFAQs" target="_blank" rel="noopener noreferrer">OCI Services — Miscellaneous Services FAQs</a> (passport updates, fees, waiver)</li>
+        <li><a href="https://ociservices.gov.in/onlineOCI/miscFAQs" target="_blank" rel="noopener noreferrer">OCI Services — Miscellaneous Services FAQs</a> (passport updates and fees)</li>
         <li><a href="https://ociservices.gov.in/onlineOCI/eOCICardFAQs" target="_blank" rel="noopener noreferrer">OCI Services — e-OCI FAQs</a></li>
         <li><a href="https://indianembassyusa.gov.in/consular-services/oci" target="_blank" rel="noopener noreferrer">Embassy of India — OCI eligibility and services</a></li>
-        <li><a href="https://www.cgibirmingham.gov.in/page/recent-circulars/" target="_blank" rel="noopener noreferrer">Consulate General of India, Birmingham — recent circulars</a> (PIO cards, e-OCI, fee waiver)</li>
+        <li><a href="https://www.cgibirmingham.gov.in/page/recent-circulars/" target="_blank" rel="noopener noreferrer">Consulate General of India, Birmingham — recent circulars</a> (PIO cards, e-OCI)</li>
         <li><a href="https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms" target="_blank" rel="noopener noreferrer">Income Tax Department — income-tax forms</a> (current form numbers)</li>
         <li><a href="https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/link-aadhaar" target="_blank" rel="noopener noreferrer">Income Tax Department — Link Aadhaar</a> (non-resident exemption)</li>
         <li><a href="https://uidai.gov.in/images/commdoc/List_of_Supporting_Document_for_Aadhaar_Enrolment_and_Update.pdf" target="_blank" rel="noopener noreferrer">UIDAI — Aadhaar enrolment documents</a> (NRI and OCI eligibility)</li>
@@ -1547,6 +1547,8 @@ var state = {};   // id -> value (single) or array (multi); in-memory only
 var CONTENT_LAST_CHECKED = "2026-12-25";
 var CONTENT_NEXT_CHECK = "2027-01-01";
 var CONTENT_CHANGELOG = [
+  { date:"1 January 2027",
+    note:"OCI late-fee waiver ended: the one-time waiver of the US$25 penalty for delayed passport-particulars updation covered applications received by 31 December 2026, and no extension was found in official notices checked on 1 January 2027, so a late update should expect the fee — check the portal before paying. Fresh OCI applications in the US: from 1 January 2027 first-time applicants generally enrol biometrics and verify originals in person (existing holders unaffected), per the Embassy of India notice linked in the first-OCI guide. OCI guides rules-checked 1 January 2027; other guides unchanged. General information only." },
   { date:"28 December 2026",
     note:"Ancestry and old family records added: optional questions (goal, era, place, faith/community records, what you already know — no names asked, and the faith/community answer is left out of shareable checklist links) route to cards and a new guide page covering the Civil Registration System and state/municipal registrars, church and community registers, state and national archives, and the India Office Records at the British Library with FIBIS and FamilySearch indexes. Routing only — this site does not search records for you, coverage is patchy by era, place and community, and an index entry is a clue, not proof. Checked against official/repository pages on 28 December 2026. General information only." },
   { date:"28 December 2026",
@@ -1939,7 +1941,7 @@ function buildFeed(){
     if(has("status","oci") && !anyOf("passport",["recent","late"])){
       card("watch","OCI","OCI doesn't expire — no renewal cycle, but there are trigger events",
         "OCI is a lifelong visa: the card has no expiry date and there is nothing to renew every few years, unlike a normal visa. What does need action is change — a new passport, turning 20, a legal name change, or a lost/damaged card. Travel always needs the OCI card plus a currently valid passport; an expired passport grounds you even though the OCI itself is fine.",
-        ["New passport, same details (any age — child, adult, over 50): Passport Particulars Updation online within 3 months, uploading the new passport photo page and a recent photo. Free in that window; the US$25 late penalty is currently waived until 31 December 2026",
+        ["New passport, same details (any age — child, adult, over 50): Passport Particulars Updation online within 3 months, uploading the new passport photo page and a recent photo. Free in that window; the US$25 late penalty generally applies after that window — the one-time waiver ended 31 December 2026, with no extension found on 1 January 2027",
          "After age 20 you may also have to give biometrics to the mission/FRRO at update, or on first entry/departure after it — that replaces the old age-20/age-50 re-issue triggers",
          "Name, date/place of birth, gender, nationality or parent/spouse details changed: that's Personal Particulars Updation under Miscellaneous Services, with proof of the change — not the simple passport-number update",
          "Travel while a passport update is processing: officially no restriction — travel on the OCI card plus your current passport, and keep the update acknowledgement handy",
@@ -1952,7 +1954,7 @@ function buildFeed(){
       card("next","OCI","Reaching 50 — or 20 — no longer means a new OCI card",
         "The old age-based re-issue rules (once after 20, once after 50) have been dispensed with. At every passport renewal, whatever your age, you update the OCI record online instead, then download the updated e-OCI once approved. The one age-linked step left is biometrics after 20, at update or on first entry/departure after it.",
         ["On each new passport: Passport Particulars Updation under OCI Miscellaneous Services (ociservices.gov.in) — new passport photo page plus a recent photo",
-         "Do it within 3 months of the new passport being issued — it's free; the US$25 late penalty is waived until 31 December 2026, so a backlog is worth clearing now",
+         "Do it within 3 months of the new passport being issued — it's free; the US$25 late penalty generally applies after that window — the one-time waiver ended 31 December 2026, so check the portal before paying",
          "Travel on your existing OCI card plus your current passport in the meantime — no restriction while the update processes"],
         "Your current passport expiry date — that sets your real deadline");
     }
@@ -1966,8 +1968,8 @@ function buildFeed(){
     }
     if(has("passport","late") && has("status","oci")){
       card("now","OCI","Your OCI still points at your old passport",
-        "The free 3-month window has passed and a US$25 late penalty normally applies — but it is currently waived until 31 December 2026, so clear the backlog now rather than paying later. Travel on your OCI plus current passport in the meantime.",
-        ["Complete Passport Particulars Updation under OCI Miscellaneous Services while the waiver runs",
+        "The free 3-month window has passed and a US$25 late penalty normally applies. The one-time waiver ended 31 December 2026 and no extension was found on 1 January 2027, so expect the fee and check the portal before paying. Travel on your OCI plus current passport in the meantime.",
+        ["Complete Passport Particulars Updation under OCI Miscellaneous Services and check the fee shown before paying",
          "Changed name/nationality/other particulars as well? That's Personal Particulars Updation with proof of the change",
          "Keep the acknowledgement until the updated e-OCI is downloadable"],
         "New passport photo page scan and a recent passport-style photo");
@@ -2035,7 +2037,7 @@ function buildFeed(){
     if(has("passportChange","unsure")){
       card("next","Passport","Updated passport scenarios: which route is yours?",
         "The right update depends on what actually changed, not just that the booklet is new. Match your case below, then change your answer above and your guide will narrow to that route.",
-        ["Same name/details, new number only: OCI Passport Particulars Updation within 3 months (free; late penalty waived to 31 Dec 2026), then PAN/KYC/bookings cascade",
+        ["Same name/details, new number only: OCI Passport Particulars Updation within 3 months (free; US$25 late penalty generally applies after that window), then PAN/KYC/bookings cascade",
          "Name, spelling, date/place of birth or gender changed: OCI Personal Particulars Updation with proof — plus PAN name correction and bank/broker KYC name change, in that order",
          "Nationality changed / second passport: OCI personal-particulars update with citizenship certificate; travel on the passport your OCI is linked to, or get it re-linked",
          "Lost, stolen or damaged: report it to the issuing authority (police report where required), replacement gets a new number, then the same OCI/KYC cascade — visas in the old passport may not survive",
@@ -2048,7 +2050,7 @@ function buildFeed(){
     var cascadeSteps = [];
     if((has("status","oci") || has("childStatus","oci")) &&
        !(has("status","oci") && anyOf("passport",["recent","late"])))
-      cascadeSteps.push("OCI first: Passport Particulars Updation online within 3 months of issue (free; US$25 late penalty waived until 31 December 2026), then download the updated e-OCI once approved");
+      cascadeSteps.push("OCI first: Passport Particulars Updation online within 3 months of issue (free; US$25 late penalty generally applies after that window; waiver ended 31 December 2026), then download the updated e-OCI once approved");
     cascadeSteps.push("PAN record: the passport number on your PAN correction/profile record should be the current one — updating OCI does not touch it");
     cascadeSteps.push("Every bank, broker, fund house, insurer and EPF/PPF record: give the new passport copy for KYC/CKYC; each institution updates separately and a stale passport number can stall re-KYC, transmission or repatriation");
     cascadeSteps.push("Property/society records, power-of-attorney copies and wills that quote your old passport number: refresh the copies so a future transaction doesn't start with an identity mismatch");
@@ -2445,7 +2447,7 @@ function buildFeed(){
         has("passportChange","child") ? "Child's passport renewed: update their OCI record every time"
           : "Child with OCI: update their record at every passport renewal",
         "Each new passport number must be updated on the child's OCI record online — whatever their age. There's no physical re-issue cycle at 20 any more; after 20, biometrics may be taken at update or on first entry/departure after it.",
-        ["At each child passport renewal: OCI Passport Particulars Updation within 3 months (free; late penalty waived until 31 December 2026), with new passport photo page and recent photo",
+        ["At each child passport renewal: OCI Passport Particulars Updation within 3 months (free; US$25 late penalty generally applies after that window; waiver ended 31 December 2026), with new passport photo page and recent photo",
          "Name or other particulars changed on the child's new passport: Personal Particulars Updation with the supporting certificate instead",
          "Travel while the update processes is allowed — carry the child's OCI card, current passport and acknowledgement",
          "School, airline and residence-status records for the child quote the old number too — update those in the same pass"],
@@ -3239,7 +3241,7 @@ function dateResultText(card, spec){
     var days = Math.round((deadline - today) / 86400000);
     return days >= 0
       ? "Free window ends " + fmtDate(deadline) + " — " + days + " day(s) left. Submit the online update by then."
-      : "The free window ended " + fmtDate(deadline) + " (" + Math.abs(days) + " day(s) ago). The US$25 late penalty is waived until 31 December 2026 — submit before then and it should cost nothing; after that, check the portal/consulate before paying.";
+      : "The free window ended " + fmtDate(deadline) + " (" + Math.abs(days) + " day(s) ago). The one-time US$25 late-penalty waiver ended 31 December 2026, with no extension found on 1 January 2027 — expect the fee and check the portal/consulate before paying.";
   }
   if(spec.kind === "childOci"){
     var startBy = addMonths(date, -6);
