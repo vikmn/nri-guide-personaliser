@@ -17,8 +17,10 @@ verbatim with the file below and writes `../index.html`.
 - `cards/eligibility.js` — the "Can I…?" rows (`row(...)` calls).
 - `cards/watchlist.js` — watchlist defaults shown for every guide.
 - `questions.js` — questionnaire sections, questions and the example answers.
-- `changelog.js` — `CONTENT_LAST_CHECKED`, `CONTENT_NEXT_CHECK` and the
-  changelog entries. Bump these on every content update.
+- `changelog.js` — the SINGLE ENTRY for the site-wide checked date:
+  `CONTENT_LAST_CHECKED` / `CONTENT_NEXT_CHECK` plus changelog entries.
+  App (`build.py`) and guide pages (`scripts/make_guides.py`) both read
+  it; there are no per-guide checked dates. Bump these on every update.
 - `sources.html` — the "Official sources this guide is checked against" list.
 - `search-index.js` — popular topics and section index that power search.
   When a card's title/keywords change materially, check this file too.

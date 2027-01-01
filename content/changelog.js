@@ -1,6 +1,12 @@
-var CONTENT_LAST_CHECKED = "2026-12-25";
-var CONTENT_NEXT_CHECK = "2027-01-01";
+/* SINGLE ENTRY for the site-wide checked date: edit these two lines only.
+   App (src/template.html via build.py) and guide pages
+   (scripts/make_guides.py) both read CONTENT_LAST_CHECKED from here;
+   there are no per-guide checked dates. */
+var CONTENT_LAST_CHECKED = "2027-01-01";
+var CONTENT_NEXT_CHECK = "2027-02-01";
 var CONTENT_CHANGELOG = [
+  { date:"1 January 2027",
+    note:"OCI late-fee waiver ended: the one-time waiver of the US$25 penalty for delayed passport-particulars updation covered applications received by 31 December 2026, and no extension was found in official notices checked on 1 January 2027, so a late update should expect the fee — check the portal before paying. Fresh OCI applications in the US: from 1 January 2027 first-time applicants generally enrol biometrics and verify originals in person (existing holders unaffected), per the Embassy of India notice linked in the first-OCI guide. Site-wide rules-checked date consolidated to this single entry (1 January 2027) across the app and all guide pages. General information only." },
   { date:"28 December 2026",
     note:"Ancestry and old family records added: optional questions (goal, era, place, faith/community records, what you already know — no names asked, and the faith/community answer is left out of shareable checklist links) route to cards and a new guide page covering the Civil Registration System and state/municipal registrars, church and community registers, state and national archives, and the India Office Records at the British Library with FIBIS and FamilySearch indexes. Routing only — this site does not search records for you, coverage is patchy by era, place and community, and an index entry is a clue, not proof. Checked against official/repository pages on 28 December 2026. General information only." },
   { date:"28 December 2026",
