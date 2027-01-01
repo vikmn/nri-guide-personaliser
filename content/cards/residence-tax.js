@@ -15,11 +15,11 @@
   if(res === "returning" || has("goals","return")){
     card("next","Returning","Plan the return around RNOR and account conversion",
       "Leaving the UK for good generally means telling HMRC — form P85 if you do not usually file Self Assessment, or the residence pages (SA109) if you do — and split-year treatment may make you UK non-resident from the day after you leave, depending on your circumstances, so check the conditions. On return to India you may qualify for a period as Resident but Not Ordinarily Resident (RNOR), during which some foreign income may stay outside Indian tax depending on your residence history — check your position before timing a move or asset sales around it. NRE/NRO accounts generally need to be redesignated as resident accounts; confirm the timing and options with your bank.",
-      ["Tell HMRC you are leaving (P85 or SA109, whichever applies) and check split-year conditions",
+      ["Generally, telling HMRC you are leaving (P85 or SA109, whichever applies) and checking split-year conditions",
        "Check whether an RNOR window may apply to you before timing the move or asset sales around it",
-       "Convert NRE/NRO to resident accounts and inform banks/brokers of the status change",
-       "Check the current CBIC baggage/transfer-of-residence rules before shipping belongings",
-       "Arrange health cover for the move — there is generally no UK–India reciprocal agreement"],
+       "NRE/NRO accounts generally need redesignating as resident accounts, and banks/brokers generally need telling of the status change — confirm timing with your bank",
+       "Checking the current CBIC baggage/transfer-of-residence rules before shipping belongings",
+       "Health cover for the move generally needs arranging yourself — there is generally no UK–India reciprocal agreement"],
       "Intended return date and a list of overseas assets");
     card("next","Returning","UK pension and ISA if you return to India",
       "A UK State Pension can generally be claimed and paid while living in India if you have enough National Insurance, but yearly increases generally only apply in the EEA, Gibraltar, Switzerland or countries whose social security agreement covers increases — the UK–India double contributions convention covers contributions, not benefit increases, so check rather than assume. Workplace/personal pensions generally stay put; whether the provider pays to India is their call, and which country taxes the pension may turn on the UK–India double-taxation agreement. An ISA opened while UK resident can generally stay open with its UK tax relief, but you generally cannot pay in while non-resident and must tell the provider when you stop being UK resident; UK relief does not decide Indian tax on it.",

@@ -14,7 +14,7 @@
       "Assets generally pass by transmission, not transfer — each bank, depository and registrar has its own checklist, and property needs mutation in revenue/society records. India does not currently have a separate inheritance tax in the sources checked, but keep valuation and cost records and check the tax position before any later sale.",
       ["Gather: death certificate, will/probate or legal-heir certificate, your PAN/OCI/passport, address proof",
        "Transmit financial assets first (fastest), property mutation in parallel",
-       "Decide hold/sell/repatriate only once title is in your name"],
+       "Hold/sell/repatriate decisions generally come only once title is in your name"],
       "Death certificate, will or heirship documents, list of assets");
   }
   if(has("inheritance","ownwill") || has("childPlans","guardian")){

@@ -2,17 +2,17 @@
   if(has("pan","resident")){
     card("now","PAN","Your PAN record still looks resident — two separate fixes",
       "The PAN card itself shows no residential status or address; the record behind it does. Status and address are corrected through different routes, and neither cascades to your bank or broker KYC.",
-      ["E-filing portal → My Profile → set Residential Status to Non-Resident",
+      ["Generally: e-filing portal → My Profile → Residential Status, where it can generally be changed to Non-Resident if that matches your position",
        "PAN correction (Form CR-01 via Protean/UTIITSL): foreign address for communication, passport number (mandatory for NRIs), overseas address proof",
        "e-PAN only is roughly ₹66–72; a physical card sent abroad roughly ₹1,011–1,017",
-       "Then update KYC separately with each bank and broker"],
+       "KYC generally needs updating separately with each bank and broker"],
       "Passport, overseas address proof, and your e-filing login");
   }
   if(has("pan","inoperative")){
     card("now","PAN","Bring your inoperative PAN back to life",
       "PANs often go inoperative over Aadhaar linking — but non-residents are generally exempt from that requirement if they meet the non-resident conditions. The usual fix is evidencing non-residence rather than linking; check the current official guidance for your status.",
-      ["Set residential status to Non-Resident on the e-filing portal",
-       "If it stays inoperative, write to your Jurisdictional Assessing Officer with PAN copy and proof of non-residence (passport/visa/foreign address proof)"],
+      ["Generally, updating residential status to Non-Resident on the e-filing portal",
+       "If it stays inoperative, generally writing to your Jurisdictional Assessing Officer with PAN copy and proof of non-residence (passport/visa/foreign address proof)"],
       "PAN copy, passport with entry/exit stamps or residence proof");
   }
   if(has("pan","none")){
