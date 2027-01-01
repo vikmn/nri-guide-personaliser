@@ -873,10 +873,10 @@ body.toast-show .jump{display:none!important}
     <ol>
       <li><strong>One question?</strong> Search below, tap a popular topic, or
       <a href="https://nri.thepracticeroom.blog/guides/">browse the short guides</a> —
-      six shareable pages on the questions that come up most.</li>
+      thirteen shareable pages on the questions that come up most.</li>
       <li><strong>Not sure where to start?</strong> Open <a href="#myGuide">My guide</a> and
       answer a few questions, one section at a time. You&rsquo;ll see the general information
-      relevant to your answers — <strong>do now</strong>, <strong>plan next</strong>, and
+      relevant to your answers — <strong>worth checking first</strong>, <strong>plan ahead</strong>, and
       <strong>keep an eye on</strong>. Where a card has a concrete action,
       <a href="#feed"><strong>Before you start</strong></a> gives you one checklist for it —
       what to gather and the steps in order, to copy, download or share as a link
@@ -1023,9 +1023,12 @@ body.toast-show .jump{display:none!important}
         the steps in order, any deadline, and wording to adapt where you need to write to someone —
         built from your answers, to copy, download or share as a link and keep beside you.
         Logging in, verifying
-        identity and submitting stay yours, on the official site — nothing is sent from this page.</p>
+        identity and submitting stay yours, on the official site — nothing is sent from this page.
+        The grouping — worth checking first, plan ahead, keep an eye on — is a general
+        ordering from your answers, not an instruction or advice about your circumstances;
+        check the official source, and a qualified adviser where tax or legal questions arise.</p>
         <div class="feed-toolbar-buttons">
-          <button class="mini-btn" type="button" id="downloadChecklistsBtn">Download all “Do now” checklists</button>
+          <button class="mini-btn" type="button" id="downloadChecklistsBtn">Download all “Worth checking first” checklists</button>
           <button class="mini-btn" type="button" id="watchCalendarBtn">Add watchlist review to my calendar</button>
         </div>
       </div>
@@ -1050,8 +1053,8 @@ body.toast-show .jump{display:none!important}
         <p class="tweak-label">Show</p>
         <div class="tweak-row" role="group" aria-label="Filter your guide by priority">
           <button class="mini-btn" type="button" data-feed-filter="all" aria-pressed="true">Everything</button>
-          <button class="mini-btn" type="button" data-feed-filter="now" aria-pressed="false">Do now</button>
-          <button class="mini-btn" type="button" data-feed-filter="next" aria-pressed="false">Plan next</button>
+          <button class="mini-btn" type="button" data-feed-filter="now" aria-pressed="false">Worth checking first</button>
+          <button class="mini-btn" type="button" data-feed-filter="next" aria-pressed="false">Plan ahead</button>
           <button class="mini-btn" type="button" data-feed-filter="watch" aria-pressed="false">Keep an eye on</button>
         </div>
 
@@ -1080,8 +1083,8 @@ body.toast-show .jump{display:none!important}
             <textarea id="customNote" maxlength="600" placeholder="Anything you want to note about it — kept in this tab only, no names needed."></textarea>
             <label for="customPriority">Priority</label>
             <select id="customPriority">
-              <option value="now">Do now</option>
-              <option value="next" selected>Plan next</option>
+              <option value="now">Worth checking first</option>
+              <option value="next" selected>Plan ahead</option>
               <option value="watch">Keep an eye on</option>
             </select>
             <button class="btn primary" type="submit">Add to my guide</button>
@@ -1912,11 +1915,11 @@ function buildFeed(){
   if(res === "returning" || has("goals","return")){
     card("next","Returning","Plan the return around RNOR and account conversion",
       "Leaving the UK for good generally means telling HMRC — form P85 if you do not usually file Self Assessment, or the residence pages (SA109) if you do — and split-year treatment may make you UK non-resident from the day after you leave, depending on your circumstances, so check the conditions. On return to India you may qualify for a period as Resident but Not Ordinarily Resident (RNOR), during which some foreign income may stay outside Indian tax depending on your residence history — check your position before timing a move or asset sales around it. NRE/NRO accounts generally need to be redesignated as resident accounts; confirm the timing and options with your bank.",
-      ["Tell HMRC you are leaving (P85 or SA109, whichever applies) and check split-year conditions",
+      ["Generally, telling HMRC you are leaving (P85 or SA109, whichever applies) and checking split-year conditions",
        "Check whether an RNOR window may apply to you before timing the move or asset sales around it",
-       "Convert NRE/NRO to resident accounts and inform banks/brokers of the status change",
-       "Check the current CBIC baggage/transfer-of-residence rules before shipping belongings",
-       "Arrange health cover for the move — there is generally no UK–India reciprocal agreement"],
+       "NRE/NRO accounts generally need redesignating as resident accounts, and banks/brokers generally need telling of the status change — confirm timing with your bank",
+       "Checking the current CBIC baggage/transfer-of-residence rules before shipping belongings",
+       "Health cover for the move generally needs arranging yourself — there is generally no UK–India reciprocal agreement"],
       "Intended return date and a list of overseas assets");
     card("next","Returning","UK pension and ISA if you return to India",
       "A UK State Pension can generally be claimed and paid while living in India if you have enough National Insurance, but yearly increases generally only apply in the EEA, Gibraltar, Switzerland or countries whose social security agreement covers increases — the UK–India double contributions convention covers contributions, not benefit increases, so check rather than assume. Workplace/personal pensions generally stay put; whether the provider pays to India is their call, and which country taxes the pension may turn on the UK–India double-taxation agreement. An ISA opened while UK resident can generally stay open with its UK tax relief, but you generally cannot pay in while non-resident and must tell the provider when you stop being UK resident; UK relief does not decide Indian tax on it.",
@@ -2128,17 +2131,17 @@ function buildFeed(){
   if(has("pan","resident")){
     card("now","PAN","Your PAN record still looks resident — two separate fixes",
       "The PAN card itself shows no residential status or address; the record behind it does. Status and address are corrected through different routes, and neither cascades to your bank or broker KYC.",
-      ["E-filing portal → My Profile → set Residential Status to Non-Resident",
+      ["Generally: e-filing portal → My Profile → Residential Status, where it can generally be changed to Non-Resident if that matches your position",
        "PAN correction (Form CR-01 via Protean/UTIITSL): foreign address for communication, passport number (mandatory for NRIs), overseas address proof",
        "e-PAN only is roughly ₹66–72; a physical card sent abroad roughly ₹1,011–1,017",
-       "Then update KYC separately with each bank and broker"],
+       "KYC generally needs updating separately with each bank and broker"],
       "Passport, overseas address proof, and your e-filing login");
   }
   if(has("pan","inoperative")){
     card("now","PAN","Bring your inoperative PAN back to life",
       "PANs often go inoperative over Aadhaar linking — but non-residents are generally exempt from that requirement if they meet the non-resident conditions. The usual fix is evidencing non-residence rather than linking; check the current official guidance for your status.",
-      ["Set residential status to Non-Resident on the e-filing portal",
-       "If it stays inoperative, write to your Jurisdictional Assessing Officer with PAN copy and proof of non-residence (passport/visa/foreign address proof)"],
+      ["Generally, updating residential status to Non-Resident on the e-filing portal",
+       "If it stays inoperative, generally writing to your Jurisdictional Assessing Officer with PAN copy and proof of non-residence (passport/visa/foreign address proof)"],
       "PAN copy, passport with entry/exit stamps or residence proof");
   }
   if(has("pan","none")){
@@ -2411,7 +2414,7 @@ function buildFeed(){
       "Assets generally pass by transmission, not transfer — each bank, depository and registrar has its own checklist, and property needs mutation in revenue/society records. India does not currently have a separate inheritance tax in the sources checked, but keep valuation and cost records and check the tax position before any later sale.",
       ["Gather: death certificate, will/probate or legal-heir certificate, your PAN/OCI/passport, address proof",
        "Transmit financial assets first (fastest), property mutation in parallel",
-       "Decide hold/sell/repatriate only once title is in your name"],
+       "Hold/sell/repatriate decisions generally come only once title is in your name"],
       has("inheritanceDetails","received")
         ? "Proof of what has already been transferred, plus anything still in the deceased's name"
         : has("inheritanceDetails","probate")
@@ -2890,7 +2893,7 @@ function appendCardActions(el, card){
   select.className = "priority-select";
   select.setAttribute("data-priority-for", card.key);
   select.setAttribute("aria-label", "Priority for: " + card.title);
-  [["now","Do now"],["next","Plan next"],["watch","Keep an eye on"]].forEach(function(pair){
+  [["now","Worth checking first"],["next","Plan ahead"],["watch","Keep an eye on"]].forEach(function(pair){
     var opt = document.createElement("option");
     opt.value = pair[0]; opt.textContent = pair[1];
     if(card.priority === pair[0]) opt.selected = true;
@@ -3953,7 +3956,7 @@ document.getElementById("monthlyCheckCalendarBtn").addEventListener("click", fun
 
 
 /* ---------- Rendering feed ---------- */
-var PRIORITY_LABEL = { now:"Do now", next:"Plan next", watch:"Keep an eye on" };
+var PRIORITY_LABEL = { now:"Worth checking first", next:"Plan ahead", watch:"Keep an eye on" };
 var PRIORITY_ORDER = { now:0, next:1, watch:2 };
 var lastFeed = null;
 
@@ -4001,8 +4004,8 @@ function updateGuideHub(answered, total, feed){
   statsEl.innerHTML = "";
   if(example || answered){
     stat("stat-answered", answered + " of " + total + " answered");
-    stat("stat-now", counts.now + " do now");
-    stat("stat-next", counts.next + " plan next");
+    stat("stat-now", counts.now + " worth checking first");
+    stat("stat-next", counts.next + " plan ahead");
     stat("stat-watch", counts.watch + " keep an eye on");
     statsEl.hidden = false;
   } else statsEl.hidden = true;
@@ -4018,8 +4021,8 @@ function updateGuideHub(answered, total, feed){
     secondary.hidden = false;
     exampleBtn.hidden = true;
     resetBtn.hidden = false;
-    homeSub.textContent = "Example loaded — " + counts.now + " do now, " + counts.next +
-      " plan next. Open it to make it yours.";
+    homeSub.textContent = "Example loaded — " + counts.now + " worth checking first, " + counts.next +
+      " plan ahead. Open it to make it yours.";
     feedTitle.textContent = "Example guide";
   } else if(!answered){
     stateEl.textContent = "Not started";
@@ -4045,8 +4048,8 @@ function updateGuideHub(answered, total, feed){
     secondary.hidden = false;
     exampleBtn.hidden = true;
     resetBtn.hidden = false;
-    homeSub.textContent = "Building — " + counts.now + " do now, " + counts.next +
-      " plan next so far. Open it to continue.";
+    homeSub.textContent = "Building — " + counts.now + " worth checking first, " + counts.next +
+      " plan ahead so far. Open it to continue.";
     feedTitle.textContent = "Your guide so far";
   } else {
     stateEl.textContent = "Built in this tab";
@@ -4058,8 +4061,8 @@ function updateGuideHub(answered, total, feed){
     secondary.hidden = false;
     exampleBtn.hidden = true;
     resetBtn.hidden = false;
-    homeSub.textContent = "Built in this tab — " + counts.now + " do now, " + counts.next +
-      " plan next, " + counts.watch + " to keep an eye on.";
+    homeSub.textContent = "Built in this tab — " + counts.now + " worth checking first, " + counts.next +
+      " plan ahead, " + counts.watch + " to keep an eye on.";
     feedTitle.textContent = "Your built guide";
   }
   secondary.dataset.target = "questionsPanel";
@@ -4132,7 +4135,7 @@ function renderFeed(){
 
   document.getElementById("feedIntro").textContent = feed.cards.length
     ? "Shaped by your answers so far — " +
-      feed.cards.filter(function(c){return c.priority==="now";}).length + " thing(s) to do now, " +
+      feed.cards.filter(function(c){return c.priority==="now";}).length +  thing(s) worth checking first, " +
       feed.cards.filter(function(c){return c.priority==="next";}).length + " to plan, " +
       feed.cards.filter(function(c){return c.priority==="watch";}).length + " to keep an eye on."
     : "Answer the questions \u2014 or load the example at the top of My guide \u2014 and your built guide appears here.";
@@ -4969,7 +4972,7 @@ var TOPICS = [
 ];
 var SECTIONS_INDEX = [
   { label:"My guide — build it, or see your built guide", kind:"Section",
-    desc:"Answer a few questions and your guide builds there: do now, plan next, keep an eye on, plus copy/download and shareable checklist links",
+    desc:"Answer a few questions and your guide builds there: worth checking first, plan ahead, keep an eye on — a general ordering, not advice, plus copy/download and shareable checklist links",
     keywords:"my guide build start questions answer personalised personalized questionnaire cards summary copy download share shareable link checklist watchlist needed do now plan next example",
     target:"myGuide" },
   { label:"Browse the guides", kind:"Guides",
